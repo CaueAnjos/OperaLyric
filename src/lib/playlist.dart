@@ -6,7 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'markdown.dart';
 import 'model.dart';
-import 'present.dart';
+import 'presenting.dart';
+import 'settings.dart';
 
 /// An ordered list of Markdown files that are presented back to back.
 class Playlist extends ChangeNotifier {
@@ -57,8 +58,9 @@ class Playlist extends ChangeNotifier {
 }
 
 class PlaylistPage extends StatelessWidget {
-  const PlaylistPage({super.key, required this.playlist});
+  const PlaylistPage({super.key, required this.playlist, required this.settings});
   final Playlist playlist;
+  final AppSettings settings;
 
   Future<void> _addFiles() async {
     final result = await FilePicker.platform.pickFiles(
@@ -84,7 +86,8 @@ class PlaylistPage extends StatelessWidget {
 
     for (final path in playlist.paths) {
       try {
-        final s = await readSlidesFile(path);
+        // Repeat sections only make sense inside their own file.
+        final s = resolveAll(await readSlidesFile(path));
         slides.addAll(s);
         sources.addAll(List.filled(s.length, stripExtension(baseName(path))));
       } catch (_) {
@@ -96,7 +99,7 @@ class PlaylistPage extends StatelessWidget {
       _snack(context, 'None of the files could be read, so there is nothing to present.');
       return;
     }
-    await Navigator.of(context).push(presentRoute(slides: slides, sources: sources));
+    await startPresentation(context, settings: settings, slides: slides, sources: sources);
     if (context.mounted && skipped.isNotEmpty) {
       _snack(context, 'Skipped unreadable files: ${skipped.join(', ')}');
     }
@@ -191,12 +194,16 @@ class PlaylistPage extends StatelessWidget {
           bottomNavigationBar: SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: FilledButton.icon(
-                onPressed: paths.isEmpty ? null : () => _present(context),
-                icon: const Icon(Icons.play_arrow_rounded),
-                label: Text(
-                  paths.length == 1 ? 'Present 1 file' : 'Present ${paths.length} files',
-                ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(paths.length == 1 ? '1 file' : '${paths.length} files'),
+                  ),
+                  PresentButton(
+                    settings: settings,
+                    onPressed: paths.isEmpty ? null : () => _present(context),
+                  ),
+                ],
               ),
             ),
           ),

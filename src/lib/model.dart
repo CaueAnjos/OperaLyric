@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum SlideLayout { title, bullets, quote }
+enum SlideLayout { title, bullets, quote, lyrics, bible }
 
 class DeckTheme {
   const DeckTheme(this.name, this.gradient, this.accent, {this.dark = true});
@@ -22,7 +22,12 @@ const kThemes = <DeckTheme>[
   DeckTheme('Moss', [Color(0xFF14290F), Color(0xFF3F6212)], Color(0xFFD9F99D)),
   DeckTheme('Paper', [Color(0xFFFAFAF9), Color(0xFFE7E5E4)], Color(0xFFEA580C), dark: false),
   DeckTheme('Graphite', [Color(0xFF09090B), Color(0xFF3F3F46)], Color(0xFFF4F4F5)),
+  // Pure black: best on projectors, for lyrics and Scripture.
+  DeckTheme('Stage', [Color(0xFF000000), Color(0xFF050509)], Color(0xFFFBBF24)),
 ];
+
+/// Index of the black theme used by default for songs and Bible passages.
+const kStageTheme = 6;
 
 int _idCounter = 0;
 String newId() => '${DateTime.now().microsecondsSinceEpoch}-${_idCounter++}';
@@ -32,47 +37,97 @@ class Slide {
     required this.id,
     this.title = '',
     this.body = '',
+    this.label = '',
     this.layout = SlideLayout.title,
     this.theme = 0,
+    this.ref,
+    this.indexes = const [],
   });
 
   final String id;
+
+  /// Title, quote attribution, song title or Bible reference, by layout.
   final String title;
+
+  /// Main text. For lyrics: one lyric line per line. For Bible: one verse per
+  /// line, each starting with its number.
   final String body;
+
+  /// Lyrics: section name ("Chorus"). Bible: translation ("KJV").
+  final String label;
   final SlideLayout layout;
   final int theme;
+
+  /// Lyrics only: show the earlier section with this label instead of own text.
+  final String? ref;
+
+  /// Custom lookup keys (e.g. `Jo1:1`), searched like a dictionary.
+  final List<String> indexes;
 
   Slide copyWith({
     String? id,
     String? title,
     String? body,
+    String? label,
     SlideLayout? layout,
     int? theme,
+    String? ref,
+    bool clearRef = false,
+    List<String>? indexes,
   }) =>
       Slide(
         id: id ?? this.id,
         title: title ?? this.title,
         body: body ?? this.body,
+        label: label ?? this.label,
         layout: layout ?? this.layout,
         theme: theme ?? this.theme,
+        ref: clearRef ? null : (ref ?? this.ref),
+        indexes: indexes ?? this.indexes,
       );
 
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
         'body': body,
+        'label': label,
         'layout': layout.name,
         'theme': theme,
+        if (ref != null) 'ref': ref,
+        if (indexes.isNotEmpty) 'indexes': indexes,
       };
 
   factory Slide.fromJson(Map<String, dynamic> j) => Slide(
         id: j['id'] as String? ?? newId(),
         title: j['title'] as String? ?? '',
         body: j['body'] as String? ?? '',
+        label: j['label'] as String? ?? '',
         layout: SlideLayout.values.asNameMap()[j['layout']] ?? SlideLayout.title,
         theme: (j['theme'] as int? ?? 0).clamp(0, kThemes.length - 1).toInt(),
+        ref: j['ref'] as String?,
+        indexes: ((j['indexes'] as List?) ?? const []).whereType<String>().toList(),
       );
 }
+
+/// Replaces a "repeat section" slide with the content it points at.
+Slide resolveSlide(List<Slide> all, Slide s) {
+  final r = s.ref?.trim().toLowerCase();
+  if (r == null) return s;
+  for (final c in all) {
+    if (c.id != s.id &&
+        c.ref == null &&
+        c.layout == SlideLayout.lyrics &&
+        c.label.trim().toLowerCase() == r) {
+      return c.copyWith(id: s.id, theme: s.theme, indexes: s.indexes);
+    }
+  }
+  return s.copyWith(
+    title: '',
+    body: r.isEmpty ? '(Choose a section to repeat)' : '(Section \u201C${s.ref}\u201D not found)',
+  );
+}
+
+List<Slide> resolveAll(List<Slide> all) => [for (final s in all) resolveSlide(all, s)];
 
 class Deck extends ChangeNotifier {
   static const _key = 'deck.v1';
@@ -185,11 +240,52 @@ class Deck extends ChangeNotifier {
     _changed();
   }
 
-  void update(String id, {String? title, String? body, SlideLayout? layout, int? theme}) {
+  void update(
+    String id, {
+    String? title,
+    String? body,
+    String? label,
+    SlideLayout? layout,
+    int? theme,
+    String? ref,
+    bool clearRef = false,
+    List<String>? indexes,
+  }) {
     final i = indexOf(id);
     if (i < 0) return;
-    slides[i] = slides[i].copyWith(title: title, body: body, layout: layout, theme: theme);
+    slides[i] = slides[i].copyWith(
+      title: title,
+      body: body,
+      label: label,
+      layout: layout,
+      theme: theme,
+      ref: ref,
+      clearRef: clearRef,
+      indexes: indexes,
+    );
     _changed();
+  }
+
+  /// Inserts [more] after index [after] (or at the end).
+  void addAll(List<Slide> more, {int? after}) {
+    final at = ((after ?? slides.length - 1) + 1).clamp(0, slides.length).toInt();
+    slides.insertAll(at, more);
+    _changed();
+  }
+
+  Slide resolve(Slide s) => resolveSlide(slides, s);
+  List<Slide> get resolvedSlides => resolveAll(slides);
+
+  /// Section names that a lyrics slide can repeat.
+  List<String> sectionLabels({String? except}) {
+    final seen = <String>{};
+    final out = <String>[];
+    for (final s in slides) {
+      if (s.id == except || s.ref != null || s.layout != SlideLayout.lyrics) continue;
+      final l = s.label.trim();
+      if (l.isNotEmpty && seen.add(l.toLowerCase())) out.add(l);
+    }
+    return out;
   }
 
   /// Replaces the whole deck, e.g. after opening a file. Not dirty afterwards.

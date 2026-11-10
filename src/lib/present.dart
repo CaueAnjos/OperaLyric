@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'desktop.dart';
+import 'index_panel.dart';
+import 'indexing.dart';
 import 'model.dart';
 import 'slide_view.dart';
 
@@ -40,6 +42,12 @@ class _PresentPageState extends State<PresentPage> {
   late bool _full;
   Timer? _hide;
 
+  // Index lookup overlay, opened with /.
+  late final List<IndexEntry> _entries = buildIndex(widget.slides);
+  final FocusNode _root = FocusNode();
+  final FocusNode _searchFocus = FocusNode();
+  bool _jumpOpen = false;
+
   int get _n => widget.slides.length;
 
   @override
@@ -60,6 +68,8 @@ class _PresentPageState extends State<PresentPage> {
   void dispose() {
     _hide?.cancel();
     _pc.dispose();
+    _root.dispose();
+    _searchFocus.dispose();
     if (isDesktop) {
       AppWindow.restore();
     } else {
@@ -79,6 +89,11 @@ class _PresentPageState extends State<PresentPage> {
   void _goTo(int target) {
     final t = target.clamp(0, _n - 1).toInt();
     if (t == _i) return;
+    // Far jumps (index lookup) cut straight there instead of scrolling past every slide.
+    if ((t - _i).abs() > 1) {
+      _pc.jumpToPage(t);
+      return;
+    }
     _pc.animateToPage(
       t,
       duration: const Duration(milliseconds: 450),
@@ -94,6 +109,11 @@ class _PresentPageState extends State<PresentPage> {
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
     final k = e.logicalKey;
+    if (_jumpOpen) return KeyEventResult.ignored; // the panel owns the keys (Esc closes it)
+    if (k == LogicalKeyboardKey.slash) {
+      _openJump();
+      return KeyEventResult.handled;
+    }
     if (k == LogicalKeyboardKey.arrowRight ||
         k == LogicalKeyboardKey.arrowDown ||
         k == LogicalKeyboardKey.space ||
@@ -125,6 +145,7 @@ class _PresentPageState extends State<PresentPage> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Focus(
+        focusNode: _root,
         autofocus: true,
         onKeyEvent: _onKey,
         child: MouseRegion(
@@ -155,9 +176,59 @@ class _PresentPageState extends State<PresentPage> {
                   child: IgnorePointer(ignoring: !_ui, child: _controls(context)),
                 ),
               ),
+              if (_jumpOpen) _jumpOverlay(context),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  void _openJump() {
+    setState(() => _jumpOpen = true);
+    _poke();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _searchFocus.requestFocus();
+    });
+  }
+
+  void _closeJump() {
+    setState(() => _jumpOpen = false);
+    _root.requestFocus();
+  }
+
+  Widget _jumpOverlay(BuildContext context) {
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _closeJump,
+            child: const ColoredBox(color: Color(0x99000000), child: SizedBox.expand()),
+          ),
+          Align(
+            alignment: const Alignment(0, -0.3),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520, maxHeight: 460),
+              child: Material(
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(16),
+                clipBehavior: Clip.antiAlias,
+                child: IndexSearchPanel(
+                  entries: _entries,
+                  slides: widget.slides,
+                  sources: widget.sources,
+                  focusNode: _searchFocus,
+                  onClose: _closeJump,
+                  onJump: (slide) {
+                    _goTo(slide);
+                    _closeJump();
+                  },
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

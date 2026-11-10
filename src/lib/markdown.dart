@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'indexing.dart';
 import 'model.dart';
 
 /// Reads and writes decks as plain Markdown.
@@ -13,6 +14,16 @@ import 'model.dart';
 ///     - first point
 ///     - second point
 ///
+/// Directive values may be quoted (`label: "Verse 1"`). `index:` adds a search
+/// key to the slide and may be repeated: `index: "Jo1:1"; index: "John 1:1"`.
+/// Layouts:
+///
+/// * `title`, `bullets`, `quote` as before
+/// * `lyrics`: `# Song title`, then one lyric per line. `label` is the section
+///   name ("Chorus"). `ref: "Chorus"` repeats an earlier section.
+/// * `bible`: `# John 3:16`, then one verse per line, each starting with its
+///   number. `label` is the translation.
+///
 /// Without a directive the layout is inferred: `> text` is a quote, `- text`
 /// is a bullet list, anything else is a title slide.
 abstract final class MarkdownDeck {
@@ -21,6 +32,7 @@ abstract final class MarkdownDeck {
   static final _heading = RegExp(r'^#{1,6}\s+(.*)$');
   static final _bullet = RegExp(r'^\s*(?:[-*+]|\d+\.)\s+');
   static final _frontMatterLine = RegExp(r'^[\w-]+:(\s|$)');
+  static final _pair = RegExp(r'(\w+)\s*:\s*("(?:[^"\\]|\\.)*"|[^;,]*)');
 
   // ── Encode ─────────────────────────────────────────────────────────────
 
@@ -36,7 +48,15 @@ abstract final class MarkdownDeck {
 
   static String _encodeSlide(Slide s) {
     final theme = kThemes[s.theme.clamp(0, kThemes.length - 1).toInt()];
-    final lines = <String>['<!-- layout: ${s.layout.name}; theme: ${theme.name} -->'];
+    final head = StringBuffer('<!-- layout: ${s.layout.name}; theme: ${theme.name}');
+    if (s.label.trim().isNotEmpty) head.write('; label: ${_quote(s.label.trim())}');
+    if (s.ref != null) head.write('; ref: ${_quote(s.ref!.trim())}');
+    for (final k in s.indexes) {
+      final clean = sanitizeIndex(k);
+      if (clean.isNotEmpty) head.write('; index: ${_quote(clean)}');
+    }
+    head.write(' -->');
+    final lines = <String>[head.toString()];
     final body = s.body.split('\n').map((l) => l.trimRight()).where((l) => l.isNotEmpty);
 
     switch (s.layout) {
@@ -61,8 +81,20 @@ abstract final class MarkdownDeck {
           lines.add('');
           lines.add('\u2014 ${s.title.trim()}');
         }
+      case SlideLayout.lyrics:
+      case SlideLayout.bible:
+        if (s.title.trim().isNotEmpty) lines.add('# ${s.title.trim()}');
+        if (s.ref == null && body.isNotEmpty) {
+          lines.add('');
+          lines.addAll(body);
+        }
     }
     return lines.join('\n');
+  }
+
+  static String _quote(String v) {
+    final clean = v.replaceAll('\n', ' ').replaceAll('-->', '-- >');
+    return '"${clean.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"';
   }
 
   // ── Decode ─────────────────────────────────────────────────────────────
@@ -97,6 +129,9 @@ abstract final class MarkdownDeck {
   static Slide? _decodeSlide(List<String> lines) {
     String? layoutName;
     String? themeName;
+    String label = '';
+    String? ref;
+    final indexes = <String>[];
     var hasDirective = false;
     var title = '';
     final body = <String>[];
@@ -106,13 +141,28 @@ abstract final class MarkdownDeck {
       final d = _directive.firstMatch(line.trim());
       if (d != null) {
         hasDirective = true;
-        for (final pair in d.group(1)!.split(RegExp(r'[;,]'))) {
-          final i = pair.indexOf(':');
-          if (i < 0) continue;
-          final key = pair.substring(0, i).trim().toLowerCase();
-          final value = pair.substring(i + 1).trim();
-          if (key == 'layout') layoutName = value.toLowerCase();
-          if (key == 'theme') themeName = value;
+        for (final m in _pair.allMatches(d.group(1)!)) {
+          final key = m.group(1)!.toLowerCase();
+          var value = m.group(2)!.trim();
+          if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+            value = value
+                .substring(1, value.length - 1)
+                .replaceAllMapped(RegExp(r'\\(.)'), (x) => x.group(1)!);
+          }
+          switch (key) {
+            case 'layout':
+              layoutName = value.toLowerCase();
+            case 'theme':
+              themeName = value;
+            case 'label':
+              label = value;
+            case 'ref':
+              ref = value;
+            case 'index':
+              final clean = sanitizeIndex(value);
+              final dup = indexes.any((k) => normalizeIndex(k) == normalizeIndex(clean));
+              if (clean.isNotEmpty && !dup) indexes.add(clean);
+          }
         }
         continue;
       }
@@ -128,7 +178,9 @@ abstract final class MarkdownDeck {
     if (!hasDirective && title.isEmpty && content.isEmpty) return null;
 
     final layout = SlideLayout.values.asNameMap()[layoutName] ??
-        (content.any((l) => l.trimLeft().startsWith('>'))
+        (ref != null
+            ? SlideLayout.lyrics
+            : content.any((l) => l.trimLeft().startsWith('>'))
             ? SlideLayout.quote
             : content.any(_bullet.hasMatch)
                 ? SlideLayout.bullets
@@ -137,6 +189,8 @@ abstract final class MarkdownDeck {
     var text = '';
     switch (layout) {
       case SlideLayout.title:
+      case SlideLayout.lyrics:
+      case SlideLayout.bible:
         text = content.map((l) => l.trim()).join('\n');
       case SlideLayout.bullets:
         text = content.map((l) => l.replaceFirst(_bullet, '').trim()).join('\n');
@@ -158,9 +212,12 @@ abstract final class MarkdownDeck {
     return Slide(
       id: newId(),
       title: title,
-      body: text,
+      body: ref != null ? '' : text,
+      label: label,
       layout: layout,
       theme: _themeIndex(themeName),
+      ref: ref,
+      indexes: indexes,
     );
   }
 
