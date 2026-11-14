@@ -34,7 +34,6 @@ Future<void> main() async {
   runApp(const SlidesApp());
 }
 
-
 class SlidesApp extends StatelessWidget {
   const SlidesApp({super.key});
 
@@ -61,7 +60,6 @@ class SlidesApp extends StatelessWidget {
     );
   }
 }
-
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -154,10 +152,15 @@ class _HomePageState extends State<HomePage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Discard unsaved changes?'),
-        content: Text('\u201C${deck.name}\u201D has changes that are not saved to a file.'),
+        content: Text(
+            '\u201C${deck.name}\u201D has changes that are not saved to a file.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Discard')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Discard')),
         ],
       ),
     );
@@ -198,7 +201,8 @@ class _HomePageState extends State<HomePage> {
       );
       if (path == null) return;
       final lower = path.toLowerCase();
-      if (!lower.endsWith('.md') && !lower.endsWith('.markdown')) path = '$path.md';
+      if (!lower.endsWith('.md') && !lower.endsWith('.markdown'))
+        path = '$path.md';
     }
     try {
       await saveDeckFile(deck, path);
@@ -253,7 +257,8 @@ class _HomePageState extends State<HomePage> {
       listenable: deck,
       builder: (context, _) {
         if (!deck.loaded) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+              body: Center(child: CircularProgressIndicator()));
         }
         final wide = MediaQuery.sizeOf(context).width >= 900;
         final hasSlides = deck.slides.isNotEmpty;
@@ -286,9 +291,11 @@ class _HomePageState extends State<HomePage> {
           bindings: {
             ...both(LogicalKeyboardKey.keyO, _openFile),
             ...both(LogicalKeyboardKey.keyS, _saveFile),
-            ...both(LogicalKeyboardKey.keyS, () => _saveFile(saveAs: true), shift: true),
+            ...both(LogicalKeyboardKey.keyS, () => _saveFile(saveAs: true),
+                shift: true),
             ...both(LogicalKeyboardKey.keyN, _newDeck),
-            const SingleActivator(LogicalKeyboardKey.f5): () => _present(_selIndex),
+            const SingleActivator(LogicalKeyboardKey.f5): () =>
+                _present(_selIndex),
           },
           child: Focus(
             autofocus: true,
@@ -303,9 +310,11 @@ class _HomePageState extends State<HomePage> {
                       height: 32,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
-                        gradient: LinearGradient(colors: [cs.primary, cs.tertiary]),
+                        gradient:
+                            LinearGradient(colors: [cs.primary, cs.tertiary]),
                       ),
-                      child: Icon(Icons.slideshow_rounded, size: 18, color: cs.onPrimary),
+                      child: Icon(Icons.slideshow_rounded,
+                          size: 18, color: cs.onPrimary),
                     ),
                     const SizedBox(width: 12),
                     Flexible(
@@ -338,7 +347,8 @@ class _HomePageState extends State<HomePage> {
                       PopupMenuItem(value: 'new', child: Text('New deck')),
                       PopupMenuItem(value: 'open', child: Text('Open\u2026')),
                       PopupMenuItem(value: 'save', child: Text('Save')),
-                      PopupMenuItem(value: 'saveAs', child: Text('Save as\u2026')),
+                      PopupMenuItem(
+                          value: 'saveAs', child: Text('Save as\u2026')),
                     ],
                   ),
                   IconButton(
@@ -434,12 +444,16 @@ class SlideList extends StatelessWidget {
       key: ValueKey(s.id),
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
-        color: selected ? cs.primaryContainer.withValues(alpha: 0.3) : Colors.transparent,
+        color: selected
+            ? cs.primaryContainer.withValues(alpha: 0.3)
+            : Colors.transparent,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: selected ? cs.primary : cs.outlineVariant.withValues(alpha: 0.5),
+            color: selected
+                ? cs.primary
+                : cs.outlineVariant.withValues(alpha: 0.5),
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -474,7 +488,8 @@ class SlideList extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: SlideThumb(deck.resolve(s), repeat: s.ref != null),
+                        child:
+                            SlideThumb(deck.resolve(s), repeat: s.ref != null),
                       ),
                       if (s.indexes.isNotEmpty)
                         Padding(
@@ -486,7 +501,9 @@ class SlideList extends StatelessWidget {
                             style: Theme.of(context)
                                 .textTheme
                                 .labelSmall
-                                ?.copyWith(color: cs.primary, fontWeight: FontWeight.w600),
+                                ?.copyWith(
+                                    color: cs.primary,
+                                    fontWeight: FontWeight.w600),
                           ),
                         ),
                     ],
@@ -515,7 +532,8 @@ class SlideList extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = deck.slides.length;
     final filtering = query.trim().isNotEmpty;
-    final matches = filtering ? matchingSlides(deck.slides, query) : const <int>[];
+    final matches =
+        filtering ? matchingSlides(deck.slides, query) : const <int>[];
 
     final Widget body;
     if (n == 0) {
@@ -526,7 +544,8 @@ class SlideList extends StatelessWidget {
           : ListView.builder(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
               itemCount: matches.length,
-              itemBuilder: (context, k) => _tile(context, matches[k], reorderable: false),
+              itemBuilder: (context, k) =>
+                  _tile(context, matches[k], reorderable: false),
             );
     } else {
       body = ReorderableListView.builder(
@@ -572,7 +591,8 @@ class SlideList extends StatelessWidget {
               isDense: true,
               hintText: 'Search by index, e.g. Jo1:1',
               prefixIcon: const Icon(Icons.search_rounded),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+              border:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             ),
           ),
         ),
@@ -649,7 +669,8 @@ class _EditorPaneState extends State<EditorPane> {
     if (slide == null) return;
     final key = sanitizeIndex(text ?? _idx.text);
     if (key.isEmpty) return;
-    final dup = slide.indexes.any((k) => normalizeIndex(k) == normalizeIndex(key));
+    final dup =
+        slide.indexes.any((k) => normalizeIndex(k) == normalizeIndex(key));
     if (!dup) widget.deck.update(slide.id, indexes: [...slide.indexes, key]);
     _idx.clear();
     _idxFocus.requestFocus();
@@ -659,8 +680,8 @@ class _EditorPaneState extends State<EditorPane> {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final title = slide.title.trim();
-    final canUseTitle =
-        title.isNotEmpty && !slide.indexes.any((k) => normalizeIndex(k) == normalizeIndex(title));
+    final canUseTitle = title.isNotEmpty &&
+        !slide.indexes.any((k) => normalizeIndex(k) == normalizeIndex(title));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -681,8 +702,8 @@ class _EditorPaneState extends State<EditorPane> {
                 for (final k in slide.indexes)
                   InputChip(
                     label: Text(k),
-                    onDeleted: () =>
-                        widget.deck.update(slide.id, indexes: [...slide.indexes]..remove(k)),
+                    onDeleted: () => widget.deck.update(slide.id,
+                        indexes: [...slide.indexes]..remove(k)),
                   ),
               ],
             ),
@@ -708,7 +729,8 @@ class _EditorPaneState extends State<EditorPane> {
               alignment: Alignment.centerLeft,
               child: ActionChip(
                 avatar: const Icon(Icons.bolt_rounded, size: 18),
-                label: Text('Use title: $title', maxLines: 1, overflow: TextOverflow.ellipsis),
+                label: Text('Use title: $title',
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
                 onPressed: () => _addIndex(title),
               ),
             ),
@@ -732,7 +754,8 @@ class _EditorPaneState extends State<EditorPane> {
         final repeating = isLyrics && slide.ref != null;
         final labels = widget.deck.sectionLabels(except: id);
         final refNow = slide.ref?.trim().toLowerCase();
-        final refValue = labels.where((l) => l.toLowerCase() == refNow).firstOrNull;
+        final refValue =
+            labels.where((l) => l.toLowerCase() == refNow).firstOrNull;
 
         final titleLabel = switch (slide.layout) {
           SlideLayout.quote => 'Attribution',
@@ -749,15 +772,18 @@ class _EditorPaneState extends State<EditorPane> {
         };
         final bodyHelp = switch (slide.layout) {
           SlideLayout.bullets => 'One bullet per line',
-          SlideLayout.lyrics => 'One line per row. Two to four lines per slide reads best.',
-          SlideLayout.bible => 'One verse per line, each starting with its number',
+          SlideLayout.lyrics =>
+            'One line per row. Two to four lines per slide reads best.',
+          SlideLayout.bible =>
+            'One verse per line, each starting with its number',
           _ => null,
         };
         InputDecoration deco(String label, {String? help}) => InputDecoration(
               labelText: label,
               helperText: help,
               alignLabelWithHint: true,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+              border:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
             );
 
         final fields = <Widget>[
@@ -770,7 +796,8 @@ class _EditorPaneState extends State<EditorPane> {
               ),
               value: repeating,
               onChanged: (on) => on
-                  ? widget.deck.update(id, ref: labels.isEmpty ? '' : labels.first)
+                  ? widget.deck
+                      .update(id, ref: labels.isEmpty ? '' : labels.first)
                   : widget.deck.update(id, clearRef: true),
             ),
             const SizedBox(height: 8),
@@ -786,7 +813,10 @@ class _EditorPaneState extends State<EditorPane> {
                   hint: Text(labels.isEmpty
                       ? 'No sections yet. Give another lyrics slide a section label.'
                       : 'Choose a section'),
-                  items: [for (final l in labels) DropdownMenuItem(value: l, child: Text(l))],
+                  items: [
+                    for (final l in labels)
+                      DropdownMenuItem(value: l, child: Text(l))
+                  ],
                   onChanged: (v) {
                     if (v != null) widget.deck.update(id, ref: v);
                   },
@@ -805,8 +835,10 @@ class _EditorPaneState extends State<EditorPane> {
                 controller: _label,
                 decoration: isLyrics
                     ? deco('Section label (only you see it)',
-                        help: 'Verse 1, Chorus, Bridge. Other slides can repeat it.')
-                    : deco('Translation', help: 'Shown small next to the reference'),
+                        help:
+                            'Verse 1, Chorus, Bridge. Other slides can repeat it.')
+                    : deco('Translation',
+                        help: 'Shown small next to the reference'),
                 onChanged: (v) => widget.deck.update(id, label: v),
               ),
               const SizedBox(height: 16),
@@ -852,7 +884,11 @@ class _EditorPaneState extends State<EditorPane> {
                   children: [
                     for (final (l, icon, name) in const [
                       (SlideLayout.title, Icons.title_rounded, 'Title'),
-                      (SlideLayout.bullets, Icons.format_list_bulleted_rounded, 'Bullets'),
+                      (
+                        SlideLayout.bullets,
+                        Icons.format_list_bulleted_rounded,
+                        'Bullets'
+                      ),
                       (SlideLayout.quote, Icons.format_quote_rounded, 'Quote'),
                       (SlideLayout.lyrics, Icons.music_note_rounded, 'Lyrics'),
                       (SlideLayout.bible, Icons.menu_book_rounded, 'Bible'),
@@ -928,4 +964,3 @@ class _EditorPaneState extends State<EditorPane> {
     );
   }
 }
-
