@@ -1,14 +1,37 @@
+import 'package:uuid/data.dart';
+import 'package:uuid/rng.dart';
+import 'package:uuid/v4.dart';
+import 'package:uuid/uuid.dart';
+
 class EntityId {
-  static int _idCounter = 0;
+  static final uuid = UuidV4(goptions: GlobalOptions(MathRNG()));
 
-  static String _newId() =>
-      '${DateTime.now().microsecondsSinceEpoch}-${_idCounter++}';
+  late final String _id;
+  EntityId() : _id = uuid.generate();
 
-  final String _key;
-  EntityId() : _key = _newId();
+  EntityId.fromString(String? str) {
+    if (str == null) {
+      _id = uuid.generate();
+      return;
+    }
 
-  EntityId.fromString(String? str) : _key = str ?? _newId();
+    if (Uuid.isValidUUID(fromString: str)) {
+      _id = str;
+    }
+  }
 
   @override
-  String toString() => _key;
+  bool operator ==(other) {
+    if (other is EntityId && other._id == _id) {
+      return true;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode => _id.hashCode;
+
+  @override
+  String toString() => _id;
 }
