@@ -4,7 +4,9 @@ class SlideTheme {
   const SlideTheme(this.name, this.gradient, this.accent, {this.dark = true});
   factory SlideTheme.fromName(String? name) => kThemes[name] ?? stage;
 
+  // NOTE: name should be unique!
   final String name;
+
   final List<Color> gradient;
   final Color accent;
   final bool dark;
@@ -13,6 +15,18 @@ class SlideTheme {
   @override
   String toString() => name;
 
+  @override
+  operator ==(other) {
+    if (other is SlideTheme && name.hashCode == other.hashCode) {
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  int get hashCode => name.hashCode;
+
+  // TODO: create a way to add new themes using UI
   static const midnight = SlideTheme(
       'Midnight', [Color(0xFF0F172A), Color(0xFF312E81)], Color(0xFF93C5FD));
 
@@ -39,9 +53,9 @@ class SlideTheme {
     'Midnight': midnight,
     'Coral': coral,
     'Lagoon': lagoon,
-    'Moss': lagoon,
-    'Paper': lagoon,
-    'Graphite': lagoon,
-    'Stage': lagoon,
+    'Moss': moss,
+    'Paper': paper,
+    'Graphite': graphite,
+    'Stage': stage,
   };
 }

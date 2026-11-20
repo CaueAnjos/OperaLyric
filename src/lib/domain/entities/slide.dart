@@ -4,22 +4,14 @@ import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
 
 class Slide extends Entity {
-  const Slide({
-    required this.id,
+  Slide({
+    EntityId? id,
     this.title = '',
     this.body = '',
     this.label = '',
     this.layout = SlideLayout.title,
     this.theme = SlideTheme.stage,
-  });
-
-  Slide.newSlide({
-    this.title = '',
-    this.body = '',
-    this.label = '',
-    this.layout = SlideLayout.title,
-    this.theme = SlideTheme.stage,
-  }) : id = EntityId();
+  }) : id = id ?? EntityId();
 
   @override
   final EntityId id;
