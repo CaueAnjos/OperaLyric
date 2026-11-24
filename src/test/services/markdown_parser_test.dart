@@ -85,32 +85,5 @@ Start a slide with `# Title`
 Bullets are plain `- ` lines
 A directive comment sets layout and theme''');
     });
-
-    test("test", () async {
-      final parser = MarkdownParser();
-      var encodedDeck = '''
-
-# hello akjdkajkfj
-
-akjsdkfjaksdjfkaj
-
-kajsdkjfaksdjf
-
----two
----
-
-# haktjhkajtkajtk
-akjfakjfkajfa
-
----
-''';
-
-      final deck = await parser.parseStream(
-          Stream.value(encodedDeck).transform(const LineSplitter()));
-
-      encodedDeck = parser.encodeDeck(deck);
-
-      expect(encodedDeck, "");
-    });
   });
 }
