@@ -8,7 +8,6 @@ class Slide extends Entity {
     EntityId? id,
     this.title = '',
     this.body = '',
-    this.label = '',
     this.layout = SlideLayout.title,
     this.theme = SlideTheme.stage,
   }) : id = id ?? EntityId();
@@ -21,7 +20,6 @@ class Slide extends Entity {
 
   final String title;
   final String body;
-  final String label;
 
   Slide copyWith({
     required EntityId id,
@@ -35,7 +33,6 @@ class Slide extends Entity {
         id: id,
         title: title ?? this.title,
         body: body ?? this.body,
-        label: label ?? this.label,
         layout: layout ?? this.layout,
         theme: theme ?? this.theme,
       );
@@ -44,7 +41,6 @@ class Slide extends Entity {
         'id': id.toString(),
         'title': title,
         'body': body,
-        'label': label,
         'layout': layout.name,
         'theme': theme.toString(),
       };
@@ -53,7 +49,6 @@ class Slide extends Entity {
         id: EntityId.fromString(json['id'] as String?),
         title: json['title'] as String? ?? '',
         body: json['body'] as String? ?? '',
-        label: json['label'] as String? ?? '',
         layout:
             SlideLayout.values.asNameMap()[json['layout']] ?? SlideLayout.title,
         theme: SlideTheme.fromName(json['theme'] as String?),

@@ -20,7 +20,6 @@ void main() {
       expect(slide1.theme, slide2.theme);
       expect(slide1.title, slide2.title);
       expect(slide1.body, slide2.body);
-      expect(slide1.label, slide2.label);
     });
 
     test("copyWith should create a new Slide with changes", () {
