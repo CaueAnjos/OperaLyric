@@ -1,27 +1,21 @@
-import 'dart:convert';
+import 'dart:async';
 
-final _tokenSeparetor = RegExp(r"\s+");
+class Tokenizer extends StreamTransformerBase<String, String> {
+  const Tokenizer();
 
-/// Receives [Stream<List<int>>] with the text and returns [Stream<String>] with each token
-Stream<String> tokenizeFromStream(Stream<List<int>> textStream) async* {
-  final strStream = textStream.transform(utf8.decoder);
+  /// A token is a word (`\w+`) or a special character (`\S`)
+  /// I am considering that any non-white space character is a special character
+  static final _tokenDelimiter = RegExp(r"\w+|\S+");
 
-  await for (final token in tokenizeFromStringStream(strStream)) {
-    yield token;
-  }
-}
+  @override
+  Stream<String> bind(Stream<String> stream) async* {
+    await for (final chunck in stream) {
+      for (final match in _tokenDelimiter.allMatches(chunck)) {
+        final token = match.group(0);
+        if (token == null) continue;
 
-/// Receives [Stream<String>] with the text and returns [Stream<String>] with each token
-Stream<String> tokenizeFromStringStream(Stream<String> textStream) async* {
-  final lines = textStream.transform(const LineSplitter());
-
-  await for (final line in lines) {
-    for (final token in line.split(_tokenSeparetor)) {
-      if (token.isNotEmpty) yield token;
+        yield token;
+      }
     }
-
-    yield "\n";
   }
-
-  yield "";
 }

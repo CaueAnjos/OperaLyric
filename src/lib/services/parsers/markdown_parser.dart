@@ -92,6 +92,8 @@ final _buildSlide =
     layout: _metaAttrs["layout"] ?? SlideLayout.title,
     theme: _metaAttrs["theme"] ?? SlideTheme.stage,
   );
+
+  context.result.slides.add(slide);
 });
 
 class MarkdownParser extends Parser<Deck> {
