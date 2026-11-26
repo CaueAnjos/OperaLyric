@@ -3,8 +3,6 @@ import 'dart:async';
 class Tokenizer extends StreamTransformerBase<String, String> {
   const Tokenizer();
 
-  /// A token is a word (`\w+`) or a special character (`\S`)
-  /// I am considering that any non-white space character is a special character
   static final _tokenDelimiter = RegExp(r"\w+|\S+");
 
   @override
