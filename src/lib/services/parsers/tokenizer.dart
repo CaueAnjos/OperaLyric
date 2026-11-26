@@ -1,19 +1,76 @@
 import 'dart:async';
+import 'dart:collection';
+import 'dart:convert';
 
-class Tokenizer extends StreamTransformerBase<String, String> {
-  const Tokenizer();
+import 'package:async/async.dart';
 
-  static final _tokenDelimiter = RegExp(r"\w+|\S+");
+/// It is essentially just a string view
+class Token {
+  Token(this.line, this.start, this.end);
+
+  final String line;
+  final int start;
+  final int end;
+
+  int get length => end - start;
 
   @override
-  Stream<String> bind(Stream<String> stream) async* {
-    await for (final chunck in stream) {
-      for (final match in _tokenDelimiter.allMatches(chunck)) {
-        final token = match.group(0);
-        if (token == null) continue;
+  String toString() {
+    return line.substring(start, end);
+  }
+}
 
-        yield token;
-      }
+class TokenStream {
+  TokenStream(Stream<String> stream)
+      : _lines = StreamQueue(stream.transform(const LineSplitter()));
+  final StreamQueue<String> _lines;
+  String _currentLine = "";
+
+  final _tokens = Queue<Token>();
+
+  /// First line is 0
+  int lineNumber = -1;
+  int cursor = 0;
+
+  Future<bool> get hasLines => _lines.hasNext;
+
+  Future<String> get peekLine async => _lines.peek;
+
+  Future<String> get nextLine async {
+    lineNumber++;
+    cursor = 0;
+    _currentLine = await _lines.next;
+
+    // Full line tokenized by default after changing lines
+    tokenize();
+
+    return _currentLine;
+  }
+
+  static final defaultTokenDelimiter = RegExp(r"\w+|\S+");
+
+  /// Used to change how the line is tokenized
+  /// It re-tokenize the non consumed section of the line
+  void tokenize([RegExp? tokenDelimiter]) {
+    final delimiter = tokenDelimiter ?? defaultTokenDelimiter;
+    _tokens.clear();
+
+    for (final match in delimiter.allMatches(_currentLine, cursor)) {
+      final token = Token(_currentLine, match.start, match.end);
+      _tokens.add(token);
     }
+  }
+
+  bool get hasTokens => _tokens.isNotEmpty;
+
+  Token get peek {
+    final token = _tokens.first;
+    return token;
+  }
+
+  Token get consume {
+    final token = _tokens.removeFirst();
+    cursor = token.end;
+    return token;
   }
 }
