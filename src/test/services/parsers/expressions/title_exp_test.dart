@@ -18,7 +18,7 @@ void main() {
       expect(title.failed, false);
     });
 
-    test("should evaluate a title", () async {
+    test("should return a error for broken title", () async {
       final encodedTitle = "# ";
 
       final tokens = TokenStream(Stream.value(encodedTitle));
