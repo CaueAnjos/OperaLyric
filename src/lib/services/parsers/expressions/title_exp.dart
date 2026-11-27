@@ -3,23 +3,32 @@ import 'dart:async';
 import 'package:OperaLyric/services/parsers/expressions/expression.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
 
+/// Expression: `# This is a title`
 class TitleExp extends Expression<String> {
   static final _trigger = RegExp(r"^#+ $");
   static final _tokenDelimiter = RegExp(r"#+ |.+");
 
   @override
-  Future<String?> evaluate(TokenStream tokens) async {
+  Future<Evaluation<String>> evaluate(TokenStream tokens) async {
     tokens.tokenize(_tokenDelimiter);
 
-    // Needs to be at the begin of the line
-    if (tokens.cursor != 0) return null;
+    if (tokens.cursor != 0) {
+      return Evaluation.error(
+          tokens, "title should be at the start of the line");
+    }
 
-    if (_trigger.firstMatch(tokens.peek.toString()) == null) return null;
+    final token = tokens.hasTokens ? tokens.peek.toString() : "";
+    if (_trigger.firstMatch(token) == null) {
+      return Evaluation.error(tokens, "this is not a title");
+    }
+
     tokens.consume;
 
-    // The `title` should be matched here
-    // # this is a title
-    //   ^^^^^^^^^^^^^^^ => this the second token `RegExp(r"#+ |.+")`
-    return tokens.consume.toString();
+    if (!tokens.hasTokens) {
+      return Evaluation.error(
+          tokens, "expected to find a title token, but did not find any");
+    }
+
+    return Evaluation.success(tokens.consume.toString());
   }
 }
