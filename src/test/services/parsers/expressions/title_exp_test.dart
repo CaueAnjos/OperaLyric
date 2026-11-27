@@ -13,7 +13,22 @@ void main() {
       final titleExp = TitleExp();
       final title = await titleExp.evaluate(tokens);
 
-      expect(title, "this is a title!");
+      expect(title.result, "this is a title!");
+      expect(title.successful, true);
+      expect(title.failed, false);
+    });
+
+    test("should evaluate a title", () async {
+      final encodedTitle = "# ";
+
+      final tokens = TokenStream(Stream.value(encodedTitle));
+      await tokens.nextLine;
+
+      final titleExp = TitleExp();
+      final title = await titleExp.evaluate(tokens);
+
+      expect(title.failed, true);
+      expect(title.successful, false);
     });
 
     test("should not evaluate non title", () async {
@@ -25,7 +40,9 @@ void main() {
       final titleExp = TitleExp();
       final title = await titleExp.evaluate(tokens);
 
-      expect(title, null);
+      expect(title.result, null);
+      expect(title.successful, false);
+      expect(title.failed, true);
     });
   });
 }
