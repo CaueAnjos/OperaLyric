@@ -1,5 +1,5 @@
-import 'package:async/async.dart' show StreamQueue;
+import 'package:OperaLyric/services/parsers/tokenizer.dart';
 
 abstract class Expression<T> {
-  Future<T?> evaluate(StreamQueue<String> tokens);
+  Future<T?> evaluate(TokenStream tokens);
 }
