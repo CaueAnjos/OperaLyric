@@ -1,51 +1,25 @@
 import 'dart:async';
 
 import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:async/async.dart';
-
-/// TitleExp needs a custom `Tokenizer`
-class TitleTokenizer extends StreamTransformerBase<String, String> {
-  const TitleTokenizer();
-
-  static final _tokenDelimiter = RegExp(r"\S+");
-
-  @override
-  Stream<String> bind(Stream<String> stream) async* {
-    await for (final chunck in stream) {
-      for (final match in _tokenDelimiter.allMatches(chunck)) {
-        final token = match.group(0);
-        if (token == null) continue;
-
-        yield token;
-      }
-    }
-  }
-}
+import 'package:OperaLyric/services/parsers/tokenizer.dart';
 
 class TitleExp extends Expression<String> {
-  static final _trigger = RegExp(r"^#+$");
+  static final _trigger = RegExp(r"^#+ $");
+  static final _tokenDelimiter = RegExp(r"#+ |.+");
 
   @override
-  Future<String?> evaluate(StreamQueue<String> tokens) async {
-    var token = await tokens.peek;
-    if (_trigger.firstMatch(token) == null) return null;
-    await tokens.next;
+  Future<String?> evaluate(TokenStream tokens) async {
+    tokens.tokenize(_tokenDelimiter);
 
-    // Start evaluating the title
-    final textAccumulator = StringBuffer();
-    var hasNext = await tokens.hasNext;
+    // Needs to be at the begin of the line
+    if (tokens.cursor != 0) return null;
 
-    while (true) {
-      token = await tokens.next;
+    if (_trigger.firstMatch(tokens.peek.toString()) == null) return null;
+    tokens.consume;
 
-      textAccumulator.write(token);
-      hasNext = await tokens.hasNext;
-
-      if (hasNext) {
-        textAccumulator.write(" ");
-      } else {
-        return textAccumulator.toString();
-      }
-    }
+    // The `title` should be matched here
+    // # this is a title
+    //   ^^^^^^^^^^^^^^^ => this the second token `RegExp(r"#+ |.+")`
+    return tokens.consume.toString();
   }
 }
