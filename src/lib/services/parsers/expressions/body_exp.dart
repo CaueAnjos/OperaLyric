@@ -1,12 +1,26 @@
 import 'package:OperaLyric/services/parsers/expressions/expression.dart';
+import 'package:OperaLyric/services/parsers/expressions/slide_delimiter_exp.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
 
 /// Expression: `this is a body`
 ///```
 ///This is a big body
+///---
 ///```
 class BodyExp extends Expression<String> {
-  static final _bodyEnd = RegExp(r"^-+$|^-*\s*\n|^$");
+  Future<bool> isBodyEmpty(TokenStream tokens) async {
+    final delimiterExp = SlideDelimiterExp();
+    if ((await delimiterExp.evaluate(tokens)).successful) {
+      return true;
+    }
+
+    var line = await tokens.peekRelevantLine;
+    if (line != null) {
+      return false;
+    }
+
+    return true;
+  }
 
   @override
   Future<Evaluation<String>> evaluate(TokenStream tokens) async {
@@ -15,24 +29,21 @@ class BodyExp extends Expression<String> {
           tokens, "body should begin at the start of the line");
     }
 
+    if (await isBodyEmpty(tokens)) return Evaluation.success("");
+
     final body = StringBuffer();
+    var line = await tokens.goToRelevantLine;
 
-    if (await tokens.goToRelevantLine == null) {
-      return Evaluation.error(tokens, "expected to see at least one line");
-    }
+    while (line != null) {
+      final delimiterExp = SlideDelimiterExp();
+      if ((await delimiterExp.evaluate(tokens)).successful) break;
 
-    var line = tokens.peek.line;
-    while (_bodyEnd.firstMatch(line) == null) {
       body.writeln(line);
 
-      line = await tokens.hasLines ? await tokens.nextLine : "";
+      line = await tokens.hasLines ? await tokens.nextLine : null;
     }
 
     final out = body.toString().trim();
-
-    if (out.isEmpty) {
-      return Evaluation.error(tokens, "body is empty");
-    }
 
     return Evaluation.success(out);
   }
