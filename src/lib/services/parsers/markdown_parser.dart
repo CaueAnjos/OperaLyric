@@ -1,37 +1,29 @@
-import 'dart:convert';
-
+import 'package:OperaLyric/domain/entities/slide.dart';
+import 'package:OperaLyric/services/parsers/expressions/expression.dart';
+import 'package:OperaLyric/services/parsers/expressions/slide_exp.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
 import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:async/async.dart';
-
-import "expressions/meta_attr_line_exp.dart";
 
 abstract class MarkdownParser {
-  static Future<Deck?> parse(Stream<String> text) async {
-    final lines = text.transform(const LineSplitter());
-    await for (final line in lines) {
-      final tokens =
-          StreamQueue(Stream.value(line).transform(const Tokenizer()));
+  static Future<Evaluation<Deck>> parse(Stream<String> text) async {
+    final tokens = TokenStream(text);
+    await tokens.nextLine;
 
-      var eval = await MetaAttibuteLineExp.evaluate(tokens);
+    final slides = <Slide>[];
 
-      // No expression evaluated
-      if (eval == null) return null;
-
-      var layout = SlideLayout.title;
-      if (eval["layout"] is String) {
-        layout =
-            SlideLayout.values.asMap()[eval["layout"]] ?? SlideLayout.title;
+    while (true) {
+      final slideExp = SlideExp();
+      final eval = await slideExp.evaluate(tokens);
+      if (eval.failed) {
+        return Evaluation.error(tokens, eval.failureReason);
       }
 
-      var theme = SlideTheme.stage;
-      if (eval["theme"] is String) {
-        theme = SlideTheme.fromName(eval["theme"]);
-      }
+      slides.add(eval.result!);
 
-      return Slide(layout: layout, theme: theme);
+      if ((await tokens.nextRelevantLine).$1 == null) break;
+      await tokens.goToRelevantLine;
     }
 
-    return null;
+    return Evaluation.success(Deck(slides));
   }
 }
