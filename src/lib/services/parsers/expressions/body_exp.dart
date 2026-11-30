@@ -17,11 +17,8 @@ class BodyExp extends Expression<String> {
 
     final body = StringBuffer();
 
-    while (!tokens.hasTokens) {
-      if (!await tokens.hasLines) {
-        return Evaluation.error(tokens, "expected to see at least one line");
-      }
-      await tokens.nextLine;
+    if (await tokens.goToRelevantLine == null) {
+      return Evaluation.error(tokens, "expected to see at least one line");
     }
 
     var line = tokens.peek.line;

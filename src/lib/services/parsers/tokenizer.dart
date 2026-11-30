@@ -47,6 +47,18 @@ class TokenStream {
     return _currentLine;
   }
 
+  /// Consume lines until it finds a line that has tokens
+  Future<String?> get goToRelevantLine async {
+    while (!hasTokens) {
+      if (!await hasLines) {
+        return null;
+      }
+      await nextLine;
+    }
+
+    return _currentLine;
+  }
+
   static final defaultTokenDelimiter = RegExp(r"\w+|\S+");
 
   /// Used to change how the line is tokenized

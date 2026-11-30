@@ -15,15 +15,6 @@ import 'package:OperaLyric/services/parsers/tokenizer.dart';
 // ---
 /// ```
 class SlideExp extends Expression<Slide> {
-  Future jumpToUsefulLine(TokenStream tokens) async {
-    while (!tokens.hasTokens) {
-      if (!await tokens.hasLines) {
-        return Evaluation.error(tokens, "expected to see at least one line");
-      }
-      await tokens.nextLine;
-    }
-  }
-
   @override
   Future<Evaluation<Slide>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {
@@ -31,7 +22,9 @@ class SlideExp extends Expression<Slide> {
           tokens, "slide should be at the start of the line");
     }
 
-    await jumpToUsefulLine(tokens);
+    if (await tokens.goToRelevantLine == null) {
+      return Evaluation.error(tokens, "expected to see at least one line");
+    }
 
     final metaExp = MetaAttibuteLineExp();
     final titleExp = TitleExp();
@@ -43,7 +36,9 @@ class SlideExp extends Expression<Slide> {
       await tokens.nextLine;
     }
 
-    await jumpToUsefulLine(tokens);
+    if (await tokens.goToRelevantLine == null) {
+      return Evaluation.error(tokens, "expected to see at least one line");
+    }
 
     final evalTitle = await titleExp.evaluate(tokens);
     if (evalTitle.failed) {
