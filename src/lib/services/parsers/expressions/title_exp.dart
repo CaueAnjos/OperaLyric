@@ -27,6 +27,9 @@ class TitleExp extends Expression<String> {
           tokens, "expected to find a title token, but did not find any");
     }
 
-    return Evaluation.success(tokens.consume.toString());
+    final title = tokens.consume.toString();
+    await tokens.nextLine;
+
+    return Evaluation.success(title);
   }
 }
