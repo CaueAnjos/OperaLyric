@@ -23,6 +23,7 @@ class Token {
 class TokenStream {
   TokenStream(Stream<String> stream)
       : _lines = StreamQueue(stream.transform(const LineSplitter()));
+
   final StreamQueue<String> _lines;
   String _currentLine = "";
 
@@ -34,9 +35,14 @@ class TokenStream {
 
   Future<bool> get hasLines => _lines.hasNext;
 
-  Future<String> get peekLine async => _lines.peek;
+  Future<String?> get peekLine async {
+    if (!await hasLines) return null;
+    return await _lines.peek;
+  }
 
-  Future<String> get nextLine async {
+  Future<String?> get nextLine async {
+    if (!await hasLines) return null;
+
     lineNumber++;
     cursor = 0;
     _currentLine = await _lines.next;
