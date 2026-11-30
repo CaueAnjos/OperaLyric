@@ -13,6 +13,43 @@ void main() {
       expect(tokens.hasTokens, false);
     });
 
+    test("peekLine should get the next line without consuming it", () async {
+      final text = '''
+<!-- layout: title; theme: Midnight -->
+# Markdown decks
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      expect(await tokens.peekLine, await tokens.peekLine);
+    });
+
+    test("peekLine should return null when there is no next line", () async {
+      final text = '''
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      expect(await tokens.peekLine, null);
+    });
+
+    test("nextLine should get the next line and consuming it", () async {
+      final text = '''
+<!-- layout: title; theme: Midnight -->
+# Markdown decks
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      expect(await tokens.nextLine, "<!-- layout: title; theme: Midnight -->");
+      expect(await tokens.nextLine, "# Markdown decks");
+    });
+
+    test("nextLine should return null when there is no next line", () async {
+      final text = '''
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      expect(await tokens.peekLine, null);
+    });
+
     test("consume should consume tokens when parsing line by line", () async {
       final text = '''
 <!-- layout: title; theme: Midnight -->
