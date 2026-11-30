@@ -53,36 +53,45 @@ class TokenStream {
     return _currentLine;
   }
 
-  /// Consume lines until it finds a line that has tokens
-  Future<String?> get goToRelevantLine async {
-    var count = 1;
+  /// Returns the next relevant line, if any, and the number of lines skipped.
+  Future<(String?, int)> get nextRelevantLine async {
+    var count = 0;
     var line = "";
-    while (line.isEmpty) {
-      final lines = await _lines.lookAhead(count);
-      if (lines.isEmpty || lines.length < count) return null;
 
+    while (line.isEmpty) {
+      final lines = await _lines.lookAhead(++count);
+      if (lines.isEmpty || lines.length < count) return (null, count);
       line = lines.last;
-      count++;
     }
 
-    _lines.skip(count);
-    lineNumber += count - 1;
-    return line;
+    return (line, count);
+  }
+
+  /// Consume lines until it finds a line that has tokens
+  Future<String?> get goToRelevantLine async {
+    if (_currentLine.isNotEmpty && cursor < _currentLine.length) {
+      return _currentLine;
+    }
+
+    final jump = await nextRelevantLine;
+
+    _lines.skip(jump.$2);
+    cursor = 0;
+    lineNumber += jump.$2;
+    _currentLine = jump.$1 ?? "";
+    tokenize();
+
+    return jump.$1;
   }
 
   /// Same as `goToRelevantLine`, but does not consume lines
   Future<String?> get peekRelevantLine async {
-    var count = 1;
-    var line = "";
-    while (line.isEmpty) {
-      final lines = await _lines.lookAhead(count);
-      if (lines.isEmpty || lines.length < count) return null;
-
-      line = lines.last;
-      count++;
+    if (_currentLine.isNotEmpty && cursor < _currentLine.length) {
+      return _currentLine;
     }
 
-    return line;
+    final jump = await nextRelevantLine;
+    return jump.$1;
   }
 
   static final defaultTokenDelimiter = RegExp(r"\w+|\S+");

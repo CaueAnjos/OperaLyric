@@ -190,6 +190,44 @@ this is a body
       ]);
     });
 
+    test("nextRelevantLine should not consume lines", () async {
+      final text = '''
+
+
+
+
+
+this is a relevant line
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.nextRelevantLine;
+
+      expect(line.$1, "this is a relevant line");
+      expect(line.$2, 5);
+      expect(tokens.lineNumber, 0);
+    });
+
+    test("nextRelevantLine should not consider the current line", () async {
+      final text = '''
+this is not a relevant line
+
+
+this is a relevant line
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.nextRelevantLine;
+
+      expect(line.$1, "this is a relevant line");
+      expect(line.$2, 3);
+      expect(tokens.lineNumber, 0);
+    });
+
     test("peekRelevanteLine should not consume lines", () async {
       final text = '''
 
@@ -229,7 +267,7 @@ this is a relevant line
       expect(line, null);
     });
 
-    test("peekRelevanteLine should not consider the current line", () async {
+    test("peekRelevanteLine should consider the current line", () async {
       final text = "this is a relevant line";
 
       final tokens = TokenStream(Stream.value(text));
@@ -237,7 +275,7 @@ this is a relevant line
 
       final line = await tokens.peekRelevantLine;
 
-      expect(line, null);
+      expect(line, "this is a relevant line");
     });
 
     test("goToRelevantLine should consume lines", () async {
@@ -258,9 +296,11 @@ this is a relevant line
 
       expect(line, "this is a relevant line");
       expect(tokens.lineNumber, 6);
+      expect(tokens.cursor, 0);
+      expect(tokens.hasTokens, true);
     });
 
-    test("goToRelevantLine should not consider the current line", () async {
+    test("goToRelevantLine should consider the current line", () async {
       final text = "this is a relevant line";
 
       final tokens = TokenStream(Stream.value(text));
@@ -268,7 +308,7 @@ this is a relevant line
 
       final line = await tokens.peekRelevantLine;
 
-      expect(line, null);
+      expect(line, "this is a relevant line");
     });
 
     test("goToRelevantLine should return null when there is no relevant lines",
