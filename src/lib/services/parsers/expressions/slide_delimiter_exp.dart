@@ -7,17 +7,14 @@ class SlideDelimiterExp extends Expression<Object> {
 
   @override
   Future<Evaluation<Object>> evaluate(TokenStream tokens) async {
-    final line =
-        !tokens.hasTokens ? await tokens.peekRelevantLine : tokens.peek.line;
+    final line = await tokens.peekRelevantLine;
 
     if (line == null || _separatorDelimiter.firstMatch(line) == null) {
       return Evaluation.error(tokens, "this line is not a separator");
     }
 
     await tokens.goToRelevantLine;
-    if (await tokens.hasLines) {
-      await tokens.nextLine;
-    }
+    await tokens.nextLine;
 
     return Evaluation.success(Object);
   }

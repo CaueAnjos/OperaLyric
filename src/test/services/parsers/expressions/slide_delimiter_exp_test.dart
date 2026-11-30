@@ -23,6 +23,8 @@ void main() {
       expect(eval.failureMessage, "");
       expect(eval.successful, true);
       expect(eval.failed, false);
+      expect(tokens.lineNumber, 5);
+      expect(tokens.cursor, 0);
       expect(tokens.peek.line, "# This is the next slide");
     });
 
