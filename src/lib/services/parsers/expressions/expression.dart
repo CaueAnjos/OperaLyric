@@ -1,14 +1,15 @@
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
 
 class Evaluation<T> {
-  Evaluation.error(TokenStream tokens, String message) {
-    failureReason = "At [${tokens.lineNumber};${tokens.cursor}]: $message";
-  }
+  Evaluation.error(TokenStream tokens, String reason)
+      : failureReason = reason,
+        failureMessage = "At [${tokens.lineNumber}:${tokens.cursor}]: $reason";
 
   Evaluation.success(this.result);
 
   T? result;
-  late String failureReason;
+  String failureReason = "";
+  String failureMessage = "";
   bool get successful => result != null;
   bool get failed => result == null;
 }
