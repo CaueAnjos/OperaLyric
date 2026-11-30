@@ -22,31 +22,24 @@ class SlideExp extends Expression<Slide> {
           tokens, "slide should be at the start of the line");
     }
 
-    if (await tokens.goToRelevantLine == null) {
-      return Evaluation.error(tokens, "expected to see at least one line");
-    }
+    await tokens.goToRelevantLine;
 
     final metaExp = MetaAttibuteLineExp();
-    final titleExp = TitleExp();
-    final bodyExp = BodyExp();
-
     final evalMeta = await metaExp.evaluate(tokens);
     final attrs = evalMeta.result;
-    if (evalMeta.successful) {
-      await tokens.nextLine;
-    }
 
-    if (await tokens.goToRelevantLine == null) {
-      return Evaluation.error(tokens, "expected to see at least one line");
-    }
+    await tokens.goToRelevantLine;
 
+    final titleExp = TitleExp();
     final evalTitle = await titleExp.evaluate(tokens);
     if (evalTitle.failed) {
       return Evaluation.error(tokens, evalTitle.failureReason);
     }
-    await tokens.nextLine;
     final title = evalTitle.result!;
 
+    await tokens.goToRelevantLine;
+
+    final bodyExp = BodyExp();
     final evalBody = await bodyExp.evaluate(tokens);
     if (evalBody.failed) {
       return Evaluation.error(tokens, evalBody.failureReason);
