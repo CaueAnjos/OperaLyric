@@ -13,7 +13,7 @@ class MetaAttibuteLineExp extends Expression<MetaAttributes> {
   Future<Evaluation<MetaAttributes>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {
       return Evaluation.error(
-          tokens, "title should be at the start of the line");
+          tokens, "metta attr line should be at the start of the line");
     }
 
     var token = tokens.hasTokens ? tokens.peek.toString() : "";
@@ -45,6 +45,8 @@ class MetaAttibuteLineExp extends Expression<MetaAttributes> {
 
       if (separator == _triggerEnd) break;
     }
+
+    await tokens.nextLine;
 
     return Evaluation.success(attrs);
   }
