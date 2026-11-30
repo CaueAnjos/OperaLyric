@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:OperaLyric/services/parsers/expressions/expression.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
 
