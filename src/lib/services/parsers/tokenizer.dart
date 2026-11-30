@@ -49,14 +49,34 @@ class TokenStream {
 
   /// Consume lines until it finds a line that has tokens
   Future<String?> get goToRelevantLine async {
-    while (!hasTokens) {
-      if (!await hasLines) {
-        return null;
-      }
-      await nextLine;
+    var count = 1;
+    var line = "";
+    while (line.isEmpty) {
+      final lines = await _lines.lookAhead(count);
+      if (lines.isEmpty || lines.length < count) return null;
+
+      line = lines.last;
+      count++;
     }
 
-    return _currentLine;
+    _lines.skip(count);
+    lineNumber += count - 1;
+    return line;
+  }
+
+  /// Same as `goToRelevantLine`, but does not consume lines
+  Future<String?> get peekRelevantLine async {
+    var count = 1;
+    var line = "";
+    while (line.isEmpty) {
+      final lines = await _lines.lookAhead(count);
+      if (lines.isEmpty || lines.length < count) return null;
+
+      line = lines.last;
+      count++;
+    }
+
+    return line;
   }
 
   static final defaultTokenDelimiter = RegExp(r"\w+|\S+");

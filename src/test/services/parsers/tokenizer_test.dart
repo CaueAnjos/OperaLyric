@@ -152,5 +152,105 @@ this is a body
         '-->'
       ]);
     });
+
+    test("peekRelevanteLine should not consume lines", () async {
+      final text = '''
+
+
+
+
+
+
+this is a relevant line
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.peekRelevantLine;
+
+      expect(line, "this is a relevant line");
+      expect(tokens.lineNumber, 0);
+    });
+
+    test("peekRelevanteLine should return null when there is no relevant lines",
+        () async {
+      final text = '''
+
+
+
+
+
+
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.peekRelevantLine;
+
+      expect(line, null);
+    });
+
+    test("peekRelevanteLine should not consider the current line", () async {
+      final text = "this is a relevant line";
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.peekRelevantLine;
+
+      expect(line, null);
+    });
+
+    test("goToRelevantLine should consume lines", () async {
+      final text = '''
+
+
+
+
+
+
+this is a relevant line
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.goToRelevantLine;
+
+      expect(line, "this is a relevant line");
+      expect(tokens.lineNumber, 6);
+    });
+
+    test("goToRelevantLine should not consider the current line", () async {
+      final text = "this is a relevant line";
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.peekRelevantLine;
+
+      expect(line, null);
+    });
+
+    test("goToRelevantLine should return null when there is no relevant lines",
+        () async {
+      final text = '''
+
+
+
+
+
+
+''';
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final line = await tokens.peekRelevantLine;
+
+      expect(line, null);
+    });
   });
 }
