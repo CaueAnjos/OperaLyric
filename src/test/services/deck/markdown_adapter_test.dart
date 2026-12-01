@@ -1,16 +1,14 @@
-import 'dart:convert';
-
 import 'package:OperaLyric/domain/entities/deck.dart';
 import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
-import 'package:OperaLyric/services/deck/markdown_parser.dart';
+import 'package:OperaLyric/services/deck/markdown_adapter.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group("MarkdownParser", () {
-    test("encodeDeck should follow the standard", () {
-      var parser = MarkdownParser();
+  group("MarkdownAdapter", () {
+    test("encodeDeck should follow the standard", () async {
+      var parser = MarkdownAdapter();
       var deck = Deck([
         Slide(
             title: "Hello",
@@ -28,7 +26,7 @@ three
             theme: SlideTheme.moss)
       ]);
 
-      var encodedDeck = parser.encodeDeck(deck);
+      var encodedDeck = await parser.encodeDeck(deck);
 
       expect(encodedDeck, '''
 <!-- layout: title; theme: Coral -->
@@ -48,7 +46,7 @@ three
     });
 
     test("parseStream should follow the standard", () async {
-      var parser = MarkdownParser();
+      var parser = MarkdownAdapter();
 
       var encodeDeck = '''
 <!-- layout: title; theme: Midnight -->
@@ -66,8 +64,7 @@ Bullets are plain `- ` lines
 A directive comment sets layout and theme
 ''';
 
-      final deck = await parser.parseStream(
-          Stream.value(encodeDeck).transform(const LineSplitter()));
+      final deck = await parser.parseStream(Stream.value(encodeDeck));
 
       expect(deck.slides.length, 2);
 
