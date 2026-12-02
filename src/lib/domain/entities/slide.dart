@@ -15,14 +15,13 @@ class Slide extends Entity {
   @override
   final EntityId id;
 
-  final SlideLayout layout;
-  final SlideTheme theme;
-
-  final String title;
-  final String body;
+  SlideLayout layout;
+  SlideTheme theme;
+  String title;
+  String body;
 
   Slide copyWith({
-    required EntityId id,
+    EntityId? id,
     String? title,
     String? body,
     String? label,
