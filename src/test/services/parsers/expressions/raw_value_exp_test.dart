@@ -1,70 +1,80 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:OperaLyric/services/parsers/expressions/raw_value_exp.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
-import 'package:test/test.dart';
 
 void main() {
   group("RawValueExp", () {
-    test("show evalute to a int", () async {
+    late RawValueExp exp;
+
+    setUp(() {
+      exp = RawValueExp();
+    });
+
+    test("should evalute to a int", () async {
       final text = "10";
 
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final rawExp = RawValueExp();
-      final value = await rawExp.evaluate(tokens);
+      final value = await exp.evaluate(tokens);
 
-      expect(value.successful, true);
-      expect(value.failed, false);
-      expect(value.result is int, true);
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is int, isTrue);
       expect(value.result, 10);
     });
 
-    test("show evalute to a double", () async {
+    test("should evalute to a double", () async {
       final text = "10.5";
 
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final rawExp = RawValueExp();
-      final value = await rawExp.evaluate(tokens);
+      final value = await exp.evaluate(tokens);
 
-      expect(value.successful, true);
-      expect(value.failed, false);
-      expect(value.result is double, true);
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is double, isTrue);
       expect(value.result, 10.5);
     });
 
-    test("show evalute to a string", () async {
+    test("should evalute to a string when text", () async {
       final text = "ten";
 
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final rawExp = RawValueExp();
-      final value = await rawExp.evaluate(tokens);
+      final value = await exp.evaluate(tokens);
 
-      expect(value.successful, true);
-      expect(value.failed, false);
-      expect(value.result is String, true);
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is String, isTrue);
       expect(value.result, "ten");
     });
 
-    test("show evalute to a string", () async {
+    test("should evalute to a string when 'text'", () async {
       final text = "'ten'";
 
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final rawExp = RawValueExp();
-      final value = await rawExp.evaluate(tokens);
+      final value = await exp.evaluate(tokens);
 
-      expect(value.successful, true);
-      expect(value.failed, false);
-      expect(value.result is String, true);
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is String, isTrue);
       expect(value.result, "ten");
     });
 
-    test("show evalute to a string", () async {
+    test('should evalute to a string when "text"', () async {
       final text = '"ten"';
 
       final tokens = TokenStream(Stream.value(text));
@@ -73,13 +83,15 @@ void main() {
       final rawExp = RawValueExp();
       final value = await rawExp.evaluate(tokens);
 
-      expect(value.successful, true);
-      expect(value.failed, false);
-      expect(value.result is String, true);
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is String, isTrue);
       expect(value.result, "ten");
     });
 
-    test("show evalute to a string", () async {
+    test('should evalute to a string when ""', () async {
       final text = '""';
 
       final tokens = TokenStream(Stream.value(text));
@@ -88,10 +100,45 @@ void main() {
       final rawExp = RawValueExp();
       final value = await rawExp.evaluate(tokens);
 
-      expect(value.successful, true);
-      expect(value.failed, false);
-      expect(value.result is String, true);
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is String, isTrue);
       expect(value.result, "");
+    });
+
+    test("should evalute to a string when ''", () async {
+      final text = "''";
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final rawExp = RawValueExp();
+      final value = await rawExp.evaluate(tokens);
+
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is String, isTrue);
+      expect(value.result, "");
+    });
+
+    test("should evalute to a string when '10'", () async {
+      final text = "'10'";
+
+      final tokens = TokenStream(Stream.value(text));
+      await tokens.nextLine;
+
+      final value = await exp.evaluate(tokens);
+
+      expect(value.failureMessage, isEmpty);
+      expect(value.successful, isTrue);
+      expect(value.failed, isFalse);
+      expect(value.result, isNotNull);
+      expect(value.result is String, isTrue);
+      expect(value.result, "10");
     });
   });
 }

@@ -16,7 +16,7 @@ class RawValueExp extends Expression<dynamic> {
           tokens, "expected to find a token, but did not find any");
     }
 
-    final token = tokens.peek.toString();
+    final token = tokens.peek?.toString() ?? "";
     final match = _validRawValue.firstMatch(token);
 
     if (match == null) {
