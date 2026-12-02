@@ -1,6 +1,7 @@
 import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
+import 'package:path/path.dart';
 
 class Deck {
   Deck(this.slides, {this.filePath});
@@ -8,6 +9,9 @@ class Deck {
   List<Slide> slides;
   String? filePath;
   bool dirty = false;
+
+  static String nameFromPath(String? path) =>
+      basename(withoutExtension(path ?? "Utitled"));
 
   Deck copyWith({
     List<Slide>? slides,
