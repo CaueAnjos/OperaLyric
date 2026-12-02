@@ -1,3 +1,4 @@
+import 'package:OperaLyric/domain/entities/id.dart';
 import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
@@ -8,6 +9,27 @@ class Deck {
   List<Slide> slides;
   String? filePath;
   bool dirty = false;
+
+  Deck copyWith({
+    List<Slide>? slides,
+    String? filePath,
+  }) =>
+      Deck(
+          slides ?? this.slides.map((s) => s.copyWith(id: EntityId())).toList(),
+          filePath: filePath ?? this.filePath);
+
+  Map<String, dynamic> toJson() => {
+        "filePath": filePath,
+        "dirty": dirty,
+        "slides": slides.map((s) => s.toJson()).toList(),
+      };
+
+  Deck.fromJson(Map<String, dynamic> json)
+      : filePath = json["filePath"] as String?,
+        dirty = json["dirty"] as bool? ?? false,
+        slides = (json["slides"] as List? ?? const [])
+            .map((s) => Slide.fromJson(s))
+            .toList();
 
   static final Deck starterDeck = Deck([
     Slide(
