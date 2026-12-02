@@ -1,8 +1,9 @@
 import 'package:OperaLyric/domain/entities/deck.dart';
+import 'package:OperaLyric/services/parsers/expressions/expression.dart';
 
 abstract class DeckAdapter {
   List<String> get fileExtensions;
 
-  Future<Deck?> loadFromFile(String filePath);
+  Future<Evaluation<Deck>?> loadFromFile(String filePath);
   Future<void> saveToFile(Deck deck);
 }

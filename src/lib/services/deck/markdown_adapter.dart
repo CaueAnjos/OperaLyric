@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/services/deck/deck_adapter.dart';
 import 'package:OperaLyric/services/encoders/deck_to_markdown.dart';
+import 'package:OperaLyric/services/parsers/expressions/expression.dart';
 import 'package:OperaLyric/services/parsers/markdown_parser.dart';
 import 'package:path/path.dart' as path;
 
@@ -12,26 +12,23 @@ class MarkdownAdapter implements DeckAdapter {
   @override
   List<String> get fileExtensions => const ["md"];
 
-  Future<Deck> parseStream(Stream<String> lines) async {
-    final eval = await MarkdownParser.parse(lines);
-    if (eval.failed) {
-      throw FormatException(eval.failureMessage);
-    }
-
-    return eval.result!;
+  Future<Evaluation<Deck>> parseStream(Stream<String> lines) async {
+    return MarkdownParser.parse(lines);
   }
 
   @override
-  Future<Deck?> loadFromFile(String filePath) async {
+  Future<Evaluation<Deck>?> loadFromFile(String filePath) async {
     final file = File(filePath);
     if (!await file.exists()) return null;
 
     final lines = file.openRead().transform(utf8.decoder);
 
-    final deck = await parseStream(lines);
-    deck.filePath = path.normalize(filePath);
+    final eval = await parseStream(lines);
+    if (eval.successful) {
+      eval.result!.filePath = path.normalize(filePath);
+    }
 
-    return deck;
+    return eval;
   }
 
   @override
@@ -47,6 +44,6 @@ class MarkdownAdapter implements DeckAdapter {
   }
 
   Future<String> encodeDeck(Deck deck) async {
-    return await DeckToMarkdown.encode(deck).join();
+    return DeckToMarkdown.encode(deck).join();
   }
 }

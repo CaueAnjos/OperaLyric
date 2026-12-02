@@ -1,15 +1,20 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:OperaLyric/domain/entities/deck.dart';
 import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
 import 'package:OperaLyric/services/deck/markdown_adapter.dart';
-import 'package:test/test.dart';
 
 void main() {
   group("MarkdownAdapter", () {
-    test("encodeDeck should follow the standard", () async {
-      var parser = MarkdownAdapter();
-      var deck = Deck([
+    late MarkdownAdapter adapter;
+    late String encodedDeck;
+    late Deck deck;
+
+    setUp(() {
+      adapter = MarkdownAdapter();
+
+      deck = Deck([
         Slide(
             title: "Hello",
             body: "Main title",
@@ -20,15 +25,12 @@ void main() {
             body: '''
 one
 two
-three
-''',
+three''',
             layout: SlideLayout.bullets,
             theme: SlideTheme.moss)
       ]);
 
-      var encodedDeck = await parser.encodeDeck(deck);
-
-      expect(encodedDeck, '''
+      encodedDeck = '''
 <!-- layout: title; theme: Coral -->
 # Hello
 
@@ -41,46 +43,42 @@ Main title
 
 one
 two
-three
-''');
+three''';
+    });
+
+    test("encodeDeck should follow the standard", () async {
+      await expectLater(adapter.encodeDeck(deck), completion(encodedDeck));
     });
 
     test("parseStream should follow the standard", () async {
-      var parser = MarkdownAdapter();
+      final eval = await adapter.parseStream(Stream.value(encodedDeck));
 
-      var encodeDeck = '''
-<!-- layout: title; theme: Midnight -->
-# Markdown decks
+      expect(eval.failureReason, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(eval.result, isNotNull);
 
-One file is one deck. Slides are split by a line with three dashes.
-
----
-
-<!-- layout: bullets; theme: Lagoon -->
-# The format
-
-Start a slide with `# Title`
-Bullets are plain `- ` lines
-A directive comment sets layout and theme
-''';
-
-      final deck = await parser.parseStream(Stream.value(encodeDeck));
-
-      expect(deck.slides.length, 2);
-
-      expect(deck.slides[0].title, "Markdown decks");
-      expect(deck.slides[0].layout, SlideLayout.title);
-      expect(deck.slides[0].theme, SlideTheme.midnight);
-      expect(deck.slides[0].body,
-          "One file is one deck. Slides are split by a line with three dashes.");
-
-      expect(deck.slides[1].title, "The format");
-      expect(deck.slides[1].layout, SlideLayout.bullets);
-      expect(deck.slides[1].theme, SlideTheme.lagoon);
-      expect(deck.slides[1].body, '''
-Start a slide with `# Title`
-Bullets are plain `- ` lines
-A directive comment sets layout and theme''');
+      expect(
+          eval.result!.slides,
+          isA<List<Slide>>()
+              .having(
+                  (s) => s.length, "slide.length", equals(deck.slides.length))
+              .having((s) => s[0].title, "slide[0].title",
+                  equals(deck.slides[0].title))
+              .having((s) => s[0].body, "slide[0].body",
+                  equals(deck.slides[0].body))
+              .having((s) => s[0].layout, "s[0].layout",
+                  equals(deck.slides[0].layout))
+              .having(
+                  (s) => s[0].theme, "s[0].theme", equals(deck.slides[0].theme))
+              .having(
+                  (s) => s[1].title, "s[1].title", equals(deck.slides[1].title))
+              .having(
+                  (s) => s[1].body, "s[1].body", equals(deck.slides[1].body))
+              .having((s) => s[1].layout, "s[1].layout",
+                  equals(deck.slides[1].layout))
+              .having((s) => s[1].theme, "s[1].theme",
+                  equals(deck.slides[1].theme)));
     });
   });
 }
