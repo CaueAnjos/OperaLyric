@@ -10,14 +10,11 @@ class EntityId {
   EntityId() : _id = uuid.generate();
 
   EntityId.fromString(String? str) {
-    if (str == null) {
+    if (str == null || !Uuid.isValidUUID(fromString: str)) {
       _id = uuid.generate();
       return;
     }
-
-    if (Uuid.isValidUUID(fromString: str)) {
-      _id = str;
-    }
+    _id = str;
   }
 
   @override
