@@ -13,7 +13,7 @@ class KeyValueExp extends Expression<KeyValue> {
   Future<Evaluation<KeyValue>> evaluate(TokenStream tokens) async {
     tokens.tokenize(_tokenDelimiter);
 
-    var key = tokens.hasTokens ? tokens.peek.toString() : "";
+    var key = tokens.peek?.toString() ?? "";
     final match = _validKey.firstMatch(key);
     if (match == null) {
       return Evaluation.error(
@@ -23,7 +23,7 @@ class KeyValueExp extends Expression<KeyValue> {
     key = match.namedGroup("key")!;
     tokens.consume;
 
-    final separetor = tokens.hasTokens ? tokens.peek.toString() : "";
+    final separetor = tokens.peek?.toString() ?? "";
     if (separetor != ":") {
       return Evaluation.error(tokens,
           "expected to find a key separetor token, but found `$separetor`");
