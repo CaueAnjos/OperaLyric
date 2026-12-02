@@ -1,11 +1,17 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:OperaLyric/services/parsers/expressions/slide_exp.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
-import 'package:test/test.dart';
 
 void main() {
   group("SlideExp", () {
+    late SlideExp exp;
+
+    setUp(() {
+      exp = SlideExp();
+    });
+
     test("should evaluate to slide", () async {
       final text = '''
 <!-- layout: bullets; theme: Stage -->
@@ -17,17 +23,17 @@ This is a test Slide
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, "");
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(eval.result, isNotNull);
 
-      expect(eval.result!.title, "Hello");
-      expect(eval.result!.body, "This is a test Slide");
-      expect(eval.result!.layout, SlideLayout.bullets);
-      expect(eval.result!.theme, SlideTheme.stage);
+      expect(eval.result!.title, equals("Hello"));
+      expect(eval.result!.body, equals("This is a test Slide"));
+      expect(eval.result!.layout, equals(SlideLayout.bullets));
+      expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
     test("should evaluate to slide without meta attr line", () async {
@@ -40,17 +46,17 @@ This is a test Slide
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, "");
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(eval.result, isNotNull);
 
-      expect(eval.result!.title, "Hello");
-      expect(eval.result!.body, "This is a test Slide");
-      expect(eval.result!.layout, SlideLayout.title);
-      expect(eval.result!.theme, SlideTheme.stage);
+      expect(eval.result!.title, equals("Hello"));
+      expect(eval.result!.body, equals("This is a test Slide"));
+      expect(eval.result!.layout, equals(SlideLayout.title));
+      expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
     test("should evaluate to slide with padding", () async {
@@ -69,17 +75,17 @@ This is a test Slide
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, "");
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(eval.result, isNotNull);
 
-      expect(eval.result!.title, "Hello");
-      expect(eval.result!.body, "This is a test Slide");
-      expect(eval.result!.layout, SlideLayout.bullets);
-      expect(eval.result!.theme, SlideTheme.stage);
+      expect(eval.result!.title, equals("Hello"));
+      expect(eval.result!.body, equals("This is a test Slide"));
+      expect(eval.result!.layout, equals(SlideLayout.bullets));
+      expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
     test(
@@ -99,17 +105,17 @@ This is a test Slide
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, "");
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(eval.result, isNotNull);
 
-      expect(eval.result!.title, "Hello");
-      expect(eval.result!.body, "This is a test Slide");
-      expect(eval.result!.layout, SlideLayout.bullets);
-      expect(eval.result!.theme, SlideTheme.stage);
+      expect(eval.result!.title, equals("Hello"));
+      expect(eval.result!.body, equals("This is a test Slide"));
+      expect(eval.result!.layout, equals(SlideLayout.bullets));
+      expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
     test("should evaluate to slide without body", () async {
@@ -118,23 +124,23 @@ This is a test Slide
 # Hello
 
 ---
-This is a test Slide
+This is not part of the slide
 ''';
 
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, "");
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(eval.result, isNotNull);
 
-      expect(eval.result!.title, "Hello");
-      expect(eval.result!.body, "");
-      expect(eval.result!.layout, SlideLayout.bullets);
-      expect(eval.result!.theme, SlideTheme.stage);
+      expect(eval.result!.title, equals("Hello"));
+      expect(eval.result!.body, isEmpty);
+      expect(eval.result!.layout, equals(SlideLayout.bullets));
+      expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
     test("should not evaluate to slide without title", () async {
@@ -147,11 +153,12 @@ This is a test Slide
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.successful, false);
-      expect(eval.failed, true);
+      expect(eval.failureMessage, isNotEmpty);
+      expect(eval.successful, isFalse);
+      expect(eval.failed, isTrue);
+      expect(eval.result, isNull);
     });
 
     test("should not evaluate to slide out of order", () async {
@@ -166,11 +173,12 @@ This is a test Slide
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final slideExp = SlideExp();
-      final eval = await slideExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.successful, false);
-      expect(eval.failed, true);
+      expect(eval.failureMessage, isNotEmpty);
+      expect(eval.successful, isFalse);
+      expect(eval.failed, isTrue);
+      expect(eval.result, isNull);
     });
   });
 }
