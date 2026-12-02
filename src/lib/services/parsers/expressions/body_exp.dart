@@ -40,7 +40,7 @@ class BodyExp extends Expression<String> {
 
       body.writeln(line);
 
-      line = await tokens.hasLines ? await tokens.nextLine : null;
+      line = await tokens.nextLine;
     }
 
     final out = body.toString().trim();
