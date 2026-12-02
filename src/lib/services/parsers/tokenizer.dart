@@ -25,7 +25,9 @@ class TokenStream {
       : _lines = StreamQueue(stream.transform(const LineSplitter()));
 
   final StreamQueue<String> _lines;
+
   String _currentLine = "";
+  String get currentLine => _currentLine;
 
   final _tokens = Queue<Token>();
 
@@ -60,7 +62,7 @@ class TokenStream {
 
     while (line.isEmpty) {
       final lines = await _lines.lookAhead(++count);
-      if (lines.isEmpty || lines.length < count) return (null, count);
+      if (lines.isEmpty || lines.length < count) return (null, 0);
       line = lines.last;
     }
 
@@ -110,12 +112,16 @@ class TokenStream {
 
   bool get hasTokens => _tokens.isNotEmpty;
 
-  Token get peek {
+  Token? get peek {
+    if (_tokens.isEmpty) return null;
+
     final token = _tokens.first;
     return token;
   }
 
-  Token get consume {
+  Token? get consume {
+    if (_tokens.isEmpty) return null;
+
     final token = _tokens.removeFirst();
     cursor = token.end;
     return token;
