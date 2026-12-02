@@ -6,7 +6,7 @@ class SlideDelimiterExp extends Expression<Object> {
   static final _separatorDelimiter = RegExp(r"^-{3,}\s*$");
 
   @override
-  Future<Evaluation<Object>> evaluate(TokenStream tokens) async {
+  Future<Evaluation<bool>> evaluate(TokenStream tokens) async {
     final line = await tokens.peekRelevantLine;
 
     if (line == null || _separatorDelimiter.firstMatch(line) == null) {
@@ -16,6 +16,6 @@ class SlideDelimiterExp extends Expression<Object> {
     await tokens.goToRelevantLine;
     await tokens.nextLine;
 
-    return Evaluation.success(Object);
+    return Evaluation.success(true);
   }
 }

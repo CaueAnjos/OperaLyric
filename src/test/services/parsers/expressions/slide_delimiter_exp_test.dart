@@ -1,9 +1,15 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:OperaLyric/services/parsers/expressions/slide_delimiter_exp.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
-import 'package:test/test.dart';
 
 void main() {
   group("SlideDelimiterExp", () {
+    late SlideDelimiterExp exp;
+
+    setUp(() {
+      exp = SlideDelimiterExp();
+    });
+
     test("should consume the delimiter", () async {
       final text = '''
 
@@ -17,15 +23,14 @@ void main() {
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final delimiterExp = SlideDelimiterExp();
-      final eval = await delimiterExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, "");
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
       expect(tokens.lineNumber, 5);
       expect(tokens.cursor, 0);
-      expect(tokens.peek.line, "# This is the next slide");
+      expect(tokens.currentLine, "# This is the next slide");
     });
 
     test("should not consume lines when there is no delimiter", () async {
@@ -41,16 +46,17 @@ void main() {
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final delimiterExp = SlideDelimiterExp();
-      final eval = await delimiterExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.successful, false);
-      expect(eval.failed, true);
-
-      expect(await tokens.nextLine, "");
+      expect(eval.failureMessage, isNotEmpty);
+      expect(eval.successful, isFalse);
+      expect(eval.failed, isTrue);
+      expect(tokens.lineNumber, 0);
+      expect(tokens.cursor, 0);
+      expect(tokens.currentLine, "");
     });
 
-    test("should evaluate when the delimiter is in the line", () async {
+    test("should evaluate when the delimiter is in current line", () async {
       final text = '''
 ---
 # This is the next slide
@@ -59,11 +65,14 @@ void main() {
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
 
-      final delimiterExp = SlideDelimiterExp();
-      final eval = await delimiterExp.evaluate(tokens);
+      final eval = await exp.evaluate(tokens);
 
-      expect(eval.successful, true);
-      expect(eval.failed, false);
+      expect(eval.failureMessage, isEmpty);
+      expect(eval.successful, isTrue);
+      expect(eval.failed, isFalse);
+      expect(tokens.lineNumber, 1);
+      expect(tokens.cursor, 0);
+      expect(tokens.currentLine, "# This is the next slide");
     });
   });
 }
