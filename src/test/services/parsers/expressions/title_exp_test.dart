@@ -1,48 +1,70 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:OperaLyric/services/parsers/expressions/title_exp.dart';
 import 'package:OperaLyric/services/parsers/tokenizer.dart';
-import 'package:test/test.dart';
 
 void main() {
   group("TitleExp", () {
+    late TitleExp exp;
+
+    setUp(() {
+      exp = TitleExp();
+    });
+
     test("should evaluate a title", () async {
       final encodedTitle = "# this is a title!";
 
       final tokens = TokenStream(Stream.value(encodedTitle));
       await tokens.nextLine;
 
-      final titleExp = TitleExp();
-      final title = await titleExp.evaluate(tokens);
+      final title = await exp.evaluate(tokens);
 
-      expect(title.result, "this is a title!");
-      expect(title.successful, true);
-      expect(title.failed, false);
+      expect(title.failureMessage, isEmpty);
+      expect(title.result, equals("this is a title!"));
+      expect(title.successful, isTrue);
+      expect(title.failed, isFalse);
     });
 
-    test("should return a error for broken title", () async {
+    test("should evaluate a title with multipla #", () async {
+      final encodedTitle = "##### this is a title!";
+
+      final tokens = TokenStream(Stream.value(encodedTitle));
+      await tokens.nextLine;
+
+      final title = await exp.evaluate(tokens);
+
+      expect(title.failureMessage, isEmpty);
+      expect(title.result, equals("this is a title!"));
+      expect(title.successful, isTrue);
+      expect(title.failed, isFalse);
+    });
+
+    test("should not evaluate a title when the title is empty", () async {
       final encodedTitle = "# ";
 
       final tokens = TokenStream(Stream.value(encodedTitle));
       await tokens.nextLine;
 
-      final titleExp = TitleExp();
-      final title = await titleExp.evaluate(tokens);
+      final title = await exp.evaluate(tokens);
 
-      expect(title.failed, true);
-      expect(title.successful, false);
+      expect(title.failureMessage, isNot(isEmpty));
+      expect(title.result, isNull);
+      expect(title.successful, isFalse);
+      expect(title.failed, isTrue);
     });
 
-    test("should not evaluate non title", () async {
+    test("should not evaluate a title when the text doens't start with #",
+        () async {
       final encodedTitle = "this is something else!";
 
       final tokens = TokenStream(Stream.value(encodedTitle));
       await tokens.nextLine;
 
-      final titleExp = TitleExp();
-      final title = await titleExp.evaluate(tokens);
+      final title = await exp.evaluate(tokens);
 
-      expect(title.result, null);
-      expect(title.successful, false);
-      expect(title.failed, true);
+      expect(title.failureMessage, isNot(isEmpty));
+      expect(title.result, isNull);
+      expect(title.successful, isFalse);
+      expect(title.failed, isTrue);
     });
   });
 }
