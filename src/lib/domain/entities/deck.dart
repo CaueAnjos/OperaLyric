@@ -1,4 +1,3 @@
-import 'package:OperaLyric/domain/entities/id.dart';
 import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
@@ -14,8 +13,7 @@ class Deck {
     List<Slide>? slides,
     String? filePath,
   }) =>
-      Deck(
-          slides ?? this.slides.map((s) => s.copyWith(id: EntityId())).toList(),
+      Deck(slides ?? this.slides.map((s) => s.copyWith()).toList(),
           filePath: filePath ?? this.filePath);
 
   Map<String, dynamic> toJson() => {

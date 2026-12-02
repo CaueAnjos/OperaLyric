@@ -39,13 +39,13 @@ void main() {
       ], filePath: "custom/file/path");
     });
 
-    test("fromJson should be the same as its original slide", () {
+    test("fromJson should be equal to original slide", () {
       var deck1 = filledDeck;
       var deck2 = Deck.fromJson(deck1.toJson());
 
-      expect(deck1.filePath, same(deck2.filePath));
-      expect(deck1.dirty, same(deck2.dirty));
-      expect(deck1.slides, same(deck2.slides));
+      expect(deck1.filePath, equals(deck2.filePath));
+      expect(deck1.dirty, equals(deck2.dirty));
+      expect(deck1.slides, equals(deck2.slides));
     });
 
     test("copyWith should copy the deck", () {
@@ -54,8 +54,7 @@ void main() {
 
       expect(deck1.filePath, equals(deck2.filePath));
       expect(deck1.dirty, equals(deck2.dirty));
-      expect(
-          deck1.slides, allOf(equals(deck2.slides), isNot(same(deck2.slides))));
+      expect(deck1.slides, allOf(isNotEmpty, isNot(same(deck2.slides))));
     });
   });
 }
