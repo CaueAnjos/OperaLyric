@@ -16,7 +16,7 @@ class MetaAttibuteLineExp extends Expression<MetaAttributes> {
           tokens, "metta attr line should be at the start of the line");
     }
 
-    var token = tokens.hasTokens ? tokens.peek.toString() : "";
+    var token = tokens.peek?.toString() ?? "";
     if (token != _triggerStart) {
       return Evaluation.error(tokens,
           "expected to find `$_triggerStart` token, but found `$token`");
