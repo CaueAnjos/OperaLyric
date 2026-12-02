@@ -58,7 +58,8 @@ class Playlist extends ChangeNotifier {
 }
 
 class PlaylistPage extends StatelessWidget {
-  const PlaylistPage({super.key, required this.playlist, required this.settings});
+  const PlaylistPage(
+      {super.key, required this.playlist, required this.settings});
   final Playlist playlist;
   final AppSettings settings;
 
@@ -96,10 +97,12 @@ class PlaylistPage extends StatelessWidget {
     }
     if (!context.mounted) return;
     if (slides.isEmpty) {
-      _snack(context, 'None of the files could be read, so there is nothing to present.');
+      _snack(context,
+          'None of the files could be read, so there is nothing to present.');
       return;
     }
-    await startPresentation(context, settings: settings, slides: slides, sources: sources);
+    await startPresentation(context,
+        settings: settings, slides: slides, sources: sources);
     if (context.mounted && skipped.isNotEmpty) {
       _snack(context, 'Skipped unreadable files: ${skipped.join(', ')}');
     }
@@ -160,7 +163,8 @@ class PlaylistPage extends StatelessWidget {
                         color: cs.surfaceContainerHigh,
                         borderRadius: BorderRadius.circular(14),
                         child: ListTile(
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14)),
                           leading: ReorderableDragStartListener(
                             index: i,
                             child: Row(
@@ -168,7 +172,9 @@ class PlaylistPage extends StatelessWidget {
                               children: [
                                 const Icon(Icons.drag_indicator_rounded),
                                 const SizedBox(width: 8),
-                                Text('${i + 1}', style: Theme.of(context).textTheme.labelLarge),
+                                Text('${i + 1}',
+                                    style:
+                                        Theme.of(context).textTheme.labelLarge),
                               ],
                             ),
                           ),
@@ -197,7 +203,8 @@ class PlaylistPage extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(paths.length == 1 ? '1 file' : '${paths.length} files'),
+                    child: Text(
+                        paths.length == 1 ? '1 file' : '${paths.length} files'),
                   ),
                   PresentButton(
                     settings: settings,
