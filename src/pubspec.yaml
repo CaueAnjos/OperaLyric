@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   shared_preferences: ^2.3.2
   # Pinned to v10: v11/v12 changed the API (static FilePicker.pickFiles, Uri? results).
-  file_picker: ^10.3.8
+  file_picker: ^13.4.1
   window_manager: ^0.5.1
   screen_retriever: ^0.2.0
   uuid: ^4.6.0
