@@ -1,10 +1,15 @@
+import 'package:OperaLyric/domain/entities/entity.dart';
+import 'package:OperaLyric/domain/entities/id.dart';
 import 'package:OperaLyric/domain/entities/slide.dart';
 import 'package:OperaLyric/domain/entities/slide_layout.dart';
 import 'package:OperaLyric/domain/entities/slide_theme.dart';
 import 'package:path/path.dart';
 
-class Deck {
-  Deck(this.slides, {this.filePath});
+class Deck extends Entity {
+  Deck(this.slides, {EntityId? id, this.filePath}) : id = id ?? EntityId();
+
+  @override
+  final EntityId id;
 
   List<Slide> slides;
   String? filePath;
@@ -21,13 +26,15 @@ class Deck {
           filePath: filePath ?? this.filePath);
 
   Map<String, dynamic> toJson() => {
+        "id": id.toString(),
         "filePath": filePath,
         "dirty": dirty,
         "slides": slides.map((s) => s.toJson()).toList(),
       };
 
   Deck.fromJson(Map<String, dynamic> json)
-      : filePath = json["filePath"] as String?,
+      : id = EntityId.fromString(json["id"] as String?),
+        filePath = json["filePath"] as String?,
         dirty = json["dirty"] as bool? ?? false,
         slides = (json["slides"] as List? ?? const [])
             .map((s) => Slide.fromJson(s))
