@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:OperaLyric/domain/entities/id.dart';
+import 'package:OperaLyric/domain/domain.dart';
 
 void main() {
   group("EntityId", () {

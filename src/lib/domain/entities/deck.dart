@@ -1,9 +1,5 @@
-import 'package:OperaLyric/domain/entities/entity.dart';
-import 'package:OperaLyric/domain/entities/id.dart';
-import 'package:OperaLyric/domain/entities/slide.dart';
-import 'package:OperaLyric/domain/entities/slide_layout.dart';
-import 'package:OperaLyric/domain/entities/slide_theme.dart';
 import 'package:path/path.dart';
+import 'entities.dart';
 
 class Deck extends Entity {
   Deck(this.slides, {EntityId? id, this.filePath}) : id = id ?? EntityId();

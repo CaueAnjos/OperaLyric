@@ -1,7 +1,4 @@
-import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/domain/entities/slide.dart';
-import 'package:OperaLyric/domain/entities/slide_layout.dart';
-import 'package:OperaLyric/domain/entities/slide_theme.dart';
+import 'package:OperaLyric/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
