@@ -122,9 +122,13 @@ class DeckNotifier extends ChangeNotifier {
     _persist();
   }
 
-  void newDeck() => replaceDeck(Deck([
-        Slide(title: 'Untitled slide', layout: SlideLayout.title),
-      ]));
+  void newDeck() => replaceDeck(
+        Deck(
+          slides: [
+            Slide(title: 'Untitled slide', layout: SlideLayout.title),
+          ],
+        ),
+      );
 
   void markSaved({String? path = ""}) {
     // Only if path == "" it uses _deck?.filePath

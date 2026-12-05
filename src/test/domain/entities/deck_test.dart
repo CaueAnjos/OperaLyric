@@ -6,7 +6,7 @@ void main() {
     late Deck filledDeck;
 
     setUp(() {
-      filledDeck = Deck([
+      filledDeck = Deck(slides: [
         Slide(
           title: 'Your first deck',
           body: 'Write slides on the left, present them full screen',

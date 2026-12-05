@@ -16,7 +16,7 @@ void main() {
     setUp(() {
       SharedPreferences.setMockInitialValues({});
       deckNotifier = DeckNotifier();
-      filledDeck = Deck([
+      filledDeck = Deck(slides: [
         Slide(
           title: 'Your first deck',
           body: 'Write slides on the left, present them full screen',

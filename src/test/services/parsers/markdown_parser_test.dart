@@ -34,7 +34,8 @@ A directive comment sets layout and theme
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
       expect(eval.result, isNotNull);
-      expect(eval.result!.slides.length, equals(2));
+      expect(eval.result!.slides, isNotNull);
+      expect(eval.result!.slides!.length, equals(2));
       expect(eval.result!.filePath, isNull);
       expect(eval.result!.dirty, isFalse);
 

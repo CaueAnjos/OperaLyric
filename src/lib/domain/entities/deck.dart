@@ -2,30 +2,41 @@ import 'package:path/path.dart';
 import 'entities.dart';
 
 class Deck extends Entity {
-  Deck(this.slides, {EntityId? id, this.filePath}) : id = id ?? EntityId();
+  Deck({
+    EntityId? id,
+    this.filePath,
+    this.slides,
+    this.dirty = false,
+  }) : id = id ?? EntityId();
 
   @override
   final EntityId id;
 
-  List<Slide> slides;
+  List<Slide>? slides;
   String? filePath;
-  bool dirty = false;
+  bool dirty;
+
+  bool get loaded => slides != null;
 
   static String nameFromPath(String? path) =>
       basename(withoutExtension(path ?? "Utitled"));
 
   Deck copyWith({
+    EntityId? id,
     List<Slide>? slides,
     String? filePath,
   }) =>
-      Deck(slides ?? this.slides.map((s) => s.copyWith()).toList(),
-          filePath: filePath ?? this.filePath);
+      Deck(
+        id: id ?? this.id,
+        slides: slides ?? this.slides?.map((s) => s.copyWith()).toList(),
+        filePath: filePath ?? this.filePath,
+      );
 
   Map<String, dynamic> toJson() => {
         "id": id.toString(),
         "filePath": filePath,
         "dirty": dirty,
-        "slides": slides.map((s) => s.toJson()).toList(),
+        "slides": slides?.map((s) => s.toJson()).toList(),
       };
 
   Deck.fromJson(Map<String, dynamic> json)
@@ -36,7 +47,7 @@ class Deck extends Entity {
             .map((s) => Slide.fromJson(s))
             .toList();
 
-  static final Deck starterDeck = Deck([
+  static final Deck starterDeck = Deck(slides: [
     Slide(
       title: 'Your first deck',
       body: 'Write slides on the left, present them full screen',

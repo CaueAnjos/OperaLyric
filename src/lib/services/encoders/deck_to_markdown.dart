@@ -3,10 +3,10 @@ import 'package:OperaLyric/domain/entities/slide.dart';
 
 abstract class DeckToMarkdown {
   static Stream<String> encode(Deck deck) async* {
-    for (int i = 0; i < deck.slides.length; i++) {
+    for (int i = 0; i < (deck.slides?.length ?? 0); i++) {
       if (i > 0) yield "\n\n---\n\n";
 
-      var encodedSlide = _encodeSlide(deck.slides[i]).toString();
+      var encodedSlide = _encodeSlide(deck.slides![i]).toString();
       yield encodedSlide;
     }
   }

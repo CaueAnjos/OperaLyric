@@ -14,7 +14,7 @@ void main() {
     setUp(() {
       adapter = MarkdownAdapter();
 
-      deck = Deck([
+      deck = Deck(slides: [
         Slide(
             title: "Hello",
             body: "Main title",
@@ -62,23 +62,23 @@ three''';
           eval.result!.slides,
           isA<List<Slide>>()
               .having(
-                  (s) => s.length, "slide.length", equals(deck.slides.length))
+                  (s) => s.length, "slide.length", equals(deck.slides?.length))
               .having((s) => s[0].title, "slide[0].title",
-                  equals(deck.slides[0].title))
+                  equals(deck.slides?[0].title))
               .having((s) => s[0].body, "slide[0].body",
-                  equals(deck.slides[0].body))
+                  equals(deck.slides?[0].body))
               .having((s) => s[0].layout, "s[0].layout",
-                  equals(deck.slides[0].layout))
+                  equals(deck.slides?[0].layout))
+              .having((s) => s[0].theme, "s[0].theme",
+                  equals(deck.slides?[0].theme))
+              .having((s) => s[1].title, "s[1].title",
+                  equals(deck.slides?[1].title))
               .having(
-                  (s) => s[0].theme, "s[0].theme", equals(deck.slides[0].theme))
-              .having(
-                  (s) => s[1].title, "s[1].title", equals(deck.slides[1].title))
-              .having(
-                  (s) => s[1].body, "s[1].body", equals(deck.slides[1].body))
+                  (s) => s[1].body, "s[1].body", equals(deck.slides?[1].body))
               .having((s) => s[1].layout, "s[1].layout",
-                  equals(deck.slides[1].layout))
+                  equals(deck.slides?[1].layout))
               .having((s) => s[1].theme, "s[1].theme",
-                  equals(deck.slides[1].theme)));
+                  equals(deck.slides?[1].theme)));
     });
   });
 }

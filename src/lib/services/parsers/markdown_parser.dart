@@ -24,6 +24,6 @@ abstract class MarkdownParser {
       await tokens.goToRelevantLine;
     }
 
-    return Evaluation.success(Deck(slides));
+    return Evaluation.success(Deck(slides: slides));
   }
 }
