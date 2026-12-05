@@ -19,6 +19,7 @@ dependencies:
   async: ^2.13.1
   multi_split_view: ^3.6.2
   mediatr: ^0.2.1
+  mocktail: ^1.0.5
 
 dev_dependencies:
   flutter_lints: ^5.0.0
