@@ -20,6 +20,7 @@ dependencies:
   multi_split_view: ^3.6.2
   mediatr: ^0.2.1
   mocktail: ^1.0.5
+  flutter_bloc: ^9.1.2
   get_it: ^9.3.0
 
 dev_dependencies:

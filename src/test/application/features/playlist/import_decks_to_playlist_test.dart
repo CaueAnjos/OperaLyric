@@ -19,7 +19,7 @@ void main() {
     sampleDecks = List.filled(10, Deck());
 
     mockDeckPicker = MockDeckPicker();
-    when(() => mockDeckPicker.picke())
+    when(() => mockDeckPicker.pick())
         .thenAnswer((_) => Future.value(sampleDecks));
 
     mockRepo = MockPlayListRepository();
@@ -39,7 +39,7 @@ void main() {
       await expectLater(handler.call(command), completes);
 
       expect(verify(() => mockRepo.addDecks(sampleDecks)).callCount, equals(1));
-      expect(verify(() => mockDeckPicker.picke()).callCount, equals(1));
+      expect(verify(() => mockDeckPicker.pick()).callCount, equals(1));
     });
   });
 }

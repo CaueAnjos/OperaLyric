@@ -15,7 +15,7 @@ final class ImportDecksToPlaylistHandler
 
   @override
   Future<void> call(ImportDecksToPlaylistCommand request) async {
-    final toAdd = await deckPicker.picke();
+    final toAdd = await deckPicker.pick();
     await playlistRepo.addDecks(toAdd);
   }
 }
