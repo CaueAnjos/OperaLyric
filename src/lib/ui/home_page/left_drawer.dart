@@ -1,5 +1,5 @@
-import 'package:OperaLyric/ui/core/clipped_min_width.dart' show ClippedMinWidth;
-import 'package:OperaLyric/ui/core/playlist.dart' show Playlist;
+import 'package:operalyric/ui/core/clipped_min_width.dart' show ClippedMinWidth;
+import 'package:operalyric/ui/core/playlist.dart' show Playlist;
 import 'package:flutter/material.dart';
 
 class LeftDrawer extends StatelessWidget {

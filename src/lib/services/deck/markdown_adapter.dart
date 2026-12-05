@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/services/deck/deck_adapter.dart';
-import 'package:OperaLyric/services/encoders/deck_to_markdown.dart';
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:OperaLyric/services/parsers/markdown_parser.dart';
+import 'package:operalyric/domain/entities/deck.dart';
+import 'package:operalyric/services/deck/deck_adapter.dart';
+import 'package:operalyric/services/encoders/deck_to_markdown.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/services/parsers/markdown_parser.dart';
 import 'package:path/path.dart' as path;
 
 class MarkdownAdapter implements DeckAdapter {

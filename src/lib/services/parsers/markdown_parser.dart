@@ -1,8 +1,8 @@
-import 'package:OperaLyric/domain/entities/slide.dart';
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:OperaLyric/services/parsers/expressions/slide_exp.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
-import 'package:OperaLyric/domain/entities/deck.dart';
+import 'package:operalyric/domain/entities/slide.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/services/parsers/expressions/slide_exp.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/domain/entities/deck.dart';
 
 abstract class MarkdownParser {
   static Future<Evaluation<Deck>> parse(Stream<String> text) async {

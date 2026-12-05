@@ -1,4 +1,4 @@
-import 'package:OperaLyric/application/application.dart';
+import 'package:operalyric/application/application.dart';
 import 'package:mediatr/mediatr.dart';
 
 final class ImportDecksToPlaylistCommand extends ICommand {}

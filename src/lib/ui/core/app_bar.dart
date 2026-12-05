@@ -22,7 +22,7 @@ class OperaAppBar extends StatelessWidget implements PreferredSizeWidget {
       height: 64,
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(children: [
-        const Text('OperaLyric',
+        const Text('operalyric',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
 
         const SizedBox(width: 10),

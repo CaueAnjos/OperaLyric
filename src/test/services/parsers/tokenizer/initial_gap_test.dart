@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
   group("TokenStream with initial gap sampleText", () {

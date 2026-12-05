@@ -1,4 +1,4 @@
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 class Evaluation<T> {
   Evaluation.error(TokenStream tokens, String reason)

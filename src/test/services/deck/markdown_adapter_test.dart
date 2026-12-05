@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/domain/entities/slide.dart';
-import 'package:OperaLyric/domain/entities/slide_layout.dart';
-import 'package:OperaLyric/domain/entities/slide_theme.dart';
-import 'package:OperaLyric/services/deck/markdown_adapter.dart';
+import 'package:operalyric/domain/entities/deck.dart';
+import 'package:operalyric/domain/entities/slide.dart';
+import 'package:operalyric/domain/entities/slide_layout.dart';
+import 'package:operalyric/domain/entities/slide_theme.dart';
+import 'package:operalyric/services/deck/markdown_adapter.dart';
 
 void main() {
   group("MarkdownAdapter", () {

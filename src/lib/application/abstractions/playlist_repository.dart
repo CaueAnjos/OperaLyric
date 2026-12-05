@@ -1,4 +1,4 @@
-import 'package:OperaLyric/domain/domain.dart';
+import 'package:operalyric/domain/domain.dart';
 
 abstract interface class IPlaylistRepository {
   Future<List<Deck>> get playlist;

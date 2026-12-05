@@ -1,5 +1,5 @@
-import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/services/notifiers/playlist_notifier.dart';
+import 'package:operalyric/domain/entities/deck.dart';
+import 'package:operalyric/services/notifiers/playlist_notifier.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 

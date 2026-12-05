@@ -1,6 +1,6 @@
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:OperaLyric/services/parsers/expressions/key_value_exp.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/services/parsers/expressions/key_value_exp.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 typedef MetaAttributes = Map<String, List<dynamic>>;
 

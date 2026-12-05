@@ -1,6 +1,6 @@
-import 'package:OperaLyric/ui/core/app_bar.dart' show OperaAppBar;
-import 'package:OperaLyric/ui/home_page/left_drawer.dart' show LeftDrawer;
-import 'package:OperaLyric/ui/core/constants.dart';
+import 'package:operalyric/ui/core/app_bar.dart' show OperaAppBar;
+import 'package:operalyric/ui/home_page/left_drawer.dart' show LeftDrawer;
+import 'package:operalyric/ui/core/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_split_view/multi_split_view.dart';
 

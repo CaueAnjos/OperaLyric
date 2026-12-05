@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:OperaLyric/services/parsers/expressions/slide_exp.dart';
-import 'package:OperaLyric/domain/entities/slide_layout.dart';
-import 'package:OperaLyric/domain/entities/slide_theme.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/expressions/slide_exp.dart';
+import 'package:operalyric/domain/entities/slide_layout.dart';
+import 'package:operalyric/domain/entities/slide_theme.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
   group("SlideExp", () {

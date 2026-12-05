@@ -1,5 +1,5 @@
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `# This is a title`
 class TitleExp extends Expression<String> {

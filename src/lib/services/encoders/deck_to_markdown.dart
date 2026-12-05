@@ -1,5 +1,5 @@
-import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/domain/entities/slide.dart';
+import 'package:operalyric/domain/entities/deck.dart';
+import 'package:operalyric/domain/entities/slide.dart';
 
 abstract class DeckToMarkdown {
   static Stream<String> encode(Deck deck) async* {

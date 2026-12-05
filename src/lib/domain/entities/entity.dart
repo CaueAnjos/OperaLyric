@@ -1,4 +1,4 @@
-import 'package:OperaLyric/domain/entities/id.dart';
+import 'package:operalyric/domain/entities/id.dart';
 
 abstract class Entity {
   EntityId get id;

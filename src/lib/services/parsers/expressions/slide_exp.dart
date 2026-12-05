@@ -1,11 +1,11 @@
-import 'package:OperaLyric/domain/entities/slide.dart';
-import 'package:OperaLyric/domain/entities/slide_theme.dart';
-import 'package:OperaLyric/domain/entities/slide_layout.dart';
-import 'package:OperaLyric/services/parsers/expressions/body_exp.dart';
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:OperaLyric/services/parsers/expressions/meta_attr_line_exp.dart';
-import 'package:OperaLyric/services/parsers/expressions/title_exp.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/domain/entities/slide.dart';
+import 'package:operalyric/domain/entities/slide_theme.dart';
+import 'package:operalyric/domain/entities/slide_layout.dart';
+import 'package:operalyric/services/parsers/expressions/body_exp.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/services/parsers/expressions/meta_attr_line_exp.dart';
+import 'package:operalyric/services/parsers/expressions/title_exp.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression:
 /// ```

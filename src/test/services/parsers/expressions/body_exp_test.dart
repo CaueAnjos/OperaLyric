@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:OperaLyric/services/parsers/expressions/body_exp.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/expressions/body_exp.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
   group("BodyExp", () {

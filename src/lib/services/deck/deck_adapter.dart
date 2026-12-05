@@ -1,5 +1,5 @@
-import 'package:OperaLyric/domain/entities/deck.dart';
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/domain/entities/deck.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
 
 abstract class DeckAdapter {
   List<String> get fileExtensions;

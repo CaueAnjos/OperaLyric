@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:OperaLyric/services/parsers/expressions/raw_value_exp.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/expressions/raw_value_exp.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
   group("RawValueExp", () {

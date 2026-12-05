@@ -1,5 +1,5 @@
-import 'package:OperaLyric/application/application.dart';
-import 'package:OperaLyric/domain/domain.dart';
+import 'package:operalyric/application/application.dart';
+import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
 final class ReorderPlaylistRequest extends IRequest<ReorderPlaylistResult> {

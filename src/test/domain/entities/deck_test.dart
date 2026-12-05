@@ -1,4 +1,4 @@
-import 'package:OperaLyric/domain/domain.dart';
+import 'package:operalyric/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

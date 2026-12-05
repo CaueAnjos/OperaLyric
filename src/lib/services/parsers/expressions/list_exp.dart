@@ -1,6 +1,6 @@
-import 'package:OperaLyric/services/parsers/expressions/expression.dart';
-import 'package:OperaLyric/services/parsers/expressions/raw_value_exp.dart';
-import 'package:OperaLyric/services/parsers/tokenizer.dart';
+import 'package:operalyric/services/parsers/expressions/expression.dart';
+import 'package:operalyric/services/parsers/expressions/raw_value_exp.dart';
+import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `[RawValueExp]` or `[RawValueExp], [RawValueExp], [RawValueExp]`
 class ListExp extends Expression<List<dynamic>> {
