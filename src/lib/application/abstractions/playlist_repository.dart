@@ -6,8 +6,8 @@ abstract interface class IPlaylistRepository {
 
   Future<bool> containsDeck(EntityId id);
 
-  Future<Deck> getAt(int index);
-  Future<Deck> getById(EntityId id);
+  Future<Deck?> getAt(int index);
+  Future<Deck?> getById(EntityId id);
 
   Future<void> addDeck(Deck deck);
   Future<void> addDecks(List<Deck> deck);
