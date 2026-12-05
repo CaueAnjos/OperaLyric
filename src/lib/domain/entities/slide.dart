@@ -24,7 +24,6 @@ class Slide extends Entity {
     EntityId? id,
     String? title,
     String? body,
-    String? label,
     SlideLayout? layout,
     SlideTheme? theme,
   }) =>
