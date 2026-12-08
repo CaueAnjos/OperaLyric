@@ -13,7 +13,7 @@ class LeftDrawer extends StatelessWidget {
         padding: EdgeInsetsGeometry.all(20),
         child: Column(
           children: [
-            Expanded(child: PlaylistView()),
+            Expanded(child: PlaylistPage()),
           ],
         ),
       ),

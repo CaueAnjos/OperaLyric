@@ -1,110 +1,64 @@
-import 'package:operalyric/domain/domain.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:operalyric/domain/domain.dart';
+import 'package:operalyric/presentation/presentation.dart';
 
-class PlaylistView extends StatefulWidget {
+class PlaylistView extends StatelessWidget {
   const PlaylistView({super.key});
 
-  @override
-  State<StatefulWidget> createState() => _PlaylistState();
-}
+  Widget _itemBuilder(BuildContext context, int i, List<Deck> playlist) {
+    final deck = playlist[i];
 
-class _PlaylistState extends State<PlaylistView> {
-  final _playlistNotifier = PlaylistNotifier();
-
-  Widget _buildListView() => _playlistNotifier.paths.isNotEmpty
-      ? ReorderableListView.builder(
-          buildDefaultDragHandles: false,
-          footer: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Row(
-              children: [
-                TextButton(
-                  onPressed: () {
-                    _playlistNotifier.clear();
-                  },
-                  child: Text("Clear"),
-                ),
-                Spacer(),
-              ],
-            ),
-          ),
-          onReorderItem: (from, to) {
-            _playlistNotifier.move(from, to);
-          },
-          itemCount: _playlistNotifier.paths.length,
-          itemBuilder: (ctx, i) {
-            final path = _playlistNotifier.paths[i];
-
-            return PlaylistTile(
-              index: i,
-              key: ValueKey(path.$1),
-              title: Deck.nameFromPath(path.$2),
-              subtitle: path.$2,
-              present: path.$1 == _playlistNotifier.present,
-              edit: path.$1 == _playlistNotifier.edit,
-              onPresent: () {
-                _playlistNotifier.selectForPresent(path.$1);
-              },
-              onEdit: () {
-                _playlistNotifier.selectForEdit(path.$1);
-              },
-              onRemove: () {
-                _playlistNotifier.remove(path.$1);
-              },
-            );
-          },
-        )
-      : Center(
-          child: Text("Empty"),
-        );
+    return PlaylistTile(
+      index: i,
+      key: ValueKey(deck.id),
+      title: deck.name,
+      subtitle: deck.filePath!,
+      present: false,
+      edit: false,
+      onPresent: () {
+        context.read<PlaylistBloc>().add(PlaylistPresent());
+      },
+      onEdit: () {
+        context.read<PlaylistBloc>().add(PlaylistEdit());
+      },
+      onRemove: () {
+        context.read<PlaylistBloc>().add(PlaylistRemove(toRemove: deck.id));
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: _playlistNotifier,
-      builder: (ctx, child) => Column(
-        children: [
-          Row(
-            children: [
-              Text(
-                "PLAYLIST",
-                style: TextStyle(fontWeight: FontWeight.w200),
-                overflow: TextOverflow.fade,
-                maxLines: 1,
-              ),
-              Container(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: ColorScheme.of(context).secondary,
-                ),
-                child: Text(
-                  _playlistNotifier.paths.length.toString(),
-                  style: TextStyle(color: ColorScheme.of(context).onSecondary),
+    return BlocBuilder<PlaylistBloc, List<Deck>>(
+      builder: (context, playlist) => playlist.isNotEmpty
+          ? ReorderableListView.builder(
+              buildDefaultDragHandles: false,
+              footer: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        context.read<PlaylistBloc>().add(PlaylistClear());
+                      },
+                      child: Text("Clear"),
+                    ),
+                    Spacer(),
+                  ],
                 ),
               ),
-              Spacer(),
-              TextButton(
-                onPressed: () async {
-                  final files = await FilePicker.pickFiles(
-                    dialogTitle: "Select decks to add to playlist",
-                    type: FileType.custom,
-                    allowedExtensions: const ["md"],
-                  );
-                  final paths = files
-                      .where((f) => f.path != null)
-                      .map((f) => f.path as String);
-
-                  _playlistNotifier.add(paths);
-                },
-                child: Text("+"),
-              )
-            ],
-          ),
-          SizedBox(height: 5),
-          Expanded(child: _buildListView()),
-        ],
-      ),
+              onReorderItem: (from, to) {
+                context
+                    .read<PlaylistBloc>()
+                    .add(PlaylistReorder(from: from, to: to));
+              },
+              itemCount: playlist.length,
+              itemBuilder: (context, i) => _itemBuilder(context, i, playlist),
+            )
+          : Center(
+              child: Text("Empty"),
+            ),
     );
   }
 }
