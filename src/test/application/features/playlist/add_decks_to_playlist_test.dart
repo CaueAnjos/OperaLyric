@@ -26,7 +26,7 @@ void main() {
     test("should add a deck to playlist", () async {
       await expectLater(handler.call(command), completes);
 
-      expect(verify(() => mockRepo.addDeck(sampleDeck)).callCount, equals(1));
+      verify(() => mockRepo.addDeck(sampleDeck)).called(1);
     });
   });
 }

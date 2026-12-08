@@ -44,8 +44,7 @@ void main() {
         completion(isA<RemoveDeckFromPlaylistResultSuccess>()),
       );
 
-      expect(verify(() => mockRepo.removeDeck(sampleDeck.id)).callCount,
-          equals(1));
+      verify(() => mockRepo.removeDeck(sampleDeck.id)).called(1);
     });
 
     test(
@@ -59,8 +58,7 @@ void main() {
         completion(isA<RemoveDeckFromPlaylistResultDeckNotInPlaylist>()),
       );
 
-      expect(verifyNever(() => mockRepo.removeDeck(sampleDeck.id)).callCount,
-          equals(0));
+      verifyNever(() => mockRepo.removeDeck(sampleDeck.id));
     });
 
     test("should not remove a deck from playlist when the deck being presented",
@@ -76,8 +74,7 @@ void main() {
         completion(isA<RemoveDeckFromPlaylistResultDeckBeingPresented>()),
       );
 
-      expect(verifyNever(() => mockRepo.removeDeck(sampleDeck.id)).callCount,
-          equals(0));
+      verifyNever(() => mockRepo.removeDeck(sampleDeck.id));
     });
   });
 }
