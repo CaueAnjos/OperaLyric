@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class OperaAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const OperaAppBar({
+class OperaAppBarView extends StatelessWidget implements PreferredSizeWidget {
+  const OperaAppBarView({
     super.key,
     this.saved = true,
     this.onPresent,

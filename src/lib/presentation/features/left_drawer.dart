@@ -1,6 +1,5 @@
-import 'package:operalyric/ui/core/clipped_min_width.dart' show ClippedMinWidth;
-import 'package:operalyric/ui/core/playlist.dart' show Playlist;
 import 'package:flutter/material.dart';
+import 'package:operalyric/presentation/presentation.dart';
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
@@ -14,7 +13,7 @@ class LeftDrawer extends StatelessWidget {
         padding: EdgeInsetsGeometry.all(20),
         child: Column(
           children: [
-            Expanded(child: Playlist()),
+            Expanded(child: PlaylistView()),
           ],
         ),
       ),

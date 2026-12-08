@@ -1,18 +1,14 @@
-import 'package:operalyric/domain/entities/deck.dart';
-import 'package:operalyric/services/notifiers/playlist_notifier.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:operalyric/domain/domain.dart';
 import 'package:flutter/material.dart';
 
-import 'playlist_tile.dart' show PlaylistTile;
-
-class Playlist extends StatefulWidget {
-  const Playlist({super.key});
+class PlaylistView extends StatefulWidget {
+  const PlaylistView({super.key});
 
   @override
   State<StatefulWidget> createState() => _PlaylistState();
 }
 
-class _PlaylistState extends State<Playlist> {
+class _PlaylistState extends State<PlaylistView> {
   final _playlistNotifier = PlaylistNotifier();
 
   Widget _buildListView() => _playlistNotifier.paths.isNotEmpty
