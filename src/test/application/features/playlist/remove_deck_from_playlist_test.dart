@@ -24,8 +24,7 @@ void main() {
         .thenAnswer((_) => Future.value());
 
     mockPresentationManager = MockPresentationManager();
-    when(() => mockPresentationManager.currentDeck)
-        .thenAnswer((_) => Future.value(Deck()));
+    when(() => mockPresentationManager.currentDeck).thenReturn(Deck());
 
     handler = RemoveDeckFromPlaylistHandler(
         playlistRepo: mockRepo, presentationManager: mockPresentationManager);
@@ -66,8 +65,7 @@ void main() {
       when(() => mockRepo.containsDeck(sampleDeck.id))
           .thenAnswer((_) => Future.value(true));
 
-      when(() => mockPresentationManager.currentDeck)
-          .thenAnswer((_) => Future.value(sampleDeck));
+      when(() => mockPresentationManager.currentDeck).thenReturn(sampleDeck);
 
       await expectLater(
         handler.call(command),

@@ -3,9 +3,13 @@ import 'package:operalyric/application/application.dart';
 import 'package:operalyric/infra/infra.dart';
 
 export 'system_deck_picker.dart';
+export 'system_presentation_manager.dart';
 
 extension Services on GetIt {
   void registerServices() {
     registerLazySingleton<IDeckPicker>(() => SystemDeckPicker());
+    registerLazySingleton<IPresentationManager>(
+      () => SystemPresentationManager(),
+    );
   }
 }

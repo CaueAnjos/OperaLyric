@@ -31,8 +31,8 @@ final class RemoveDeckFromPlaylistHandler extends IRequestHandler<
   @override
   Future<RemoveDeckFromPlaylistResult> call(
       RemoveDeckFromPlaylistRequest request) async {
-    final presentingDeck = await presentationManager.currentDeck;
-    if (presentingDeck.id == request.toRemove) {
+    final presentingDeck = presentationManager.currentDeck;
+    if (presentingDeck?.id == request.toRemove) {
       return RemoveDeckFromPlaylistResultDeckBeingPresented();
     }
 

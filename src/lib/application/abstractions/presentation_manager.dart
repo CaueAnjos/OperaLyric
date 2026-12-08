@@ -1,8 +1,11 @@
 import 'package:operalyric/domain/domain.dart';
 
 abstract interface class IPresentationManager {
-  Future<void> present(Deck deck);
+  Future<void> present(Deck deck, {int slideIndex = 0});
+  Future<void> black();
 
-  Future<Deck> get currentDeck;
-  Future<Slide> get currentSlide;
+  Deck? get currentDeck;
+  Slide? get currentSlide;
+
+  bool get isPresenting;
 }
