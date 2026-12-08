@@ -17,6 +17,7 @@ class Deck extends Entity {
   bool dirty;
 
   bool get loaded => slides != null;
+  String get name => nameFromPath(filePath);
 
   static String nameFromPath(String? path) =>
       basename(withoutExtension(path ?? "Utitled"));
