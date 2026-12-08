@@ -1,13 +1,14 @@
 import 'package:operalyric/domain/domain.dart';
 
 abstract interface class IPlaylistRepository {
-  Future<List<Deck>> get playlist;
-  Future<int> get length;
-
   Future<bool> containsDeck(EntityId id);
 
+  Future<bool> isEmpty();
   Future<Deck?> getAt(int index);
   Future<Deck?> getById(EntityId id);
+  Future<List<Deck>> getAll();
+
+  Future<int> get length;
 
   Future<void> addDeck(Deck deck);
   Future<void> addDecks(List<Deck> deck);
