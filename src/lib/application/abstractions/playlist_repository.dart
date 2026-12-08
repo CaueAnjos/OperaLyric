@@ -13,6 +13,7 @@ abstract interface class IPlaylistRepository {
   Future<void> addDeck(Deck deck);
   Future<void> addDecks(List<Deck> deck);
   Future<void> removeDeck(EntityId id);
+  Future<void> clear();
 
   Future<int> move(int from, int to);
 }

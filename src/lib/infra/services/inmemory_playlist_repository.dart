@@ -61,4 +61,9 @@ final class InMemoryPlaylistRepository implements IPlaylistRepository {
   Future<bool> isEmpty() async {
     return _playlist.isEmpty;
   }
+
+  @override
+  Future<void> clear() async {
+    _playlist.clear();
+  }
 }

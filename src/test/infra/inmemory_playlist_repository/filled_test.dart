@@ -93,5 +93,10 @@ void main() {
         completion(decks),
       );
     });
+
+    test("clear should clear playlist", () async {
+      await expectLater(playlistRepository.clear(), completes);
+      await expectLater(playlistRepository.isEmpty(), completion(isTrue));
+    });
   });
 }
