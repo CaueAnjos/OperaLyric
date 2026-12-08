@@ -11,22 +11,31 @@ export 'reorder_playlist.dart';
 extension PlaylistHandlers on Mediator {
   void registerPlaylistHandlers(GetIt getIt) {
     this
-      ..registerHandler(() => ReorderPlaylistHandler(
-            playlistRepo: getIt<IPlaylistRepository>(),
-          ))
-      ..registerHandler(() => AddDeckToPlaylistHandler(
-            playlistRepo: getIt<IPlaylistRepository>(),
-          ))
-      ..registerHandler(() => ClearPlaylistHandler(
-            playlistRepo: getIt<IPlaylistRepository>(),
-          ))
-      ..registerHandler(() => ImportDecksToPlaylistHandler(
-            playlistRepo: getIt<IPlaylistRepository>(),
-            deckPicker: getIt<IDeckPicker>(),
-          ))
-      ..registerHandler(() => RemoveDeckFromPlaylistHandler(
-            playlistRepo: getIt<IPlaylistRepository>(),
-            presentationManager: getIt<IPresentationManager>(),
-          ));
+      ..registerHandler<ReorderPlaylistRequest,
+              ReorderPlaylistResult, ReorderPlaylistHandler>(
+          () => ReorderPlaylistHandler(
+                playlistRepo: getIt<IPlaylistRepository>(),
+              ))
+      ..registerHandler<
+              AddDeckToPlaylistCommand, void, AddDeckToPlaylistHandler>(
+          () => AddDeckToPlaylistHandler(
+                playlistRepo: getIt<IPlaylistRepository>(),
+              ))
+      ..registerHandler<ClearPlaylistCommand, void, ClearPlaylistHandler>(
+          () => ClearPlaylistHandler(
+                playlistRepo: getIt<IPlaylistRepository>(),
+              ))
+      ..registerHandler<ImportDecksToPlaylistCommand,
+              void, ImportDecksToPlaylistHandler>(
+          () => ImportDecksToPlaylistHandler(
+                playlistRepo: getIt<IPlaylistRepository>(),
+                deckPicker: getIt<IDeckPicker>(),
+              ))
+      ..registerHandler<RemoveDeckFromPlaylistRequest,
+              RemoveDeckFromPlaylistResult, RemoveDeckFromPlaylistHandler>(
+          () => RemoveDeckFromPlaylistHandler(
+                playlistRepo: getIt<IPlaylistRepository>(),
+                presentationManager: getIt<IPresentationManager>(),
+              ));
   }
 }
