@@ -21,7 +21,7 @@ class HomePage extends StatelessWidget {
                 highlightedColor: ColorScheme.of(context).secondaryContainer)),
         child: MultiSplitView(initialAreas: [
           Area(flex: 1, max: 1, builder: (context, area) => LeftDrawer()),
-          Area(flex: 3, builder: (context, area) => Draft.yellow()),
+          Area(flex: 3, builder: (context, area) => Main()),
           Area(flex: 0, max: 1, builder: (context, area) => Draft.green())
         ]),
       ),
