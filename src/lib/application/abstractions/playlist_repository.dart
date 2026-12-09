@@ -1,6 +1,9 @@
 import 'package:operalyric/domain/domain.dart';
 
 abstract interface class IPlaylistRepository {
+  Stream<List<Deck>> watch();
+  List<Deck> get playlist;
+
   Future<bool> containsDeck(EntityId id);
 
   Future<bool> isEmpty();

@@ -6,6 +6,8 @@ import 'package:operalyric/domain/domain.dart';
 
 sealed class PlaylistEvent {}
 
+final class _PlaylistSubscribe extends PlaylistEvent {}
+
 final class PlaylistImport extends PlaylistEvent {}
 
 final class PlaylistAdd extends PlaylistEvent {
@@ -37,27 +39,28 @@ final class PlaylistPresent extends PlaylistEvent {}
 final class PlaylistEdit extends PlaylistEvent {}
 
 final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
-  Future<void> reloadState(Emitter<List<Deck>> emit) async {
-    emit(List.unmodifiable(
-      await GetIt.instance<IPlaylistRepository>().getAll(),
-    ));
-  }
+  final Mediator mediator;
+  final IPlaylistRepository playlistRepository;
 
-  PlaylistBloc() : super([]) {
+  PlaylistBloc({
+    required this.mediator,
+    required this.playlistRepository,
+  }) : super(playlistRepository.playlist) {
+    on<_PlaylistSubscribe>(
+      (event, emit) =>
+          emit.forEach(playlistRepository.watch(), onData: (state) => state),
+    );
+
     on<PlaylistImport>((event, emit) async {
       await GetIt.instance<Mediator>().send(
         ImportDecksToPlaylistCommand(),
       );
-
-      await reloadState(emit);
     });
 
     on<PlaylistAdd>((event, emit) async {
       await GetIt.instance<Mediator>().send(
         AddDeckToPlaylistCommand(toAdd: event.toAdd),
       );
-
-      await reloadState(emit);
     });
 
     on<PlaylistReorder>((event, emit) async {
@@ -67,24 +70,20 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
           to: event.to,
         ),
       );
-
-      await reloadState(emit);
     });
 
     on<PlaylistRemove>((event, emit) async {
       await GetIt.instance<Mediator>().send(
         RemoveDeckFromPlaylistRequest(toRemove: event.toRemove),
       );
-
-      await reloadState(emit);
     });
 
     on<PlaylistClear>((event, emit) async {
       await GetIt.instance<Mediator>().send(
         ClearPlaylistCommand(),
       );
-
-      await reloadState(emit);
     });
+
+    add(_PlaylistSubscribe());
   }
 }

@@ -19,6 +19,8 @@ void main() {
     });
 
     test("should start filled", () async {
+      expect(playlistRepository.playlist, isNotEmpty);
+
       await expectLater(playlistRepository.isEmpty(), completion(isFalse));
       await expectLater(playlistRepository.getAll(), completion(decks));
     });
