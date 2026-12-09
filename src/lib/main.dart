@@ -3,7 +3,7 @@ import 'package:operalyric/presentation/presentation.dart';
 import 'bootstrap.dart';
 
 Future<void> main() async {
-  bootstrap();
+  await bootstrap();
 
   runApp(const HomePage());
 }

@@ -3,8 +3,9 @@ import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/infra/infra.dart';
 
-void bootstrap() {
+Future<void> bootstrap() async {
   final getIt = GetIt.instance;
+  await getIt.reset();
 
   final mediator = Mediator(Pipeline());
   mediator.registerFeaturesHandlers(getIt);
