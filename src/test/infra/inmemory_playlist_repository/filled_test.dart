@@ -90,7 +90,7 @@ void main() {
     test("getAll should return playlist", () async {
       await expectLater(
         playlistRepository.getAll(),
-        completion(decks),
+        completion(allOf(equals(decks), isNot(same(decks)))),
       );
     });
 

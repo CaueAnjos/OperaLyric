@@ -54,7 +54,7 @@ final class InMemoryPlaylistRepository implements IPlaylistRepository {
 
   @override
   Future<List<Deck>> getAll() async {
-    return _playlist;
+    return List.unmodifiable(_playlist);
   }
 
   @override
