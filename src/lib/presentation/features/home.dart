@@ -1,56 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:multi_split_view/multi_split_view.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<StatefulWidget> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  ThemeMode _themeMode = ThemeMode.system;
-
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      themeMode: _themeMode,
-      theme: ThemeData.from(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: kSecond,
-          brightness: Brightness.light,
-        ),
+    return Scaffold(
+      appBar: OperaAppBarView(
+        onToggleTheme: () {
+          context.read<ThemeBloc>().add(ThemeToggle());
+        },
       ),
-      darkTheme: ThemeData.from(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: kPrimary,
-          brightness: Brightness.dark,
-        ),
-      ),
-      home: Scaffold(
-        appBar: OperaAppBarView(
-          onToggleTheme: () {
-            setState(() {
-              _themeMode = _themeMode == ThemeMode.dark
-                  ? ThemeMode.light
-                  : ThemeMode.dark;
-            });
-          },
-        ),
-        body: MultiSplitViewTheme(
-          data: MultiSplitViewThemeData(
-              dividerPainter: DividerPainters.grooved1(
-                  color: ColorScheme.of(context).secondary,
-                  highlightedColor:
-                      ColorScheme.of(context).secondaryContainer)),
-          child: MultiSplitView(initialAreas: [
-            Area(flex: 1, max: 1, builder: (context, area) => LeftDrawer()),
-            Area(flex: 3, builder: (context, area) => Draft.yellow()),
-            Area(flex: 0, max: 1, builder: (context, area) => Draft.green())
-          ]),
-        ),
+      body: MultiSplitViewTheme(
+        data: MultiSplitViewThemeData(
+            dividerPainter: DividerPainters.grooved1(
+                color: ColorScheme.of(context).secondary,
+                highlightedColor: ColorScheme.of(context).secondaryContainer)),
+        child: MultiSplitView(initialAreas: [
+          Area(flex: 1, max: 1, builder: (context, area) => LeftDrawer()),
+          Area(flex: 3, builder: (context, area) => Draft.yellow()),
+          Area(flex: 0, max: 1, builder: (context, area) => Draft.green())
+        ]),
       ),
     );
   }
