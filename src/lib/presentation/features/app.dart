@@ -13,7 +13,7 @@ class OperaApp extends StatelessWidget {
     return BlocProvider(
       create: (context) => ThemeBloc(
         mediator: GetIt.instance<Mediator>(),
-        themeManager: GetIt.instance<IThemeManager>(),
+        themeController: GetIt.instance<IThemeController>(),
       ),
       child: BlocBuilder<ThemeBloc, ThemeMode>(
         builder: (context, themeMode) => MaterialApp(

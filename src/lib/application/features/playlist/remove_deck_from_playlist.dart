@@ -23,15 +23,15 @@ final class RemoveDeckFromPlaylistResultSuccess
 final class RemoveDeckFromPlaylistHandler extends IRequestHandler<
     RemoveDeckFromPlaylistRequest, RemoveDeckFromPlaylistResult> {
   RemoveDeckFromPlaylistHandler(
-      {required this.playlistRepo, required this.presentationManager});
+      {required this.playlistRepo, required this.presentationController});
 
   final IPlaylistRepository playlistRepo;
-  final IPresentationManager presentationManager;
+  final IPresentationController presentationController;
 
   @override
   Future<RemoveDeckFromPlaylistResult> call(
       RemoveDeckFromPlaylistRequest request) async {
-    final presentingDeck = presentationManager.currentDeck;
+    final presentingDeck = presentationController.currentDeck;
     if (presentingDeck?.id == request.toRemove) {
       return RemoveDeckFromPlaylistResultDeckBeingPresented();
     }

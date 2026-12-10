@@ -6,13 +6,13 @@ import 'package:mocktail/mocktail.dart';
 final class MockPlayListRepository extends Mock
     implements IPlaylistRepository {}
 
-final class MockPresentationManager extends Mock
-    implements IPresentationManager {}
+final class MockPresentationController extends Mock
+    implements IPresentationController {}
 
 void main() {
   late Deck sampleDeck;
   late MockPlayListRepository mockRepo;
-  late MockPresentationManager mockPresentationManager;
+  late MockPresentationController mockPresentationController;
   late RemoveDeckFromPlaylistRequest command;
   late RemoveDeckFromPlaylistHandler handler;
 
@@ -23,11 +23,12 @@ void main() {
     when(() => mockRepo.removeDeck(sampleDeck.id))
         .thenAnswer((_) => Future.value());
 
-    mockPresentationManager = MockPresentationManager();
-    when(() => mockPresentationManager.currentDeck).thenReturn(Deck());
+    mockPresentationController = MockPresentationController();
+    when(() => mockPresentationController.currentDeck).thenReturn(Deck());
 
     handler = RemoveDeckFromPlaylistHandler(
-        playlistRepo: mockRepo, presentationManager: mockPresentationManager);
+        playlistRepo: mockRepo,
+        presentationController: mockPresentationController);
 
     command = RemoveDeckFromPlaylistRequest(toRemove: sampleDeck.id);
   });
@@ -65,7 +66,7 @@ void main() {
       when(() => mockRepo.containsDeck(sampleDeck.id))
           .thenAnswer((_) => Future.value(true));
 
-      when(() => mockPresentationManager.currentDeck).thenReturn(sampleDeck);
+      when(() => mockPresentationController.currentDeck).thenReturn(sampleDeck);
 
       await expectLater(
         handler.call(command),

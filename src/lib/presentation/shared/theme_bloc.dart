@@ -12,10 +12,10 @@ final class ThemeToggle extends ThemeEvent {}
 final class ThemeBloc extends Bloc<ThemeEvent, ThemeMode> {
   ThemeBloc({
     required this.mediator,
-    required this.themeManager,
-  }) : super(_toThemeMode(themeManager.brightness)) {
+    required this.themeController,
+  }) : super(_toThemeMode(themeController.brightness)) {
     on<_ThemeSubscribe>((event, emit) => emit.forEach(
-          themeManager.watch(),
+          themeController.watch(),
           onData: _toThemeMode,
         ));
 
@@ -27,7 +27,7 @@ final class ThemeBloc extends Bloc<ThemeEvent, ThemeMode> {
   }
 
   final Mediator mediator;
-  final IThemeManager themeManager;
+  final IThemeController themeController;
 
   static ThemeMode _toThemeMode(ThemeBrightness state) =>
       state == ThemeBrightness.dark ? ThemeMode.dark : ThemeMode.light;

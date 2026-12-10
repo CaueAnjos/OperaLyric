@@ -1,4 +1,4 @@
 export 'deck_picker.dart';
 export 'playlist_repository.dart';
-export 'presentation_manager.dart';
-export 'theme_manager.dart';
+export 'presentation_controller.dart';
+export 'theme_controller.dart';

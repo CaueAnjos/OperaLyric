@@ -12,25 +12,25 @@ void main() {
     WidgetsFlutterBinding.ensureInitialized();
 
     late Mediator mediator;
-    late IThemeManager themeManager;
+    late IThemeController themeController;
     late ThemeBloc themeBloc;
 
     setUp(() async {
       await bootstrap();
 
       mediator = GetIt.instance<Mediator>();
-      themeManager = GetIt.instance<IThemeManager>();
+      themeController = GetIt.instance<IThemeController>();
 
       themeBloc = ThemeBloc(
         mediator: mediator,
-        themeManager: themeManager,
+        themeController: themeController,
       );
     });
 
     blocTest(
       "on ThemeToggle should toggle theme to dark",
       build: () => themeBloc,
-      setUp: () => themeManager.setBrightness(ThemeBrightness.light),
+      setUp: () => themeController.setBrightness(ThemeBrightness.light),
       act: (bloc) => bloc.add(ThemeToggle()),
       expect: () => [ThemeMode.dark],
     );
@@ -38,7 +38,7 @@ void main() {
     blocTest(
       "on ThemeToggle should toggle theme to light",
       build: () => themeBloc,
-      setUp: () => themeManager.setBrightness(ThemeBrightness.dark),
+      setUp: () => themeController.setBrightness(ThemeBrightness.dark),
       act: (bloc) => bloc.add(ThemeToggle()),
       expect: () => [ThemeMode.light],
     );

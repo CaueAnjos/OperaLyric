@@ -6,32 +6,32 @@ import 'package:operalyric/infra/infra.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  late ThemeManager themeManager;
+  late ThemeController themeController;
 
   setUp(() {
-    themeManager = ThemeManager();
+    themeController = ThemeController();
   });
 
-  group("ThemeManager", () {
+  group("ThemeController", () {
     test("brightness should be the same as the system", () {
       expect(
-        themeManager.brightness.name,
+        themeController.brightness.name,
         WidgetsBinding.instance.platformDispatcher.platformBrightness.name,
       );
     });
 
     test("toggleBrightness should set brightness to light when dark", () async {
-      themeManager.setBrightness(ThemeBrightness.dark);
-      themeManager.toggleBrightness();
+      themeController.setBrightness(ThemeBrightness.dark);
+      themeController.toggleBrightness();
 
-      expect(themeManager.brightness, ThemeBrightness.light);
+      expect(themeController.brightness, ThemeBrightness.light);
     });
 
     test("toggleBrightness should set brightness to dark when light", () async {
-      themeManager.setBrightness(ThemeBrightness.light);
-      themeManager.toggleBrightness();
+      themeController.setBrightness(ThemeBrightness.light);
+      themeController.toggleBrightness();
 
-      expect(themeManager.brightness, ThemeBrightness.dark);
+      expect(themeController.brightness, ThemeBrightness.dark);
     });
   });
 }

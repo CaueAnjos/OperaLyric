@@ -35,7 +35,7 @@ extension PlaylistHandlers on Mediator {
               RemoveDeckFromPlaylistResult, RemoveDeckFromPlaylistHandler>(
           () => RemoveDeckFromPlaylistHandler(
                 playlistRepo: getIt<IPlaylistRepository>(),
-                presentationManager: getIt<IPresentationManager>(),
+                presentationController: getIt<IPresentationController>(),
               ));
   }
 }

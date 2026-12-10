@@ -8,7 +8,7 @@ extension ThemeHandlers on Mediator {
   void registerThemeHandlers(GetIt getIt) {
     registerHandler<ToggleThemeCommand, void, ToggleThemeHandler>(
         () => ToggleThemeHandler(
-              themeManager: getIt<IThemeManager>(),
+              themeController: getIt<IThemeController>(),
             ));
   }
 }

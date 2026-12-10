@@ -1,6 +1,6 @@
 enum ThemeBrightness { dark, light }
 
-abstract interface class IThemeManager {
+abstract interface class IThemeController {
   Stream<ThemeBrightness> watch();
 
   ThemeBrightness get brightness;

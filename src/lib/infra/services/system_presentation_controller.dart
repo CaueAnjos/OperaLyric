@@ -1,7 +1,7 @@
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-final class SystemPresentationManager implements IPresentationManager {
+final class SystemPresentationController implements IPresentationController {
   Deck? _currentDeck;
   Slide? _currentSlide;
 

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:operalyric/application/application.dart';
 
-final class ThemeManager implements IThemeManager {
+final class ThemeController implements IThemeController {
   ThemeBrightness _brightness =
       WidgetsBinding.instance.platformDispatcher.platformBrightness ==
               Brightness.light

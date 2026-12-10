@@ -2,18 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 
-final class MockThemeManager extends Mock implements IThemeManager {}
+final class MockThemeController extends Mock implements IThemeController {}
 
 void main() {
   late ToggleThemeCommand command;
   late ToggleThemeHandler handler;
-  late MockThemeManager mockThemeManager;
+  late MockThemeController mockThemeController;
 
   setUp(() {
-    mockThemeManager = MockThemeManager();
-    when(() => mockThemeManager.brightness).thenReturn(ThemeBrightness.dark);
+    mockThemeController = MockThemeController();
+    when(() => mockThemeController.brightness).thenReturn(ThemeBrightness.dark);
 
-    handler = ToggleThemeHandler(themeManager: mockThemeManager);
+    handler = ToggleThemeHandler(themeController: mockThemeController);
     command = ToggleThemeCommand();
   });
 
@@ -21,7 +21,7 @@ void main() {
     test("should toggle theme brightness", () async {
       await expectLater(handler.call(command), completes);
 
-      verify(() => mockThemeManager.toggleBrightness());
+      verify(() => mockThemeController.toggleBrightness());
     });
   });
 }
