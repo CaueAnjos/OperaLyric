@@ -1,0 +1,16 @@
+import 'package:get_it/get_it.dart';
+import 'package:mediatr/mediatr.dart';
+import 'package:operalyric/application/application.dart';
+
+export 'create_new_deck.dart';
+
+extension EditorHandlers on Mediator {
+  void registerEditorHandlers(GetIt getIt) {
+    registerHandler<CreateNewDeckRequest, CreateNewDeckResult,
+        CreateNewDeckHandler>(
+      () => CreateNewDeckHandler(
+        editorController: getIt<IEditorController>(),
+      ),
+    );
+  }
+}
