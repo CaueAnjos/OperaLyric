@@ -4,6 +4,7 @@ import 'package:operalyric/application/application.dart';
 
 export 'create_new_deck.dart';
 export 'open_deck_for_edit.dart';
+export 'select_deck_for_edit.dart';
 
 extension EditorHandlers on Mediator {
   void registerEditorHandlers(GetIt getIt) {
@@ -19,6 +20,13 @@ extension EditorHandlers on Mediator {
       () => OpenDeckForEditHandler(
         editorController: getIt<IEditorController>(),
         deckPicker: getIt<IDeckPicker>(),
+      ),
+    );
+
+    registerHandler<SelectDeckForEditRequest, SelectDeckForEditResult,
+        SelectDeckForEditHandler>(
+      () => SelectDeckForEditHandler(
+        editorController: getIt<IEditorController>(),
       ),
     );
   }
