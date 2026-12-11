@@ -19,4 +19,10 @@ final class SystemDeckPicker implements IDeckPicker {
 
     return decksFromPicked(files.map((f) => f.path));
   }
+
+  @override
+  Future<Deck?> pickOne() {
+    // TODO: implement pickOne
+    throw UnimplementedError();
+  }
 }
