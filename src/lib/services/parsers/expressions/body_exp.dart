@@ -7,7 +7,7 @@ import 'package:operalyric/services/parsers/tokenizer.dart';
 ///This is a big body
 ///---
 ///```
-class BodyExp extends Expression<String> {
+final class BodyExp extends Expression<String> {
   Future<bool> isBodyEmpty(TokenStream tokens) async {
     final delimiterExp = SlideDelimiterExp();
     if ((await delimiterExp.evaluate(tokens)).successful) {

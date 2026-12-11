@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class LeftDrawer extends StatelessWidget {
+final class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
 
   @override

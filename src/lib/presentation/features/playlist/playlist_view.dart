@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class PlaylistView extends StatelessWidget {
+final class PlaylistView extends StatelessWidget {
   const PlaylistView({super.key});
 
   Widget _itemBuilder(BuildContext context, int i, List<Deck> playlist) {

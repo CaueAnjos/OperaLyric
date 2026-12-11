@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class EditorPage extends StatelessWidget {
+final class EditorPage extends StatelessWidget {
   const EditorPage({super.key});
 
   @override

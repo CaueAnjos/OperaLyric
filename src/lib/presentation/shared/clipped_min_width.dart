@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ClippedMinWidth extends StatelessWidget {
+final class ClippedMinWidth extends StatelessWidget {
   const ClippedMinWidth({
     super.key,
     required this.minContentWidth,

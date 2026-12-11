@@ -3,7 +3,7 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/features/slide/bg.dart';
 
 // TODO: this should adapt to layouts
-class SlideView extends StatelessWidget {
+final class SlideView extends StatelessWidget {
   const SlideView({
     required this.slide,
     super.key,

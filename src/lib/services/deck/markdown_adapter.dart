@@ -8,7 +8,7 @@ import 'package:operalyric/services/parsers/expressions/expression.dart';
 import 'package:operalyric/services/parsers/markdown_parser.dart';
 import 'package:path/path.dart' as path;
 
-class MarkdownAdapter implements DeckAdapter {
+final class MarkdownAdapter implements DeckAdapter {
   @override
   List<String> get fileExtensions => const ["md"];
 

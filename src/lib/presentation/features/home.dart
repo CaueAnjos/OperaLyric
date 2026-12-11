@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:multi_split_view/multi_split_view.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class HomePage extends StatelessWidget {
+final class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override

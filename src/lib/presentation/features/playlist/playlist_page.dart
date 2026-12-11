@@ -5,7 +5,7 @@ import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class PlaylistPage extends StatelessWidget {
+final class PlaylistPage extends StatelessWidget {
   const PlaylistPage({super.key});
 
   @override

@@ -14,7 +14,7 @@ import 'package:operalyric/services/parsers/tokenizer.dart';
 /// One file is one deck. Slides are split by a line with three dashes.
 // ---
 /// ```
-class SlideExp extends Expression<Slide> {
+final class SlideExp extends Expression<Slide> {
   @override
   Future<Evaluation<Slide>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {

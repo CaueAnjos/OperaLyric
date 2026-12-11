@@ -5,7 +5,7 @@ import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class OperaApp extends StatelessWidget {
+final class OperaApp extends StatelessWidget {
   const OperaApp({super.key});
 
   @override

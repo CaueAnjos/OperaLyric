@@ -5,7 +5,7 @@ import 'package:operalyric/services/parsers/tokenizer.dart';
 typedef KeyValue = (String key, List<dynamic> value);
 
 /// Expression: `key: [ValueExp]` or `"key": [ValueExp]`
-class KeyValueExp extends Expression<KeyValue> {
+final class KeyValueExp extends Expression<KeyValue> {
   static final _validKey = RegExp(r'''["'](?<key>[^"']+)["']|(?<key>\w+)''');
   static final _tokenDelimiter = RegExp(r''':|["'][^"']+["']|\w+|\S''');
 

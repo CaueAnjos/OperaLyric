@@ -2,7 +2,7 @@ import 'package:operalyric/services/parsers/expressions/expression.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `1`, `1.5` `text`, `"text"` or `'text'`
-class RawValueExp extends Expression<dynamic> {
+final class RawValueExp extends Expression<dynamic> {
   static final _validRawValue =
       RegExp(r'''["'](?<value>[^"']*)["']|(?<value>[\w.]+)''');
   static final _tokenDelimiter = RegExp(r'''["'][^"']*["']|[\w.]+|\S''');

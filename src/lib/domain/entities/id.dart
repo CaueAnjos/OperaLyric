@@ -3,7 +3,7 @@ import 'package:uuid/rng.dart';
 import 'package:uuid/v4.dart';
 import 'package:uuid/uuid.dart';
 
-class EntityId {
+final class EntityId {
   static final uuid = UuidV4(goptions: GlobalOptions(MathRNG()));
 
   late final String _id;

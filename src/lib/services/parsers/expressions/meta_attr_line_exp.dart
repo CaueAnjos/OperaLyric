@@ -5,7 +5,7 @@ import 'package:operalyric/services/parsers/tokenizer.dart';
 typedef MetaAttributes = Map<String, List<dynamic>>;
 
 /// Expression: `<!-- key: value; key2: value2 -->`
-class MetaAttibuteLineExp extends Expression<MetaAttributes> {
+final class MetaAttibuteLineExp extends Expression<MetaAttributes> {
   static const _triggerStart = "<!--";
   static const _triggerEnd = "-->";
 

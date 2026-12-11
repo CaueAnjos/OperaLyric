@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class PlaylistHeader extends StatelessWidget {
+final class PlaylistHeader extends StatelessWidget {
   const PlaylistHeader({super.key});
 
   @override

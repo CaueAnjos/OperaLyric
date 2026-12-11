@@ -2,7 +2,7 @@ import 'package:operalyric/services/parsers/expressions/expression.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `# This is a title`
-class TitleExp extends Expression<String> {
+final class TitleExp extends Expression<String> {
   static final _titleLine = RegExp(r"^#+ (?<title>.+)$");
 
   @override

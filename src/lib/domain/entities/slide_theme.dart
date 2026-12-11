@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class SlideTheme {
+final class SlideTheme {
   const SlideTheme(this.name, this.gradient, this.accent, {this.dark = true});
   factory SlideTheme.fromName(String? name) => kThemes[name] ?? stage;
 

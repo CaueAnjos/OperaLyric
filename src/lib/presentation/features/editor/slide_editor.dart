@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class SlideEditor extends StatelessWidget {
+final class SlideEditor extends StatelessWidget {
   const SlideEditor({super.key});
 
   @override

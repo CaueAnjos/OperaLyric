@@ -1,7 +1,7 @@
 import 'package:path/path.dart';
 import 'entities.dart';
 
-class Deck extends Entity {
+final class Deck extends Entity {
   Deck({
     EntityId? id,
     this.filePath,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:operalyric/domain/domain.dart';
 
-class Glow extends StatelessWidget {
+final class Glow extends StatelessWidget {
   const Glow({
     super.key,
     required this.slide,
@@ -28,7 +28,7 @@ class Glow extends StatelessWidget {
   }
 }
 
-class SlideBackGround extends StatelessWidget {
+final class SlideBackGround extends StatelessWidget {
   const SlideBackGround({
     super.key,
     required this.slide,

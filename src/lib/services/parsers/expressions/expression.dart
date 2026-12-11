@@ -1,6 +1,6 @@
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
-class Evaluation<T> {
+final class Evaluation<T> {
   Evaluation.error(TokenStream tokens, String reason)
       : failureReason = reason,
         failureMessage = "At [${tokens.lineNumber}:${tokens.cursor}]: $reason";

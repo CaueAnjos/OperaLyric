@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class SlideTile extends StatefulWidget {
+final class SlideTile extends StatefulWidget {
   const SlideTile({
     super.key,
     required this.index,
@@ -28,7 +28,7 @@ class SlideTile extends StatefulWidget {
   State<StatefulWidget> createState() => _SlideTileState();
 }
 
-class _SlideTileState extends State<SlideTile> {
+final class _SlideTileState extends State<SlideTile> {
   @override
   Widget build(BuildContext context) {
     final tile = ExpansionTile(

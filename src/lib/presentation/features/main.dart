@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-class Main extends StatelessWidget {
+final class Main extends StatelessWidget {
   const Main({super.key});
 
   @override

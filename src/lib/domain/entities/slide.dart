@@ -3,7 +3,7 @@ import 'package:operalyric/domain/entities/id.dart';
 import 'package:operalyric/domain/entities/slide_layout.dart';
 import 'package:operalyric/domain/entities/slide_theme.dart';
 
-class Slide extends Entity {
+final class Slide extends Entity {
   Slide({
     EntityId? id,
     this.title = '',

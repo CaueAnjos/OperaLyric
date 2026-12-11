@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'package:async/async.dart';
 
 /// It is essentially just a string view
-class Token {
+final class Token {
   Token(this.line, this.start, this.end);
 
   final String line;
@@ -20,7 +20,7 @@ class Token {
   }
 }
 
-class TokenStream {
+final class TokenStream {
   TokenStream(Stream<String> stream)
       : _lines = StreamQueue(stream.transform(const LineSplitter()));
 

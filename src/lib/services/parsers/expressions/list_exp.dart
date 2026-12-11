@@ -3,7 +3,7 @@ import 'package:operalyric/services/parsers/expressions/raw_value_exp.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `[RawValueExp]` or `[RawValueExp], [RawValueExp], [RawValueExp]`
-class ListExp extends Expression<List<dynamic>> {
+final class ListExp extends Expression<List<dynamic>> {
   static final _separator = RegExp(r" *, *");
   static final _tokenDelimiter = RegExp(r" *, *|[^\s,]+");
 

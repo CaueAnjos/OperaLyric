@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class PlaylistTile extends StatefulWidget {
+final class PlaylistTile extends StatefulWidget {
   const PlaylistTile({
     super.key,
     required this.index,
@@ -27,7 +27,7 @@ class PlaylistTile extends StatefulWidget {
   State<StatefulWidget> createState() => _PlaylistTileState();
 }
 
-class _PlaylistTileState extends State<PlaylistTile> {
+final class _PlaylistTileState extends State<PlaylistTile> {
   @override
   Widget build(BuildContext context) {
     final tile = ExpansionTile(

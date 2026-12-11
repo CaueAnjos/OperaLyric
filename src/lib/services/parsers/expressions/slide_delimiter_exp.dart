@@ -2,7 +2,7 @@ import 'package:operalyric/services/parsers/expressions/expression.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `---`
-class SlideDelimiterExp extends Expression<Object> {
+final class SlideDelimiterExp extends Expression<Object> {
   static final _separatorDelimiter = RegExp(r"^-{3,}\s*$");
 
   @override
