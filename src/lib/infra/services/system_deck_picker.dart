@@ -12,9 +12,9 @@ final class SystemDeckPicker implements IDeckPicker {
   @override
   Future<List<Deck>> pick() async {
     final files = await FilePicker.pickFiles(
-      dialogTitle: "Select decks to add to playlist",
+      dialogTitle: 'Select decks to add to playlist',
       type: FileType.custom,
-      allowedExtensions: const ["md"],
+      allowedExtensions: const ['md'],
     );
 
     return decksFromPicked(files.map((f) => f.path));

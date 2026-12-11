@@ -53,7 +53,7 @@ final class OperaAppBarView extends StatelessWidget
 
         FilledButton.icon(
           onPressed: () {},
-          label: Text("Present"),
+          label: Text('Present'),
           icon: Icon(Icons.present_to_all),
         ),
       ]),

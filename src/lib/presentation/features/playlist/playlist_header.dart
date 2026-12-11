@@ -12,7 +12,7 @@ final class PlaylistHeader extends StatelessWidget {
       builder: (context, playlist) => Row(
         children: [
           Text(
-            "PLAYLIST",
+            'PLAYLIST',
             style: TextStyle(fontWeight: FontWeight.w200),
             overflow: TextOverflow.fade,
             maxLines: 1,
@@ -33,7 +33,7 @@ final class PlaylistHeader extends StatelessWidget {
             onPressed: () async {
               context.read<PlaylistBloc>().add(PlaylistImport());
             },
-            child: Text("+"),
+            child: Text('+'),
           )
         ],
       ),

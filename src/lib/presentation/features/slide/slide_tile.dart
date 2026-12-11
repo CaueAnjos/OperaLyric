@@ -47,18 +47,18 @@ final class _SlideTileState extends State<SlideTile> {
               children: [
                 TextButton.icon(
                   onPressed: widget.onEdit,
-                  label: Text("Edit"),
+                  label: Text('Edit'),
                   icon: Icon(Icons.edit),
                 ),
                 TextButton.icon(
                   onPressed: widget.onRemove,
-                  label: Text("Remove"),
+                  label: Text('Remove'),
                   icon: Icon(Icons.remove),
                 ),
                 Spacer(),
                 FilledButton.icon(
                   onPressed: widget.onPresent,
-                  label: Text("Present"),
+                  label: Text('Present'),
                   icon: Icon(Icons.present_to_all),
                 ),
               ],

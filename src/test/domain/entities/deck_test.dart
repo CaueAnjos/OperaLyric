@@ -2,7 +2,7 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group("Deck", () {
+  group('Deck', () {
     late Deck filledDeck;
 
     setUp(() {
@@ -33,10 +33,10 @@ void main() {
           layout: SlideLayout.quote,
           theme: SlideTheme.midnight,
         ),
-      ], filePath: "custom/file/path");
+      ], filePath: 'custom/file/path');
     });
 
-    test("fromJson should be equal to original slide", () {
+    test('fromJson should be equal to original slide', () {
       var deck1 = filledDeck;
       var deck2 = Deck.fromJson(deck1.toJson());
 
@@ -45,7 +45,7 @@ void main() {
       expect(deck1.slides, equals(deck2.slides));
     });
 
-    test("copyWith should copy the deck", () {
+    test('copyWith should copy the deck', () {
       var deck1 = filledDeck;
       var deck2 = deck1.copyWith();
 

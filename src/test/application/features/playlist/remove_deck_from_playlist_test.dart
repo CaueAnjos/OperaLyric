@@ -33,8 +33,8 @@ void main() {
     command = RemoveDeckFromPlaylistRequest(toRemove: sampleDeck.id);
   });
 
-  group("RemoveDeckFromPlaylistHandler", () {
-    test("should remove a deck from playlist when the deck is on the playlist",
+  group('RemoveDeckFromPlaylistHandler', () {
+    test('should remove a deck from playlist when the deck is on the playlist',
         () async {
       when(() => mockRepo.containsDeck(sampleDeck.id))
           .thenAnswer((_) => Future.value(true));
@@ -48,7 +48,7 @@ void main() {
     });
 
     test(
-        "should not remove a deck from playlist when the deck is not on playlist",
+        'should not remove a deck from playlist when the deck is not on playlist',
         () async {
       when(() => mockRepo.containsDeck(sampleDeck.id))
           .thenAnswer((_) => Future.value(false));
@@ -61,7 +61,7 @@ void main() {
       verifyNever(() => mockRepo.removeDeck(sampleDeck.id));
     });
 
-    test("should not remove a deck from playlist when the deck being presented",
+    test('should not remove a deck from playlist when the deck being presented',
         () async {
       when(() => mockRepo.containsDeck(sampleDeck.id))
           .thenAnswer((_) => Future.value(true));

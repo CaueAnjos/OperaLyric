@@ -15,7 +15,7 @@ final class SlideEditor extends StatelessWidget {
             elevation: 5.0,
             clipBehavior: Clip.antiAlias,
             child: SlideView(
-              slide: Slide(body: "This is a sample", theme: SlideTheme.paper),
+              slide: Slide(body: 'This is a sample', theme: SlideTheme.paper),
             ),
           ),
         ),

@@ -4,7 +4,7 @@ import 'package:operalyric/services/parsers/tokenizer.dart';
 
 typedef KeyValue = (String key, List<dynamic> value);
 
-/// Expression: `key: [ValueExp]` or `"key": [ValueExp]`
+/// Expression: `key: [ValueExp]`, `'key': [ValueExp]` or `"key": [ValueExp]`
 final class KeyValueExp extends Expression<KeyValue> {
   static final _validKey = RegExp(r'''["'](?<key>[^"']+)["']|(?<key>\w+)''');
   static final _tokenDelimiter = RegExp(r''':|["'][^"']+["']|\w+|\S''');
@@ -13,20 +13,20 @@ final class KeyValueExp extends Expression<KeyValue> {
   Future<Evaluation<KeyValue>> evaluate(TokenStream tokens) async {
     tokens.tokenize(_tokenDelimiter);
 
-    var key = tokens.peek?.toString() ?? "";
+    var key = tokens.peek?.toString() ?? '';
     final match = _validKey.firstMatch(key);
     if (match == null) {
       return Evaluation.error(
-          tokens, "expected to find a valid key token, but found `$key`");
+          tokens, 'expected to find a valid key token, but found `$key`');
     }
 
-    key = match.namedGroup("key")!;
+    key = match.namedGroup('key')!;
     tokens.consume;
 
-    final separetor = tokens.peek?.toString() ?? "";
-    if (separetor != ":") {
+    final separetor = tokens.peek?.toString() ?? '';
+    if (separetor != ':') {
       return Evaluation.error(tokens,
-          "expected to find a key separetor token, but found `$separetor`");
+          'expected to find a key separetor token, but found `$separetor`');
     }
 
     tokens.consume;

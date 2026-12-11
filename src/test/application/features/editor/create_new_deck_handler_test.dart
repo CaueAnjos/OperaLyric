@@ -6,7 +6,7 @@ import 'package:operalyric/domain/domain.dart';
 final class MockEditorController extends Mock implements IEditorController {}
 
 void main() {
-  group("CreateNewDeckHandler", () {
+  group('CreateNewDeckHandler', () {
     late MockEditorController mockEditorController;
     late CreateNewDeckHandler handler;
     late CreateNewDeckRequest request;
@@ -18,7 +18,7 @@ void main() {
       request = CreateNewDeckRequest();
     });
 
-    test("should set the current editing", () async {
+    test('should set the current editing', () async {
       when(() => mockEditorController.isEditing).thenReturn(false);
 
       await expectLater(
@@ -30,7 +30,7 @@ void main() {
     });
 
     test(
-        "should not set the current editing if editing and have unsaved change",
+        'should not set the current editing if editing and have unsaved change',
         () async {
       when(() => mockEditorController.isEditing).thenReturn(true);
       when(() => mockEditorController.currentlyEditing)

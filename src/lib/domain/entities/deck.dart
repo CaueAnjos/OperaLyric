@@ -20,7 +20,7 @@ final class Deck extends Entity {
   String get name => nameFromPath(filePath);
 
   static String nameFromPath(String? path) =>
-      basename(withoutExtension(path ?? "Utitled"));
+      basename(withoutExtension(path ?? 'Utitled'));
 
   Deck copyWith({
     EntityId? id,
@@ -34,17 +34,17 @@ final class Deck extends Entity {
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id.toString(),
-        "filePath": filePath,
-        "dirty": dirty,
-        "slides": slides?.map((s) => s.toJson()).toList(),
+        'id': id.toString(),
+        'filePath': filePath,
+        'dirty': dirty,
+        'slides': slides?.map((s) => s.toJson()).toList(),
       };
 
   Deck.fromJson(Map<String, dynamic> json)
-      : id = EntityId.fromString(json["id"] as String?),
-        filePath = json["filePath"] as String?,
-        dirty = json["dirty"] as bool? ?? false,
-        slides = (json["slides"] as List? ?? const [])
+      : id = EntityId.fromString(json['id'] as String?),
+        filePath = json['filePath'] as String?,
+        dirty = json['dirty'] as bool? ?? false,
+        slides = (json['slides'] as List? ?? const [])
             .map((s) => Slide.fromJson(s))
             .toList();
 

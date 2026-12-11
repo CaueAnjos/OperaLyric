@@ -42,7 +42,7 @@ final class PlaylistView extends StatelessWidget {
                       onPressed: () {
                         context.read<PlaylistBloc>().add(PlaylistClear());
                       },
-                      child: Text("Clear"),
+                      child: Text('Clear'),
                     ),
                     Spacer(),
                   ],
@@ -57,7 +57,7 @@ final class PlaylistView extends StatelessWidget {
               itemBuilder: (context, i) => _itemBuilder(context, i, playlist),
             )
           : Center(
-              child: Text("Empty"),
+              child: Text('Empty'),
             ),
     );
   }

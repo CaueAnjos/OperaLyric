@@ -34,8 +34,8 @@ void main() {
     command = ImportDecksToPlaylistCommand();
   });
 
-  group("AddDeckToPlaylistHandler", () {
-    test("should add a deck to playlist", () async {
+  group('AddDeckToPlaylistHandler', () {
+    test('should add a deck to playlist', () async {
       await expectLater(handler.call(command), completes);
 
       expect(verify(() => mockRepo.addDecks(sampleDecks)).callCount, equals(1));

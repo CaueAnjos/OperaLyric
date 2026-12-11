@@ -3,14 +3,14 @@ import 'package:operalyric/services/parsers/expressions/slide_delimiter_exp.dart
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
-  group("SlideDelimiterExp", () {
+  group('SlideDelimiterExp', () {
     late SlideDelimiterExp exp;
 
     setUp(() {
       exp = SlideDelimiterExp();
     });
 
-    test("should consume the delimiter", () async {
+    test('should consume the delimiter', () async {
       final text = '''
 
 
@@ -30,10 +30,10 @@ void main() {
       expect(eval.failed, isFalse);
       expect(tokens.lineNumber, 5);
       expect(tokens.cursor, 0);
-      expect(tokens.currentLine, "# This is the next slide");
+      expect(tokens.currentLine, '# This is the next slide');
     });
 
-    test("should not consume lines when there is no delimiter", () async {
+    test('should not consume lines when there is no delimiter', () async {
       final text = '''
 
 
@@ -53,10 +53,10 @@ void main() {
       expect(eval.failed, isTrue);
       expect(tokens.lineNumber, 0);
       expect(tokens.cursor, 0);
-      expect(tokens.currentLine, "");
+      expect(tokens.currentLine, '');
     });
 
-    test("should evaluate when the delimiter is in current line", () async {
+    test('should evaluate when the delimiter is in current line', () async {
       final text = '''
 ---
 # This is the next slide
@@ -72,7 +72,7 @@ void main() {
       expect(eval.failed, isFalse);
       expect(tokens.lineNumber, 1);
       expect(tokens.cursor, 0);
-      expect(tokens.currentLine, "# This is the next slide");
+      expect(tokens.currentLine, '# This is the next slide');
     });
   });
 }

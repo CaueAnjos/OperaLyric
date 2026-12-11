@@ -3,7 +3,7 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/infra/infra.dart';
 
 void main() {
-  group("InMemoryPlaylistRepository filled", () {
+  group('InMemoryPlaylistRepository filled', () {
     late InMemoryPlaylistRepository playlistRepository;
     late List<Deck> decks;
 
@@ -18,14 +18,14 @@ void main() {
       await playlistRepository.addDecks(decks);
     });
 
-    test("should start filled", () async {
+    test('should start filled', () async {
       expect(playlistRepository.playlist, isNotEmpty);
 
       await expectLater(playlistRepository.isEmpty(), completion(isFalse));
       await expectLater(playlistRepository.getAll(), completion(decks));
     });
 
-    test("containsDeck should return true when playlist contains deck",
+    test('containsDeck should return true when playlist contains deck',
         () async {
       for (final id in decks.map((d) => d.id)) {
         await expectLater(
@@ -35,7 +35,7 @@ void main() {
       }
     });
 
-    test("containsDeck should return false when playlist doesn't contain deck",
+    test('containsDeck should return false when playlist does not contain deck',
         () async {
       await expectLater(
         playlistRepository.containsDeck(EntityId()),
@@ -43,18 +43,18 @@ void main() {
       );
     });
 
-    test("getAt should return the element at index", () async {
+    test('getAt should return the element at index', () async {
       for (int i = 0; i < decks.length; i++) {
         await expectLater(playlistRepository.getAt(i), completion(decks[i]));
       }
     });
 
-    test("getAt should return null if the index is out of bounds", () async {
+    test('getAt should return null if the index is out of bounds', () async {
       await expectLater(playlistRepository.getAt(100), completion(isNull));
       await expectLater(playlistRepository.getAt(-10), completion(isNull));
     });
 
-    test("getById should return the deck that has that id", () async {
+    test('getById should return the deck that has that id', () async {
       for (final (id, deck) in decks.map((d) => (d.id, d))) {
         await expectLater(
           playlistRepository.getById(id),
@@ -63,14 +63,14 @@ void main() {
       }
     });
 
-    test("getById should return null if the id doesn't exist", () async {
+    test('getById should return null if the id does not exist', () async {
       await expectLater(
         playlistRepository.getById(EntityId()),
         completion(isNull),
       );
     });
 
-    test("move should move decks and return `to` position", () async {
+    test('move should move decks and return `to` position', () async {
       final deck1 = decks[0];
       final deck2 = decks[1];
 
@@ -79,7 +79,7 @@ void main() {
       await expectLater(playlistRepository.getAt(1), completion(deck1));
     });
 
-    test("removeDeck should remove deck", () async {
+    test('removeDeck should remove deck', () async {
       final toRemove = decks[3].id;
 
       await expectLater(playlistRepository.removeDeck(toRemove), completes);
@@ -89,14 +89,14 @@ void main() {
       );
     });
 
-    test("getAll should return playlist", () async {
+    test('getAll should return playlist', () async {
       await expectLater(
         playlistRepository.getAll(),
         completion(allOf(equals(decks), isNot(same(decks)))),
       );
     });
 
-    test("clear should clear playlist", () async {
+    test('clear should clear playlist', () async {
       await expectLater(playlistRepository.clear(), completes);
       await expectLater(playlistRepository.isEmpty(), completion(isTrue));
     });

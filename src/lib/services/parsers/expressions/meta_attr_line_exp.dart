@@ -6,20 +6,20 @@ typedef MetaAttributes = Map<String, List<dynamic>>;
 
 /// Expression: `<!-- key: value; key2: value2 -->`
 final class MetaAttibuteLineExp extends Expression<MetaAttributes> {
-  static const _triggerStart = "<!--";
-  static const _triggerEnd = "-->";
+  static const _triggerStart = '<!--';
+  static const _triggerEnd = '-->';
 
   @override
   Future<Evaluation<MetaAttributes>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {
       return Evaluation.error(
-          tokens, "metta attr line should be at the start of the line");
+          tokens, 'metta attr line should be at the start of the line');
     }
 
-    var token = tokens.peek?.toString() ?? "";
+    var token = tokens.peek?.toString() ?? '';
     if (token != _triggerStart) {
       return Evaluation.error(tokens,
-          "expected to find `$_triggerStart` token, but found `$token`");
+          'expected to find `$_triggerStart` token, but found `$token`');
     }
     tokens.consume;
 
@@ -35,10 +35,10 @@ final class MetaAttibuteLineExp extends Expression<MetaAttributes> {
       attrs[eval.result!.$1] = eval.result!.$2;
       tokens.tokenize();
 
-      final separator = tokens.hasTokens ? tokens.peek.toString() : "";
-      if (separator != ";" && separator != _triggerEnd) {
+      final separator = tokens.hasTokens ? tokens.peek.toString() : '';
+      if (separator != ';' && separator != _triggerEnd) {
         return Evaluation.error(tokens,
-            "expected to find `;` or `$_triggerEnd` token, but found `$separator`");
+            'expected to find `;` or `$_triggerEnd` token, but found `$separator`');
       }
 
       tokens.consume;

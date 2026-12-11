@@ -4,8 +4,8 @@ import 'package:operalyric/services/parsers/tokenizer.dart';
 
 /// Expression: `[RawValueExp]` or `[RawValueExp], [RawValueExp], [RawValueExp]`
 final class ListExp extends Expression<List<dynamic>> {
-  static final _separator = RegExp(r" *, *");
-  static final _tokenDelimiter = RegExp(r" *, *|[^\s,]+");
+  static final _separator = RegExp(r' *, *');
+  static final _tokenDelimiter = RegExp(r' *, *|[^\s,]+');
 
   @override
   Future<Evaluation<List<dynamic>>> evaluate(TokenStream tokens) async {
@@ -15,7 +15,7 @@ final class ListExp extends Expression<List<dynamic>> {
       tokens.tokenize(_tokenDelimiter);
 
       if (values.isNotEmpty) {
-        final separator = tokens.peek?.toString() ?? "";
+        final separator = tokens.peek?.toString() ?? '';
         if (_separator.firstMatch(separator) == null) {
           break;
         }
@@ -33,7 +33,7 @@ final class ListExp extends Expression<List<dynamic>> {
 
     if (values.isEmpty) {
       return Evaluation.error(
-          tokens, "expected to find a raw value token, but did not find any");
+          tokens, 'expected to find a raw value token, but did not find any');
     }
 
     return Evaluation.success(values);

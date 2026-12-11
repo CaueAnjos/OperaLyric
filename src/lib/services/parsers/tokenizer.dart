@@ -26,7 +26,7 @@ final class TokenStream {
 
   final StreamQueue<String> _lines;
 
-  String _currentLine = "";
+  String _currentLine = '';
   String get currentLine => _currentLine;
 
   final _tokens = Queue<Token>();
@@ -58,7 +58,7 @@ final class TokenStream {
   /// Returns the next relevant line, if any, and the number of lines skipped.
   Future<(String?, int)> get nextRelevantLine async {
     var count = 0;
-    var line = "";
+    var line = '';
 
     while (line.isEmpty) {
       final lines = await _lines.lookAhead(++count);
@@ -80,7 +80,7 @@ final class TokenStream {
     _lines.skip(jump.$2);
     cursor = 0;
     lineNumber += jump.$2;
-    _currentLine = jump.$1 ?? "";
+    _currentLine = jump.$1 ?? '';
     tokenize();
 
     return jump.$1;
@@ -96,7 +96,7 @@ final class TokenStream {
     return jump.$1;
   }
 
-  static final defaultTokenDelimiter = RegExp(r"\w+|\S+");
+  static final defaultTokenDelimiter = RegExp(r'\w+|\S+');
 
   /// Used to change how the line is tokenized
   /// It re-tokenize the non consumed section of the line

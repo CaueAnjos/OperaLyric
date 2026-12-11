@@ -10,7 +10,7 @@ final class MockDeckPicker extends Mock implements IDeckPicker {}
 final class MockDeckLoader extends Mock implements IDeckLoader {}
 
 void main() {
-  group("OpenDeckForEditHandler", () {
+  group('OpenDeckForEditHandler', () {
     late MockEditorController mockEditorController;
     late MockDeckPicker mockDeckPicker;
     late MockDeckLoader mockDeckLoader;
@@ -30,7 +30,7 @@ void main() {
       when(() => mockDeckLoader.load(any())).thenAnswer(
         (_) => Future.value(Deck(slides: [])),
       );
-      when(() => mockDeckLoader.error).thenReturn("This is a mock");
+      when(() => mockDeckLoader.error).thenReturn('This is a mock');
 
       handler = OpenDeckForEditHandler(
         editorController: mockEditorController,
@@ -41,7 +41,7 @@ void main() {
     });
 
     test(
-        "should not set the current editing if editing and have unsaved changes",
+        'should not set the current editing if editing and have unsaved changes',
         () async {
       when(() => mockEditorController.isEditing).thenReturn(true);
       when(() => mockEditorController.currentlyEditing)
@@ -53,7 +53,7 @@ void main() {
       );
     });
 
-    test("should pick if no deck is provided", () async {
+    test('should pick if no deck is provided', () async {
       when(() => mockDeckPicker.pickOne()).thenAnswer(
         (_) => Future.value(Deck()),
       );
@@ -66,7 +66,7 @@ void main() {
       verify(() => mockDeckPicker.pickOne());
     });
 
-    test("should return a cancelled with no one is picked", () async {
+    test('should return a cancelled with no one is picked', () async {
       when(() => mockDeckPicker.pickOne()).thenAnswer(
         (_) => Future.value(null),
       );
@@ -79,7 +79,7 @@ void main() {
       verify(() => mockDeckPicker.pickOne());
     });
 
-    test("should return a could not load if the loader doesn't load the Deck ",
+    test('should return a could not load if the loader does not load the Deck ',
         () async {
       when(() => mockDeckPicker.pickOne()).thenAnswer(
         (_) => Future.value(Deck()),

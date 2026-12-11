@@ -3,14 +3,14 @@ import 'package:operalyric/services/parsers/expressions/body_exp.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
-  group("BodyExp", () {
+  group('BodyExp', () {
     late BodyExp exp;
 
     setUp(() {
       exp = BodyExp();
     });
 
-    test("should evaluate to a body with one line", () async {
+    test('should evaluate to a body with one line', () async {
       final text = '''
             Hello this is a body
             ''';
@@ -23,10 +23,10 @@ void main() {
       expect(eval.failureMessage, isEmpty);
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
-      expect(eval.result, equals("Hello this is a body"));
+      expect(eval.result, equals('Hello this is a body'));
     });
 
-    test("should partialy evaluate to a body until the separator", () async {
+    test('should partialy evaluate to a body until the separator', () async {
       final text = '''
 Hello this is a body
 
@@ -43,10 +43,10 @@ this is other body
       expect(eval.failureMessage, isEmpty);
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
-      expect(eval.result, equals("Hello this is a body"));
+      expect(eval.result, equals('Hello this is a body'));
     });
 
-    test("should evaluate to a body including the white space", () async {
+    test('should evaluate to a body including the white space', () async {
       final text = '''
 Hello this is a body
 
@@ -67,7 +67,7 @@ Hello this is a body
 this is other body'''));
     });
 
-    test("should evaluate to a multiline body", () async {
+    test('should evaluate to a multiline body', () async {
       final text = '''
 Hey this is
 a long body
@@ -86,7 +86,7 @@ Hey this is
 a long body'''));
     });
 
-    test("should evaluate to a multiline body until the separator", () async {
+    test('should evaluate to a multiline body until the separator', () async {
       final text = '''
 Hey this is
 a long body
@@ -106,7 +106,7 @@ Hey this is
 a long body'''));
     });
 
-    test("should evaluate to empty body when multiline empty", () async {
+    test('should evaluate to empty body when multiline empty', () async {
       final text = '''
 
 
@@ -121,11 +121,11 @@ a long body'''));
       expect(eval.failureMessage, isEmpty);
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
-      expect(eval.result, equals(""));
+      expect(eval.result, equals(''));
     });
 
-    test("should evaluate to empty body when empty", () async {
-      final text = "";
+    test('should evaluate to empty body when empty', () async {
+      final text = '';
 
       final tokens = TokenStream(Stream.value(text));
       await tokens.nextLine;
@@ -135,10 +135,10 @@ a long body'''));
       expect(eval.failureMessage, isEmpty);
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
-      expect(eval.result, equals(""));
+      expect(eval.result, equals(''));
     });
 
-    test("should evaluate to empty body when separator is immediatly seen",
+    test('should evaluate to empty body when separator is immediatly seen',
         () async {
       final text = '''
 ---
@@ -152,7 +152,7 @@ a long body'''));
       expect(eval.failureMessage, isEmpty);
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
-      expect(eval.result, equals(""));
+      expect(eval.result, equals(''));
     });
   });
 }

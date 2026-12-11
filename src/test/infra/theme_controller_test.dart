@@ -12,22 +12,22 @@ void main() {
     themeController = ThemeController();
   });
 
-  group("ThemeController", () {
-    test("brightness should be the same as the system", () {
+  group('ThemeController', () {
+    test('brightness should be the same as the system', () {
       expect(
         themeController.brightness.name,
         WidgetsBinding.instance.platformDispatcher.platformBrightness.name,
       );
     });
 
-    test("toggleBrightness should set brightness to light when dark", () async {
+    test('toggleBrightness should set brightness to light when dark', () async {
       themeController.setBrightness(ThemeBrightness.dark);
       themeController.toggleBrightness();
 
       expect(themeController.brightness, ThemeBrightness.light);
     });
 
-    test("toggleBrightness should set brightness to dark when light", () async {
+    test('toggleBrightness should set brightness to dark when light', () async {
       themeController.setBrightness(ThemeBrightness.light);
       themeController.toggleBrightness();
 

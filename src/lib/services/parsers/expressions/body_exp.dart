@@ -26,10 +26,10 @@ final class BodyExp extends Expression<String> {
   Future<Evaluation<String>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {
       return Evaluation.error(
-          tokens, "body should begin at the start of the line");
+          tokens, 'body should begin at the start of the line');
     }
 
-    if (await isBodyEmpty(tokens)) return Evaluation.success("");
+    if (await isBodyEmpty(tokens)) return Evaluation.success('');
 
     final body = StringBuffer();
     var line = await tokens.goToRelevantLine;

@@ -17,8 +17,8 @@ void main() {
     command = ToggleThemeCommand();
   });
 
-  group("ToggleThemeHandler", () {
-    test("should toggle theme brightness", () async {
+  group('ToggleThemeHandler', () {
+    test('should toggle theme brightness', () async {
       await expectLater(handler.call(command), completes);
 
       verify(() => mockThemeController.toggleBrightness());

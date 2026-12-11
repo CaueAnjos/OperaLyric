@@ -20,20 +20,20 @@ void main() {
     command = ReorderPlaylistRequest(from: 5, to: 6);
   });
 
-  group("ReorderPlaylistHandler", () {
-    test("should reorder playlist", () async {
+  group('ReorderPlaylistHandler', () {
+    test('should reorder playlist', () async {
       await expectLater(
         handler.call(command),
         completion(
           isA<ReorderPlaylistResultSuccess>()
-              .having((r) => r.from, "from", equals(5))
-              .having((r) => r.to, "to", equals(6))
-              .having((r) => r.movedDeck, "movedDeck", isNotNull),
+              .having((r) => r.from, 'from', equals(5))
+              .having((r) => r.to, 'to', equals(6))
+              .having((r) => r.movedDeck, 'movedDeck', isNotNull),
         ),
       );
     });
 
-    test("should not reorder playlist when from is out of bounds", () async {
+    test('should not reorder playlist when from is out of bounds', () async {
       when(() => mockRepo.getAt(5)).thenAnswer((_) => Future.value(null));
       when(() => mockRepo.length).thenAnswer((_) => Future.value(4));
 
@@ -41,8 +41,8 @@ void main() {
         handler.call(command),
         completion(
           isA<ReorderPlaylistResultFromOutOfBounds>()
-              .having((r) => r.from, "from", equals(5))
-              .having((r) => r.playlistLength, "playlistLength", equals(4)),
+              .having((r) => r.from, 'from', equals(5))
+              .having((r) => r.playlistLength, 'playlistLength', equals(4)),
         ),
       );
     });

@@ -3,20 +3,20 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/infra/infra.dart';
 
 void main() {
-  group("SystemDeckPicker", () {
+  group('SystemDeckPicker', () {
     late SystemPresentationController presentationController;
 
     setUp(() {
       presentationController = SystemPresentationController();
     });
 
-    test("should start with no deck or slide being presented", () {
+    test('should start with no deck or slide being presented', () {
       expect(presentationController.currentDeck, isNull);
       expect(presentationController.currentSlide, isNull);
       expect(presentationController.isPresenting, isFalse);
     });
 
-    test("present should set deck", () async {
+    test('present should set deck', () async {
       final firstSlide = Slide();
       final deck = Deck(slides: [firstSlide]);
 

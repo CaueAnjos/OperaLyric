@@ -8,7 +8,7 @@ import 'package:operalyric/bootstrap.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
 void main() {
-  group("ThemeBloc", () {
+  group('ThemeBloc', () {
     WidgetsFlutterBinding.ensureInitialized();
 
     late Mediator mediator;
@@ -28,7 +28,7 @@ void main() {
     });
 
     blocTest(
-      "on ThemeToggle should toggle theme to dark",
+      'on ThemeToggle should toggle theme to dark',
       build: () => themeBloc,
       setUp: () => themeController.setBrightness(ThemeBrightness.light),
       act: (bloc) => bloc.add(ThemeToggle()),
@@ -36,7 +36,7 @@ void main() {
     );
 
     blocTest(
-      "on ThemeToggle should toggle theme to light",
+      'on ThemeToggle should toggle theme to light',
       build: () => themeBloc,
       setUp: () => themeController.setBrightness(ThemeBrightness.dark),
       act: (bloc) => bloc.add(ThemeToggle()),

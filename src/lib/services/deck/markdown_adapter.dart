@@ -10,7 +10,7 @@ import 'package:path/path.dart' as path;
 
 final class MarkdownAdapter implements DeckAdapter {
   @override
-  List<String> get fileExtensions => const ["md"];
+  List<String> get fileExtensions => const ['md'];
 
   Future<Evaluation<Deck>> parseStream(Stream<String> lines) async {
     return MarkdownParser.parse(lines);

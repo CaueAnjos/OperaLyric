@@ -19,8 +19,8 @@ void main() {
     command = ClearPlaylistCommand();
   });
 
-  group("ClearPlaylistHandler", () {
-    test("should clear playlist", () async {
+  group('ClearPlaylistHandler', () {
+    test('should clear playlist', () async {
       await expectLater(handler.call(command), completes);
 
       verify(() => mockRepo.clear()).called(1);

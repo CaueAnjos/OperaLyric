@@ -29,7 +29,7 @@ final class DeckView extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!deck.loaded) {
       return Center(
-        child: Text("Do better!"),
+        child: Text('Do better!'),
       );
     }
 

@@ -9,7 +9,7 @@ import 'package:operalyric/domain/entities/deck.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
 void main() {
-  group("PlaylistBloc", () {
+  group('PlaylistBloc', () {
     WidgetsFlutterBinding.ensureInitialized();
 
     late Mediator mediator;
@@ -33,21 +33,21 @@ void main() {
     });
 
     blocTest(
-      "on PlaylistRemove should remove to playlist",
+      'on PlaylistRemove should remove to playlist',
       build: () => playlistBloc,
       act: (bloc) => bloc.add(PlaylistRemove(toRemove: decks[3].id)),
       expect: () => [decks.where((d) => d.id != decks[3].id)],
     );
 
     blocTest(
-      "on PlaylistClear should clear playlist",
+      'on PlaylistClear should clear playlist',
       build: () => playlistBloc,
       act: (bloc) => bloc.add(PlaylistClear()),
       expect: () => [[]],
     );
 
     blocTest(
-      "on PlaylistReorder should reorder playlist",
+      'on PlaylistReorder should reorder playlist',
       build: () => playlistBloc,
       act: (bloc) => bloc.add(PlaylistReorder(from: 0, to: 1)),
       expect: () {

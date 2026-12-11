@@ -5,7 +5,7 @@ import 'package:operalyric/domain/entities/slide_theme.dart';
 import 'package:operalyric/services/parsers/markdown_parser.dart';
 
 void main() {
-  group("MarkDownParser", () {
+  group('MarkDownParser', () {
     late Stream<String> stream;
 
     setUp(() {
@@ -27,10 +27,10 @@ A directive comment sets layout and theme
       stream = Stream.value(text);
     });
 
-    test("should return a Deck", () async {
+    test('should return a Deck', () async {
       final eval = await MarkdownParser.parse(stream);
 
-      expect(eval.failureMessage, equals(""));
+      expect(eval.failureMessage, equals(''));
       expect(eval.successful, isTrue);
       expect(eval.failed, isFalse);
       expect(eval.result, isNotNull);
@@ -43,25 +43,25 @@ A directive comment sets layout and theme
           eval.result!.slides,
           isA<List<Slide>>()
               .having(
-                  (s) => s[0].title, "slide[0].title", equals("Markdown decks"))
+                  (s) => s[0].title, 'slide[0].title', equals('Markdown decks'))
               .having(
                   (s) => s[0].body,
-                  "slide[0].body",
+                  'slide[0].body',
                   equals(
-                      "One file is one deck. Slides are split by a line with three dashes."))
+                      'One file is one deck. Slides are split by a line with three dashes.'))
               .having(
-                  (s) => s[0].layout, "s[0].layout", equals(SlideLayout.title))
+                  (s) => s[0].layout, 's[0].layout', equals(SlideLayout.title))
               .having(
-                  (s) => s[0].theme, "s[0].theme", equals(SlideTheme.midnight))
-              .having((s) => s[1].title, "s[1].title", equals("The format"))
-              .having((s) => s[1].body, "s[1].body", equals('''
+                  (s) => s[0].theme, 's[0].theme', equals(SlideTheme.midnight))
+              .having((s) => s[1].title, 's[1].title', equals('The format'))
+              .having((s) => s[1].body, 's[1].body', equals('''
 Start a slide with `# Title`
 Bullets are plain `-` lines
 A directive comment sets layout and theme'''))
-              .having((s) => s[1].layout, "s[1].layout",
+              .having((s) => s[1].layout, 's[1].layout',
                   equals(SlideLayout.bullets))
               .having(
-                  (s) => s[1].theme, "s[1].theme", equals(SlideTheme.lagoon)));
+                  (s) => s[1].theme, 's[1].theme', equals(SlideTheme.lagoon)));
     });
   });
 }

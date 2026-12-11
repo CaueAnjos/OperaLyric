@@ -19,7 +19,7 @@ final class SlideExp extends Expression<Slide> {
   Future<Evaluation<Slide>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {
       return Evaluation.error(
-          tokens, "slide should be at the start of the line");
+          tokens, 'slide should be at the start of the line');
     }
 
     await tokens.goToRelevantLine;
@@ -47,11 +47,11 @@ final class SlideExp extends Expression<Slide> {
     final body = evalBody.result!;
 
     final layout = SlideLayout.values.firstWhere(
-      (e) => e.name == (attrs?["layout"]?.firstOrNull as String? ?? "title"),
+      (e) => e.name == (attrs?['layout']?.firstOrNull as String? ?? 'title'),
       orElse: () => SlideLayout.title,
     );
 
-    final theme = SlideTheme.fromName(attrs?["theme"]?.firstOrNull as String?);
+    final theme = SlideTheme.fromName(attrs?['theme']?.firstOrNull as String?);
 
     return Evaluation.success(
         Slide(title: title, body: body, layout: layout, theme: theme));

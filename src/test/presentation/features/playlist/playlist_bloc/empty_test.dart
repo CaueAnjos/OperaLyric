@@ -12,7 +12,7 @@ import 'package:operalyric/presentation/presentation.dart';
 final class MockDeckPiker extends Mock implements IDeckPicker {}
 
 void main() {
-  group("PlaylistBloc empty", () {
+  group('PlaylistBloc empty', () {
     WidgetsFlutterBinding.ensureInitialized();
 
     late Mediator mediator;
@@ -32,7 +32,7 @@ void main() {
     });
 
     blocTest(
-      "on PlaylistAdd should add to playlist",
+      'on PlaylistAdd should add to playlist',
       build: () => playlistBloc,
       setUp: () {
         final mockDeckPicker = MockDeckPiker();
