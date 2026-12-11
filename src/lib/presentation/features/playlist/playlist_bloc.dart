@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
@@ -52,19 +51,19 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
     );
 
     on<PlaylistImport>((event, emit) async {
-      await GetIt.instance<Mediator>().send(
+      await mediator.send(
         ImportDecksToPlaylistCommand(),
       );
     });
 
     on<PlaylistAdd>((event, emit) async {
-      await GetIt.instance<Mediator>().send(
+      await mediator.send(
         AddDeckToPlaylistCommand(toAdd: event.toAdd),
       );
     });
 
     on<PlaylistReorder>((event, emit) async {
-      await GetIt.instance<Mediator>().send(
+      await mediator.send(
         ReorderPlaylistRequest(
           from: event.from,
           to: event.to,
@@ -73,13 +72,13 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
     });
 
     on<PlaylistRemove>((event, emit) async {
-      await GetIt.instance<Mediator>().send(
+      await mediator.send(
         RemoveDeckFromPlaylistRequest(toRemove: event.toRemove),
       );
     });
 
     on<PlaylistClear>((event, emit) async {
-      await GetIt.instance<Mediator>().send(
+      await mediator.send(
         ClearPlaylistCommand(),
       );
     });
