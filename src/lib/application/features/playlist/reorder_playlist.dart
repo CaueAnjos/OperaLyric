@@ -11,8 +11,8 @@ final class ReorderPlaylistRequest extends IRequest<ReorderPlaylistResult> {
 
 sealed class ReorderPlaylistResult {}
 
-final class ReorderPlaylistResultSuccess extends ReorderPlaylistResult {
-  ReorderPlaylistResultSuccess({
+final class ReorderPlaylistSuccess extends ReorderPlaylistResult {
+  ReorderPlaylistSuccess({
     required this.from,
     required this.movedDeck,
     required this.to,
@@ -23,8 +23,8 @@ final class ReorderPlaylistResultSuccess extends ReorderPlaylistResult {
   final int to;
 }
 
-final class ReorderPlaylistResultFromOutOfBounds extends ReorderPlaylistResult {
-  ReorderPlaylistResultFromOutOfBounds({
+final class ReorderPlaylistFromOutOfBounds extends ReorderPlaylistResult {
+  ReorderPlaylistFromOutOfBounds({
     required this.from,
     required this.playlistLength,
   });
@@ -43,7 +43,7 @@ final class ReorderPlaylistHandler
   Future<ReorderPlaylistResult> call(ReorderPlaylistRequest request) async {
     final movedDeck = await playlistRepo.getAt(request.from);
     if (movedDeck == null) {
-      return ReorderPlaylistResultFromOutOfBounds(
+      return ReorderPlaylistFromOutOfBounds(
         from: request.from,
         playlistLength: await playlistRepo.length,
       );
@@ -51,7 +51,7 @@ final class ReorderPlaylistHandler
 
     final to = await playlistRepo.move(request.from, request.to);
 
-    return ReorderPlaylistResultSuccess(
+    return ReorderPlaylistSuccess(
       from: request.from,
       movedDeck: movedDeck,
       to: to,

@@ -10,13 +10,12 @@ final class SelectDeckForEditRequest extends IRequest<SelectDeckForEditResult> {
 
 sealed class SelectDeckForEditResult {}
 
-final class SelectDeckForEditResultSuccess extends SelectDeckForEditResult {}
+final class SelectDeckForEditSuccess extends SelectDeckForEditResult {}
 
-final class SelectDeckForEditResultUnsavedChanges
-    extends SelectDeckForEditResult {
+final class SelectDeckForEditUnsavedChanges extends SelectDeckForEditResult {
   Deck editing;
 
-  SelectDeckForEditResultUnsavedChanges({required this.editing});
+  SelectDeckForEditUnsavedChanges({required this.editing});
 }
 
 final class SelectDeckForEditHandler
@@ -29,12 +28,12 @@ final class SelectDeckForEditHandler
   Future<SelectDeckForEditResult> call(SelectDeckForEditRequest request) async {
     if (editorController.isEditing &&
         editorController.currentlyEditing!.dirty) {
-      return SelectDeckForEditResultUnsavedChanges(
+      return SelectDeckForEditUnsavedChanges(
           editing: editorController.currentlyEditing!);
     }
 
     editorController.currentlyEditing = request.toEdit;
 
-    return SelectDeckForEditResultSuccess();
+    return SelectDeckForEditSuccess();
   }
 }

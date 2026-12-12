@@ -41,7 +41,7 @@ void main() {
 
       await expectLater(
         handler.call(command),
-        completion(isA<RemoveDeckFromPlaylistResultSuccess>()),
+        completion(isA<RemoveDeckFromPlaylistSuccess>()),
       );
 
       verify(() => mockRepo.removeDeck(sampleDeck.id)).called(1);
@@ -55,7 +55,7 @@ void main() {
 
       await expectLater(
         handler.call(command),
-        completion(isA<RemoveDeckFromPlaylistResultDeckNotInPlaylist>()),
+        completion(isA<RemoveDeckFromPlaylistDeckNotInPlaylist>()),
       );
 
       verifyNever(() => mockRepo.removeDeck(sampleDeck.id));
@@ -70,7 +70,7 @@ void main() {
 
       await expectLater(
         handler.call(command),
-        completion(isA<RemoveDeckFromPlaylistResultDeckBeingPresented>()),
+        completion(isA<RemoveDeckFromPlaylistDeckBeingPresented>()),
       );
 
       verifyNever(() => mockRepo.removeDeck(sampleDeck.id));

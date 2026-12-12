@@ -49,7 +49,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditResultUnsavedChanges>()),
+        completion(isA<OpenDeckForEditUnsavedChanges>()),
       );
     });
 
@@ -60,7 +60,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditResultSuccess>()),
+        completion(isA<OpenDeckForEditSuccess>()),
       );
 
       verify(() => mockDeckPicker.pickOne());
@@ -73,7 +73,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditResultCancelled>()),
+        completion(isA<OpenDeckForEditCancelled>()),
       );
 
       verify(() => mockDeckPicker.pickOne());
@@ -90,7 +90,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditResultCouldNotLoad>()),
+        completion(isA<OpenDeckForEditCouldNotLoad>()),
       );
     });
   });

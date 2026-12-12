@@ -24,7 +24,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<SelectDeckForEditResultSuccess>()),
+        completion(isA<SelectDeckForEditSuccess>()),
       );
 
       verify(() => mockEditorController.currentlyEditing = any());
@@ -39,7 +39,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<SelectDeckForEditResultUnsavedChanges>()),
+        completion(isA<SelectDeckForEditUnsavedChanges>()),
       );
 
       verifyNever(() => mockEditorController.currentlyEditing = any());

@@ -25,7 +25,7 @@ void main() {
       await expectLater(
         handler.call(command),
         completion(
-          isA<ReorderPlaylistResultSuccess>()
+          isA<ReorderPlaylistSuccess>()
               .having((r) => r.from, 'from', equals(5))
               .having((r) => r.to, 'to', equals(6))
               .having((r) => r.movedDeck, 'movedDeck', isNotNull),
@@ -40,7 +40,7 @@ void main() {
       await expectLater(
         handler.call(command),
         completion(
-          isA<ReorderPlaylistResultFromOutOfBounds>()
+          isA<ReorderPlaylistFromOutOfBounds>()
               .having((r) => r.from, 'from', equals(5))
               .having((r) => r.playlistLength, 'playlistLength', equals(4)),
         ),

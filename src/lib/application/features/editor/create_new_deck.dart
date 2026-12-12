@@ -6,12 +6,12 @@ final class CreateNewDeckRequest extends IRequest<CreateNewDeckResult> {}
 
 sealed class CreateNewDeckResult {}
 
-final class CreateNewDeckResultSuccess extends CreateNewDeckResult {}
+final class CreateNewDeckSuccess extends CreateNewDeckResult {}
 
-final class CreateNewDeckResultUnsavedChanges extends CreateNewDeckResult {
+final class CreateNewDeckUnsavedChanges extends CreateNewDeckResult {
   Deck editing;
 
-  CreateNewDeckResultUnsavedChanges({required this.editing});
+  CreateNewDeckUnsavedChanges({required this.editing});
 }
 
 final class CreateNewDeckHandler
@@ -24,13 +24,13 @@ final class CreateNewDeckHandler
   Future<CreateNewDeckResult> call(CreateNewDeckRequest request) async {
     if (editorController.isEditing &&
         editorController.currentlyEditing!.dirty) {
-      return CreateNewDeckResultUnsavedChanges(
+      return CreateNewDeckUnsavedChanges(
         editing: editorController.currentlyEditing!,
       );
     }
 
     editorController.currentlyEditing = Deck();
 
-    return CreateNewDeckResultSuccess();
+    return CreateNewDeckSuccess();
   }
 }

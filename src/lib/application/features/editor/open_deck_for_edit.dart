@@ -14,36 +14,36 @@ final class OpenDeckForEditRequest extends IRequest<OpenDeckForEditResult> {
 
 sealed class OpenDeckForEditResult {}
 
-final class OpenDeckForEditResultUnsavedChanges extends OpenDeckForEditResult {
+final class OpenDeckForEditUnsavedChanges extends OpenDeckForEditResult {
   final Deck editing;
 
-  OpenDeckForEditResultUnsavedChanges({required this.editing});
+  OpenDeckForEditUnsavedChanges({required this.editing});
 }
 
-final class OpenDeckForEditResultSuccess extends OpenDeckForEditResult {
+final class OpenDeckForEditSuccess extends OpenDeckForEditResult {
   Deck deck;
 
-  OpenDeckForEditResultSuccess({required this.deck});
+  OpenDeckForEditSuccess({required this.deck});
 }
 
-final class OpenDeckForEditResultCancelled extends OpenDeckForEditResult {}
+final class OpenDeckForEditCancelled extends OpenDeckForEditResult {}
 
-final class OpenDeckForEditResultCouldNotLoad extends OpenDeckForEditResult {
+final class OpenDeckForEditCouldNotLoad extends OpenDeckForEditResult {
   String reason;
   Deck deck;
   IDeckLoader loader;
 
-  OpenDeckForEditResultCouldNotLoad({
+  OpenDeckForEditCouldNotLoad({
     required this.reason,
     required this.deck,
     required this.loader,
   });
 }
 
-final class OpenDeckForEditResultNotExist extends OpenDeckForEditResult {
+final class OpenDeckForEditNotExist extends OpenDeckForEditResult {
   final Deck deck;
 
-  OpenDeckForEditResultNotExist({required this.deck});
+  OpenDeckForEditNotExist({required this.deck});
 }
 
 final class OpenDeckForEditHandler
@@ -64,21 +64,21 @@ final class OpenDeckForEditHandler
   Future<OpenDeckForEditResult> call(OpenDeckForEditRequest request) async {
     if (editorController.isEditing &&
         editorController.currentlyEditing!.dirty) {
-      return OpenDeckForEditResultUnsavedChanges(
+      return OpenDeckForEditUnsavedChanges(
         editing: editorController.currentlyEditing!,
       );
     }
 
     final deck = await _pickOrUseDeck(request);
     if (deck == null) {
-      return OpenDeckForEditResultCancelled();
+      return OpenDeckForEditCancelled();
     }
 
     final loader = request.loader;
 
     final loadedDeck = await loader.load(deck);
     if (!loadedDeck.loaded) {
-      return OpenDeckForEditResultCouldNotLoad(
+      return OpenDeckForEditCouldNotLoad(
         reason: loader.error,
         deck: deck,
         loader: loader,
@@ -87,6 +87,6 @@ final class OpenDeckForEditHandler
 
     editorController.currentlyEditing = loadedDeck;
 
-    return OpenDeckForEditResultSuccess(deck: loadedDeck);
+    return OpenDeckForEditSuccess(deck: loadedDeck);
   }
 }

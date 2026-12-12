@@ -11,13 +11,13 @@ final class RemoveDeckFromPlaylistRequest
 
 sealed class RemoveDeckFromPlaylistResult {}
 
-final class RemoveDeckFromPlaylistResultDeckNotInPlaylist
+final class RemoveDeckFromPlaylistDeckNotInPlaylist
     extends RemoveDeckFromPlaylistResult {}
 
-final class RemoveDeckFromPlaylistResultDeckBeingPresented
+final class RemoveDeckFromPlaylistDeckBeingPresented
     extends RemoveDeckFromPlaylistResult {}
 
-final class RemoveDeckFromPlaylistResultSuccess
+final class RemoveDeckFromPlaylistSuccess
     extends RemoveDeckFromPlaylistResult {}
 
 final class RemoveDeckFromPlaylistHandler extends IRequestHandler<
@@ -33,14 +33,14 @@ final class RemoveDeckFromPlaylistHandler extends IRequestHandler<
       RemoveDeckFromPlaylistRequest request) async {
     final presentingDeck = presentationController.currentDeck;
     if (presentingDeck?.id == request.toRemove) {
-      return RemoveDeckFromPlaylistResultDeckBeingPresented();
+      return RemoveDeckFromPlaylistDeckBeingPresented();
     }
 
     if (!await playlistRepo.containsDeck(request.toRemove)) {
-      return RemoveDeckFromPlaylistResultDeckNotInPlaylist();
+      return RemoveDeckFromPlaylistDeckNotInPlaylist();
     }
 
     await playlistRepo.removeDeck(request.toRemove);
-    return RemoveDeckFromPlaylistResultSuccess();
+    return RemoveDeckFromPlaylistSuccess();
   }
 }
