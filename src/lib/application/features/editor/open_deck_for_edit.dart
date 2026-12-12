@@ -29,8 +29,8 @@ final class OpenDeckForEditSuccess extends OpenDeckForEditResult {
 final class OpenDeckForEditCancelled extends OpenDeckForEditResult {}
 
 final class OpenDeckForEditCouldNotLoad extends OpenDeckForEditResult {
-  String reason;
   Deck tryingToLoad;
+  DeckLoaderResult reason;
   IDeckLoader loader;
 
   OpenDeckForEditCouldNotLoad({
@@ -76,17 +76,17 @@ final class OpenDeckForEditHandler
 
     final loader = request.loader;
 
-    final loadedDeck = await loader.load(deck);
-    if (!loadedDeck.loaded) {
-      return OpenDeckForEditCouldNotLoad(
-        reason: loader.error,
-        tryingToLoad: deck,
-        loader: loader,
-      );
+    final loadResult = await loader.load(deck);
+
+    if (loadResult case DeckLoaderSuccess successLoad) {
+      editorController.currentlyEditing = successLoad.loaded;
+      return OpenDeckForEditSuccess(deck: successLoad.loaded);
     }
 
-    editorController.currentlyEditing = loadedDeck;
-
-    return OpenDeckForEditSuccess(deck: loadedDeck);
+    return OpenDeckForEditCouldNotLoad(
+      reason: loadResult,
+      tryingToLoad: deck,
+      loader: loader,
+    );
   }
 }

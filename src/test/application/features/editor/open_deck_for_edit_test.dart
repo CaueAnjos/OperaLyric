@@ -29,10 +29,12 @@ void main() {
       mockDeckLoader = MockDeckLoader();
       when(() => mockDeckLoader.load(any())).thenAnswer(
         (invocation) => Future.value(
-          (invocation.positionalArguments.first as Deck).copyWith(slides: []),
+          DeckLoaderSuccess(
+            loaded: (invocation.positionalArguments.first as Deck)
+                .copyWith(slides: []),
+          ),
         ),
       );
-      when(() => mockDeckLoader.error).thenReturn('This is a mock');
 
       handler = OpenDeckForEditHandler(
         editorController: mockEditorController,
@@ -92,14 +94,16 @@ void main() {
       verify(() => mockDeckPicker.pickOne());
     });
 
-    test('should return a could not load if the loader does not load the Deck ',
+    test('should return a could not load if the loader returns an error',
         () async {
       final deck = Deck();
       when(() => mockDeckPicker.pickOne()).thenAnswer(
         (_) => Future.value(deck),
       );
       when(() => mockDeckLoader.load(any())).thenAnswer(
-        (_) => Future.value(deck),
+        (_) => Future.value(
+          DeckLoaderCouldNotLoad(message: 'this is a failure test'),
+        ),
       );
 
       await expectLater(
@@ -118,8 +122,8 @@ void main() {
               )
               .having(
                 (r) => r.reason,
-                'tryingToLoad',
-                equals(mockDeckLoader.error),
+                'reason',
+                isNot(isA<DeckLoaderSuccess>()),
               ),
         ),
       );
