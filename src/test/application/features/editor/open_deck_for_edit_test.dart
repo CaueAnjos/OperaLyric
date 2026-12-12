@@ -28,7 +28,9 @@ void main() {
 
       mockDeckLoader = MockDeckLoader();
       when(() => mockDeckLoader.load(any())).thenAnswer(
-        (_) => Future.value(Deck(slides: [])),
+        (invocation) => Future.value(
+          (invocation.positionalArguments.first as Deck).copyWith(slides: []),
+        ),
       );
       when(() => mockDeckLoader.error).thenReturn('This is a mock');
 
@@ -43,24 +45,35 @@ void main() {
     test(
         'should not set the current editing if editing and have unsaved changes',
         () async {
+      final editing = Deck(dirty: true);
       when(() => mockEditorController.isEditing).thenReturn(true);
-      when(() => mockEditorController.currentlyEditing)
-          .thenReturn(Deck(dirty: true));
+      when(() => mockEditorController.currentlyEditing).thenReturn(editing);
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditUnsavedChanges>()),
+        completion(isA<OpenDeckForEditUnsavedChanges>().having(
+          (r) => r.editing,
+          'editing Deck',
+          equals(editing),
+        )),
       );
     });
 
     test('should pick if no deck is provided', () async {
+      final deck = Deck();
       when(() => mockDeckPicker.pickOne()).thenAnswer(
-        (_) => Future.value(Deck()),
+        (_) => Future.value(deck),
       );
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditSuccess>()),
+        completion(
+          isA<OpenDeckForEditSuccess>().having(
+            (r) => r.deck,
+            'deck',
+            equals(deck),
+          ),
+        ),
       );
 
       verify(() => mockDeckPicker.pickOne());
@@ -81,16 +94,34 @@ void main() {
 
     test('should return a could not load if the loader does not load the Deck ',
         () async {
+      final deck = Deck();
       when(() => mockDeckPicker.pickOne()).thenAnswer(
-        (_) => Future.value(Deck()),
+        (_) => Future.value(deck),
       );
       when(() => mockDeckLoader.load(any())).thenAnswer(
-        (_) => Future.value(Deck()),
+        (_) => Future.value(deck),
       );
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditCouldNotLoad>()),
+        completion(
+          isA<OpenDeckForEditCouldNotLoad>()
+              .having(
+                (r) => r.tryingToLoad,
+                'tryingToLoad',
+                equals(deck),
+              )
+              .having(
+                (r) => r.loader,
+                'loader',
+                equals(mockDeckLoader),
+              )
+              .having(
+                (r) => r.reason,
+                'tryingToLoad',
+                equals(mockDeckLoader.error),
+              ),
+        ),
       );
     });
   });

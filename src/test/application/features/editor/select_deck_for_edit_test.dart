@@ -6,39 +6,47 @@ import 'package:operalyric/domain/domain.dart';
 final class MockEditorController extends Mock implements IEditorController {}
 
 void main() {
-  group('CreateNewDeckHandler', () {
+  group('SelectDeckForEditHandler', () {
     late MockEditorController mockEditorController;
-    late CreateNewDeckHandler handler;
-    late CreateNewDeckRequest request;
+    late SelectDeckForEditHandler handler;
+    late SelectDeckForEditRequest request;
 
     setUp(() {
       mockEditorController = MockEditorController();
 
-      handler = CreateNewDeckHandler(editorController: mockEditorController);
-      request = CreateNewDeckRequest();
+      handler =
+          SelectDeckForEditHandler(editorController: mockEditorController);
+      request = SelectDeckForEditRequest(toEdit: Deck());
     });
 
-    test('should set the current editing', () async {
+    test('should set the current editing if not editing', () async {
       when(() => mockEditorController.isEditing).thenReturn(false);
 
       await expectLater(
         handler.call(request),
-        completion(isA<CreateNewDeckSuccess>()),
+        completion(isA<SelectDeckForEditSuccess>()),
       );
 
       verify(() => mockEditorController.currentlyEditing = any());
     });
 
     test(
-        'should not set the current editing if editing and have unsaved change',
+        'should not set the current editing if editing and have unsaved changes',
         () async {
+      final editing = Deck(dirty: true);
+
       when(() => mockEditorController.isEditing).thenReturn(true);
-      when(() => mockEditorController.currentlyEditing)
-          .thenReturn(Deck(dirty: true));
+      when(() => mockEditorController.currentlyEditing).thenReturn(editing);
 
       await expectLater(
         handler.call(request),
-        completion(isA<CreateNewDeckUnsavedChanges>()),
+        completion(
+          isA<SelectDeckForEditUnsavedChanges>().having(
+            (r) => r.editing,
+            'editing Deck',
+            same(editing),
+          ),
+        ),
       );
 
       verifyNever(() => mockEditorController.currentlyEditing = any());

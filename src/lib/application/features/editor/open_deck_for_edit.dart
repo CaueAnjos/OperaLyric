@@ -30,12 +30,12 @@ final class OpenDeckForEditCancelled extends OpenDeckForEditResult {}
 
 final class OpenDeckForEditCouldNotLoad extends OpenDeckForEditResult {
   String reason;
-  Deck deck;
+  Deck tryingToLoad;
   IDeckLoader loader;
 
   OpenDeckForEditCouldNotLoad({
     required this.reason,
-    required this.deck,
+    required this.tryingToLoad,
     required this.loader,
   });
 }
@@ -80,7 +80,7 @@ final class OpenDeckForEditHandler
     if (!loadedDeck.loaded) {
       return OpenDeckForEditCouldNotLoad(
         reason: loader.error,
-        deck: deck,
+        tryingToLoad: deck,
         loader: loader,
       );
     }
