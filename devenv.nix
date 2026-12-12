@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   languages.dart.enable = true;
   packages = with pkgs; [
-    flutter
+    flutterPackages.v3_50
   ];
 }

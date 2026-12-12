@@ -1,19 +1,15 @@
 name: operalyric
 description: A simple yet powerful app, local first, for displaying song lyrics and biblical texts.
 publish_to: none
-version: 1.2.0+3
+version: 0.0.0+0
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
     sdk: flutter
-  shared_preferences: ^2.3.2
-  # Pinned to v10: v11/v12 changed the API (static FilePicker.pickFiles, Uri? results).
   file_picker: ^13.4.1
-  window_manager: ^0.5.1
-  screen_retriever: ^0.2.0
   uuid: ^4.6.0
   path: ^1.9.1
   async: ^2.13.1
@@ -23,9 +19,10 @@ dependencies:
   flutter_bloc: ^9.1.2
   get_it: ^9.3.0
   bloc_test: ^10.0.1
+  material_ui: ^1.13.0
 
 dev_dependencies:
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
