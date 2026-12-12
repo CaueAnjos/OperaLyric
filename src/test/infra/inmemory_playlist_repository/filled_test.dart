@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/infra/infra.dart';
+import 'package:uuid/v4.dart';
 
 void main() {
   group('InMemoryPlaylistRepository filled', () {
@@ -10,9 +11,10 @@ void main() {
     setUp(() async {
       playlistRepository = InMemoryPlaylistRepository();
 
+      final uuid = UuidV4();
       decks = List.generate(
         8,
-        (i) => Deck(),
+        (i) => Deck(id: uuid.generate(), slides: [], filePath: null),
       );
 
       await playlistRepository.addDecks(decks);
@@ -25,23 +27,33 @@ void main() {
       await expectLater(playlistRepository.getAll(), completion(decks));
     });
 
-    test('containsDeck should return true when playlist contains deck',
-        () async {
-      for (final id in decks.map((d) => d.id)) {
-        await expectLater(
-          playlistRepository.containsDeck(id),
-          completion(isTrue),
-        );
-      }
-    });
+    test(
+      'containsDeck should return true when playlist contains deck',
+      () async {
+        for (final deck in decks) {
+          await expectLater(
+            playlistRepository.containsDeck(deck),
+            completion(isTrue),
+          );
+        }
+      },
+    );
 
-    test('containsDeck should return false when playlist does not contain deck',
-        () async {
-      await expectLater(
-        playlistRepository.containsDeck(EntityId()),
-        completion(isFalse),
-      );
-    });
+    test(
+      'containsDeck should return false when playlist does not contain deck',
+      () async {
+        await expectLater(
+          playlistRepository.containsDeck(
+            const Deck(
+              id: '1a2b2462-27fd-4bdb-8723-d105ce143320',
+              slides: [],
+              filePath: null,
+            ),
+          ),
+          completion(isFalse),
+        );
+      },
+    );
 
     test('getAt should return the element at index', () async {
       for (int i = 0; i < decks.length; i++) {
@@ -56,16 +68,13 @@ void main() {
 
     test('getById should return the deck that has that id', () async {
       for (final (id, deck) in decks.map((d) => (d.id, d))) {
-        await expectLater(
-          playlistRepository.getById(id),
-          completion(deck),
-        );
+        await expectLater(playlistRepository.getById(id), completion(deck));
       }
     });
 
     test('getById should return null if the id does not exist', () async {
       await expectLater(
-        playlistRepository.getById(EntityId()),
+        playlistRepository.getById('84e6c78f-0958-4b59-b6d3-734a94a88bb3'),
         completion(isNull),
       );
     });
@@ -80,7 +89,7 @@ void main() {
     });
 
     test('removeDeck should remove deck', () async {
-      final toRemove = decks[3].id;
+      final toRemove = decks[3];
 
       await expectLater(playlistRepository.removeDeck(toRemove), completes);
       await expectLater(

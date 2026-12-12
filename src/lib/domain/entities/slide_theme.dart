@@ -1,53 +1,79 @@
-import 'package:flutter/material.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-final class SlideTheme {
-  const SlideTheme(this.name, this.gradient, this.accent, {this.dark = true});
+part 'slide_theme.freezed.dart';
+part 'slide_theme.g.dart';
+
+@freezed
+@JsonSerializable()
+final class const ColorValue(final int value) with _$ColorValue {
+  factory ColorValue.fromJson(Map<String, dynamic> json) =>
+      _$ColorValueFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ColorValueToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+final class const SlideTheme({
+  required final String name,
+  required final List<ColorValue> gradient,
+  required final ColorValue accent,
+  final bool dark = true,
+}) with _$SlideTheme {
+  @Deprecated('Use `SlideThemeRepository.getByName` instead')
   factory SlideTheme.fromName(String? name) => kThemes[name] ?? stage;
 
-  // NOTE: name should be unique!
-  final String name;
+  ColorValue get fg =>
+      dark ? ColorValue(0xFFFFFFFF) : const ColorValue(0xFF1C1917);
 
-  final List<Color> gradient;
-  final Color accent;
-  final bool dark;
-  Color get fg => dark ? Colors.white : const Color(0xFF1C1917);
+  factory SlideTheme.fromJson(Map<String, dynamic> json) =>
+      _$SlideThemeFromJson(json);
 
-  @override
-  String toString() => name;
-
-  @override
-  operator ==(other) {
-    if (other is SlideTheme && name.hashCode == other.hashCode) {
-      return true;
-    }
-    return false;
-  }
-
-  @override
-  int get hashCode => name.hashCode;
+  Map<String, dynamic> toJson() => _$SlideThemeToJson(this);
 
   // TODO: create a way to add new themes using UI
   static const midnight = SlideTheme(
-      'Midnight', [Color(0xFF0F172A), Color(0xFF312E81)], Color(0xFF93C5FD));
+    name: 'Midnight',
+    gradient: [ColorValue(0xFF0F172A), ColorValue(0xFF312E81)],
+    accent: ColorValue(0xFF93C5FD),
+  );
 
   static const coral = SlideTheme(
-      'Coral', [Color(0xFF4C0519), Color(0xFFE11D48)], Color(0xFFFDE68A));
+    name: 'Coral',
+    gradient: [ColorValue(0xFF4C0519), ColorValue(0xFFE11D48)],
+    accent: ColorValue(0xFFFDE68A),
+  );
 
   static const lagoon = SlideTheme(
-      'Lagoon', [Color(0xFF042F2E), Color(0xFF0E7490)], Color(0xFF5EEAD4));
+    name: 'Lagoon',
+    gradient: [ColorValue(0xFF042F2E), ColorValue(0xFF0E7490)],
+    accent: ColorValue(0xFF5EEAD4),
+  );
 
   static const moss = SlideTheme(
-      'Moss', [Color(0xFF14290F), Color(0xFF3F6212)], Color(0xFFD9F99D));
+    name: 'Moss',
+    gradient: [ColorValue(0xFF14290F), ColorValue(0xFF3F6212)],
+    accent: ColorValue(0xFFD9F99D),
+  );
 
   static const paper = SlideTheme(
-      'Paper', [Color(0xFFFAFAF9), Color(0xFFE7E5E4)], Color(0xFFEA580C),
-      dark: false);
+    name: 'Paper',
+    gradient: [ColorValue(0xFFFAFAF9), ColorValue(0xFFE7E5E4)],
+    accent: ColorValue(0xFFEA580C),
+    dark: false,
+  );
 
   static const graphite = SlideTheme(
-      'Graphite', [Color(0xFF09090B), Color(0xFF3F3F46)], Color(0xFFF4F4F5));
+    name: 'Graphite',
+    gradient: [ColorValue(0xFF09090B), ColorValue(0xFF3F3F46)],
+    accent: ColorValue(0xFFF4F4F5),
+  );
 
   static const stage = SlideTheme(
-      'Stage', [Color(0xFF000000), Color(0xFF050509)], Color(0xFFFBBF24));
+    name: 'Stage',
+    gradient: [ColorValue(0xFF000000), ColorValue(0xFF050509)],
+    accent: ColorValue(0xFFFBBF24),
+  );
 
   static const kThemes = {
     'Midnight': midnight,

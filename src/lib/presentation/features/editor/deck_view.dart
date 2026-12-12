@@ -3,10 +3,7 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
 final class DeckView extends StatelessWidget {
-  DeckView({
-    super.key,
-    required this.deck,
-  });
+  DeckView({super.key, required this.deck});
 
   final Deck deck;
 
@@ -18,21 +15,12 @@ final class DeckView extends StatelessWidget {
     return SizedBox(
       key: ValueKey(slide.id),
       width: 500,
-      child: SlideTile(
-        slide: slide,
-        index: i,
-      ),
+      child: SlideTile(slide: slide, index: i),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!deck.loaded) {
-      return Center(
-        child: Text('Do better!'),
-      );
-    }
-
     return Card.filled(
       elevation: 5.0,
       child: Padding(

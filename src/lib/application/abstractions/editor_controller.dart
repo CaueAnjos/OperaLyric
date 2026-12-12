@@ -4,6 +4,7 @@ abstract interface class IEditorController {
   Deck? currentlyEditing;
 
   bool get isEditing => currentlyEditing != null;
+  bool get isDirty;
 
   Future<void> saveChanges();
 

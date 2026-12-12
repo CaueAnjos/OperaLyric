@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:operalyric/domain/domain.dart';
 
 final class Glow extends StatelessWidget {
-  const Glow({
-    super.key,
-    required this.slide,
-  });
+  const Glow({super.key, required this.slide});
 
   final Slide slide;
 
@@ -17,7 +14,7 @@ final class Glow extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: slide.theme.accent,
+            color: Color(slide.theme.accent.value),
             blurRadius: 300.0,
             spreadRadius: 150.0,
           ),
@@ -29,10 +26,7 @@ final class Glow extends StatelessWidget {
 }
 
 final class SlideBackGround extends StatelessWidget {
-  const SlideBackGround({
-    super.key,
-    required this.slide,
-  });
+  const SlideBackGround({super.key, required this.slide});
 
   final Slide slide;
 
@@ -44,22 +38,16 @@ final class SlideBackGround extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: slide.theme.gradient,
+                colors: slide.theme.gradient
+                    .map((v) => Color(v.value))
+                    .toList(),
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
               ),
             ),
           ),
-          Positioned(
-            top: 60,
-            left: 60,
-            child: Glow(slide: slide),
-          ),
-          Positioned(
-            bottom: 60,
-            right: 60,
-            child: Glow(slide: slide),
-          ),
+          Positioned(top: 60, left: 60, child: Glow(slide: slide)),
+          Positioned(bottom: 60, right: 60, child: Glow(slide: slide)),
         ],
       ),
     );

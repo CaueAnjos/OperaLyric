@@ -16,7 +16,14 @@ void main() {
   late MockPlayListRepository mockRepo;
 
   setUp(() {
-    sampleDecks = List.filled(10, Deck());
+    sampleDecks = List.filled(
+      10,
+      const Deck(
+        id: '550cae88-2247-4379-a956-b3e5a2cadd9a',
+        slides: [],
+        filePath: null,
+      ),
+    );
 
     mockDeckPicker = MockDeckPicker();
     when(() => mockDeckPicker.pick())

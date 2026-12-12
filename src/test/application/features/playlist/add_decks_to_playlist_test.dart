@@ -13,7 +13,11 @@ void main() {
   late MockPlayListRepository mockRepo;
 
   setUp(() {
-    sampleDeck = Deck();
+    sampleDeck = const Deck(
+      id: '9e30850a-e712-4760-a9a3-31caa29bb445',
+      slides: [],
+      filePath: null,
+    );
 
     mockRepo = MockPlayListRepository();
     when(() => mockRepo.addDeck(sampleDeck)).thenAnswer((_) => Future.value());

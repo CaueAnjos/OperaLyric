@@ -26,10 +26,10 @@ final class SelectDeckForEditHandler
 
   @override
   Future<SelectDeckForEditResult> call(SelectDeckForEditRequest request) async {
-    if (editorController.isEditing &&
-        editorController.currentlyEditing!.dirty) {
+    if (editorController.isEditing && editorController.isDirty) {
       return SelectDeckForEditUnsavedChanges(
-          editing: editorController.currentlyEditing!);
+        editing: editorController.currentlyEditing!,
+      );
     }
 
     editorController.currentlyEditing = request.toEdit;

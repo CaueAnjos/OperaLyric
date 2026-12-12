@@ -15,13 +15,17 @@ final class SlideEditor extends StatelessWidget {
             elevation: 5.0,
             clipBehavior: Clip.antiAlias,
             child: SlideView(
-              slide: Slide(body: 'This is a sample', theme: SlideTheme.paper),
+              slide: const Slide(
+                id: 'a369d130-42f8-41ea-845b-e19233623523',
+                title: 'title',
+                body: 'This is a sample',
+                theme: SlideTheme.paper,
+                layout: SlideLayout.title,
+              ),
             ),
           ),
         ),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
       ],
     );
   }

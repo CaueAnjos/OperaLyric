@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/entities/deck.dart';
-import 'package:operalyric/domain/entities/id.dart';
 
 final class InMemoryPlaylistRepository implements IPlaylistRepository {
   final _playlist = <Deck>[];
@@ -31,8 +30,8 @@ final class InMemoryPlaylistRepository implements IPlaylistRepository {
   }
 
   @override
-  Future<bool> containsDeck(EntityId id) {
-    return Future.value(_playlist.where((d) => d.id == id).isNotEmpty);
+  Future<bool> containsDeck(Deck deck) {
+    return Future.value(_playlist.where((d) => d.id == deck.id).isNotEmpty);
   }
 
   @override
@@ -43,7 +42,7 @@ final class InMemoryPlaylistRepository implements IPlaylistRepository {
   }
 
   @override
-  Future<Deck?> getById(EntityId id) async {
+  Future<Deck?> getById(String id) async {
     return Future.value(_playlist.where((d) => d.id == id).firstOrNull);
   }
 
@@ -57,8 +56,8 @@ final class InMemoryPlaylistRepository implements IPlaylistRepository {
   }
 
   @override
-  Future<void> removeDeck(EntityId id) async {
-    _playlist.removeWhere((d) => d.id == id);
+  Future<void> removeDeck(Deck deck) async {
+    _playlist.removeWhere((d) => d.id == deck.id);
     _push();
   }
 

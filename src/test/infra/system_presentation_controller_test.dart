@@ -17,8 +17,19 @@ void main() {
     });
 
     test('present should set deck', () async {
-      final firstSlide = Slide();
-      final deck = Deck(slides: [firstSlide]);
+      const firstSlide = Slide(
+        id: 'd815c7dc-ea6e-4080-8f3f-4ed7c96453d3',
+        title: 'Hello',
+        body: 'Body',
+        layout: 'title',
+        theme: SlideTheme.midnight,
+      );
+
+      const deck = Deck(
+        id: '2c4ea6e2-d7fc-45ce-b4da-62a3103cbef5',
+        slides: [firstSlide],
+        filePath: null,
+      );
 
       await expectLater(presentationController.present(deck), completes);
 

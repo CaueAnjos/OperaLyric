@@ -26,10 +26,14 @@ final class SlideView extends StatelessWidget {
             children: [
               SlideBackGround(slide: slide),
               Center(
-                  child: Text(
-                slide.body,
-                style: TextStyle(color: slide.theme.fg, fontSize: 64),
-              )),
+                child: Text(
+                  slide.body,
+                  style: TextStyle(
+                    color: Color(slide.theme.fg.value),
+                    fontSize: 64,
+                  ),
+                ),
+              ),
             ],
           ),
         ),

@@ -36,13 +36,28 @@ void main() {
       build: () => playlistBloc,
       setUp: () {
         final mockDeckPicker = MockDeckPiker();
-        when(() => mockDeckPicker.pick())
-            .thenAnswer((_) => Future.value([Deck()]));
+        when(() => mockDeckPicker.pick()).thenAnswer(
+          (_) => Future.value(const [
+            Deck(
+              id: '91b94e6f-d313-433b-86a9-3c3b76864a01',
+              filePath: null,
+              slides: [],
+            ),
+          ]),
+        );
 
         GetIt.instance.unregister<IDeckPicker>();
         GetIt.instance.registerSingleton<IDeckPicker>(mockDeckPicker);
       },
-      act: (bloc) => bloc.add(PlaylistAdd(toAdd: Deck())),
+      act: (bloc) => bloc.add(
+        PlaylistAdd(
+          toAdd: const Deck(
+            id: '91b94e6f-d313-433b-86a9-3c3b76864a01',
+            filePath: null,
+            slides: [],
+          ),
+        ),
+      ),
       expect: () => [isNotEmpty],
     );
   });

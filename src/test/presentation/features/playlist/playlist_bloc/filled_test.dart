@@ -7,6 +7,7 @@ import 'package:operalyric/application/application.dart';
 import 'package:operalyric/bootstrap.dart';
 import 'package:operalyric/domain/entities/deck.dart';
 import 'package:operalyric/presentation/presentation.dart';
+import 'package:uuid/v4.dart';
 
 void main() {
   group('PlaylistBloc', () {
@@ -23,7 +24,10 @@ void main() {
       mediator = GetIt.instance<Mediator>();
       playlistRepository = GetIt.instance<IPlaylistRepository>();
 
-      decks = List.generate(10, (i) => Deck());
+      decks = List.generate(
+        10,
+        (i) => Deck(id: UuidV4().generate(), filePath: null, slides: []),
+      );
       playlistRepository.addDecks(List.unmodifiable(decks));
 
       playlistBloc = PlaylistBloc(
@@ -35,7 +39,7 @@ void main() {
     blocTest(
       'on PlaylistRemove should remove to playlist',
       build: () => playlistBloc,
-      act: (bloc) => bloc.add(PlaylistRemove(toRemove: decks[3].id)),
+      act: (bloc) => bloc.add(PlaylistRemove(toRemove: decks[3])),
       expect: () => [decks.where((d) => d.id != decks[3].id)],
     );
 

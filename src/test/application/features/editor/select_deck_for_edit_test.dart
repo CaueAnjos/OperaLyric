@@ -14,9 +14,16 @@ void main() {
     setUp(() {
       mockEditorController = MockEditorController();
 
-      handler =
-          SelectDeckForEditHandler(editorController: mockEditorController);
-      request = SelectDeckForEditRequest(toEdit: Deck());
+      handler = SelectDeckForEditHandler(
+        editorController: mockEditorController,
+      );
+      request = SelectDeckForEditRequest(
+        toEdit: const Deck(
+          id: '8502e403-5fbe-4b5d-8fa6-ca4e69e907c0',
+          slides: [],
+          filePath: null,
+        ),
+      );
     });
 
     test('should set the current editing if not editing', () async {
@@ -31,25 +38,31 @@ void main() {
     });
 
     test(
-        'should not set the current editing if editing and have unsaved changes',
-        () async {
-      final editing = Deck(dirty: true);
+      'should not set the current editing if editing and have unsaved changes',
+      () async {
+        final editing = const Deck(
+          id: 'f6ea5803-5e93-45b2-b700-8665ffde736d',
+          slides: [],
+          filePath: null,
+        );
 
-      when(() => mockEditorController.isEditing).thenReturn(true);
-      when(() => mockEditorController.currentlyEditing).thenReturn(editing);
+        when(() => mockEditorController.isEditing).thenReturn(true);
+        when(() => mockEditorController.currentlyEditing).thenReturn(editing);
+        when(() => mockEditorController.isDirty).thenReturn(true);
 
-      await expectLater(
-        handler.call(request),
-        completion(
-          isA<SelectDeckForEditUnsavedChanges>().having(
-            (r) => r.editing,
-            'editing Deck',
-            same(editing),
+        await expectLater(
+          handler.call(request),
+          completion(
+            isA<SelectDeckForEditUnsavedChanges>().having(
+              (r) => r.editing,
+              'editing Deck',
+              same(editing),
+            ),
           ),
-        ),
-      );
+        );
 
-      verifyNever(() => mockEditorController.currentlyEditing = any());
-    });
+        verifyNever(() => mockEditorController.currentlyEditing = any());
+      },
+    );
   });
 }

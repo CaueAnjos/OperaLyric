@@ -20,6 +20,7 @@ void main() {
 
     test('should set the current editing', () async {
       when(() => mockEditorController.isEditing).thenReturn(false);
+      when(() => mockEditorController.isDirty).thenReturn(false);
 
       await expectLater(
         handler.call(request),
@@ -30,24 +31,30 @@ void main() {
     });
 
     test(
-        'should not set the current editing if editing and have unsaved change',
-        () async {
-      final editing = Deck(dirty: true);
-      when(() => mockEditorController.isEditing).thenReturn(true);
-      when(() => mockEditorController.currentlyEditing).thenReturn(editing);
+      'should not set the current editing if editing and have unsaved change',
+      () async {
+        const editing = Deck(
+          id: '1819b6cc-d7a3-4912-b039-c7410cbe60af',
+          filePath: null,
+          slides: [],
+        );
+        when(() => mockEditorController.isEditing).thenReturn(true);
+        when(() => mockEditorController.currentlyEditing).thenReturn(editing);
+        when(() => mockEditorController.isDirty).thenReturn(true);
 
-      await expectLater(
-        handler.call(request),
-        completion(
-          isA<CreateNewDeckUnsavedChanges>().having(
-            (r) => r.editing,
-            "editing Deck",
-            equals(editing),
+        await expectLater(
+          handler.call(request),
+          completion(
+            isA<CreateNewDeckUnsavedChanges>().having(
+              (r) => r.editing,
+              "editing Deck",
+              equals(editing),
+            ),
           ),
-        ),
-      );
+        );
 
-      verifyNever(() => mockEditorController.currentlyEditing = any());
-    });
+        verifyNever(() => mockEditorController.currentlyEditing = any());
+      },
+    );
   });
 }

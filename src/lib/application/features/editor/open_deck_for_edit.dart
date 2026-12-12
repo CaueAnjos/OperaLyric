@@ -3,10 +3,7 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
 final class OpenDeckForEditRequest extends IRequest<OpenDeckForEditResult> {
-  OpenDeckForEditRequest({
-    required this.loader,
-    this.deck,
-  });
+  OpenDeckForEditRequest({required this.loader, this.deck});
 
   final Deck? deck;
   final IDeckLoader loader;
@@ -62,8 +59,7 @@ final class OpenDeckForEditHandler
 
   @override
   Future<OpenDeckForEditResult> call(OpenDeckForEditRequest request) async {
-    if (editorController.isEditing &&
-        editorController.currentlyEditing!.dirty) {
+    if (editorController.isEditing && editorController.isDirty) {
       return OpenDeckForEditUnsavedChanges(
         editing: editorController.currentlyEditing!,
       );

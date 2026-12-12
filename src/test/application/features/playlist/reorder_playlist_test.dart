@@ -14,7 +14,15 @@ void main() {
   setUp(() {
     mockRepo = MockPlayListRepository();
     when(() => mockRepo.move(5, 6)).thenAnswer((_) => Future.value(6));
-    when(() => mockRepo.getAt(5)).thenAnswer((_) => Future.value(Deck()));
+    when(() => mockRepo.getAt(5)).thenAnswer(
+      (_) => Future.value(
+        const Deck(
+          id: 'd0e01504-71ae-4db3-89ca-fb16f288637f',
+          slides: [],
+          filePath: null,
+        ),
+      ),
+    );
 
     handler = ReorderPlaylistHandler(playlistRepo: mockRepo);
     command = ReorderPlaylistRequest(from: 5, to: 6);

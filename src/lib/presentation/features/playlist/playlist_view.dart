@@ -23,7 +23,7 @@ final class PlaylistView extends StatelessWidget {
         context.read<PlaylistBloc>().add(PlaylistEdit());
       },
       onRemove: () {
-        context.read<PlaylistBloc>().add(PlaylistRemove(toRemove: deck.id));
+        context.read<PlaylistBloc>().add(PlaylistRemove(toRemove: deck));
       },
     );
   }
@@ -49,16 +49,14 @@ final class PlaylistView extends StatelessWidget {
                 ),
               ),
               onReorderItem: (from, to) {
-                context
-                    .read<PlaylistBloc>()
-                    .add(PlaylistReorder(from: from, to: to));
+                context.read<PlaylistBloc>().add(
+                  PlaylistReorder(from: from, to: to),
+                );
               },
               itemCount: playlist.length,
               itemBuilder: (context, i) => _itemBuilder(context, i, playlist),
             )
-          : Center(
-              child: Text('Empty'),
-            ),
+          : Center(child: Text('Empty')),
     );
   }
 }

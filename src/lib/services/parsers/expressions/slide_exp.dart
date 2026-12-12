@@ -1,11 +1,10 @@
-import 'package:operalyric/domain/entities/slide.dart';
-import 'package:operalyric/domain/entities/slide_theme.dart';
-import 'package:operalyric/domain/entities/slide_layout.dart';
+import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/services/parsers/expressions/body_exp.dart';
 import 'package:operalyric/services/parsers/expressions/expression.dart';
 import 'package:operalyric/services/parsers/expressions/meta_attr_line_exp.dart';
 import 'package:operalyric/services/parsers/expressions/title_exp.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
+import 'package:uuid/v4.dart';
 
 /// Expression:
 /// ```
@@ -19,7 +18,9 @@ final class SlideExp extends Expression<Slide> {
   Future<Evaluation<Slide>> evaluate(TokenStream tokens) async {
     if (tokens.cursor != 0) {
       return Evaluation.error(
-          tokens, 'slide should be at the start of the line');
+        tokens,
+        'slide should be at the start of the line',
+      );
     }
 
     await tokens.goToRelevantLine;
@@ -46,14 +47,19 @@ final class SlideExp extends Expression<Slide> {
     }
     final body = evalBody.result!;
 
-    final layout = SlideLayout.values.firstWhere(
-      (e) => e.name == (attrs?['layout']?.firstOrNull as String? ?? 'title'),
-      orElse: () => SlideLayout.title,
-    );
+    final layout =
+        attrs?['layout']?.firstOrNull as String? ?? SlideLayout.title;
 
     final theme = SlideTheme.fromName(attrs?['theme']?.firstOrNull as String?);
 
     return Evaluation.success(
-        Slide(title: title, body: body, layout: layout, theme: theme));
+      Slide(
+        id: UuidV4().generate(),
+        title: title,
+        body: body,
+        layout: layout,
+        theme: theme,
+      ),
+    );
   }
 }

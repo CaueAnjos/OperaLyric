@@ -25,7 +25,7 @@ final class MarkdownAdapter implements DeckAdapter {
 
     final eval = await parseStream(lines);
     if (eval.successful) {
-      eval.result!.filePath = path.normalize(filePath);
+      eval.result = eval.result!.copyWith(filePath: path.normalize(filePath));
     }
 
     return eval;

@@ -3,6 +3,7 @@ import 'package:operalyric/services/parsers/expressions/expression.dart';
 import 'package:operalyric/services/parsers/expressions/slide_exp.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 import 'package:operalyric/domain/entities/deck.dart';
+import 'package:uuid/v4.dart';
 
 abstract class MarkdownParser {
   static Future<Evaluation<Deck>> parse(Stream<String> text) async {
@@ -24,6 +25,8 @@ abstract class MarkdownParser {
       await tokens.goToRelevantLine;
     }
 
-    return Evaluation.success(Deck(slides: slides));
+    return Evaluation.success(
+      Deck(id: UuidV4().generate(), slides: slides, filePath: null),
+    );
   }
 }

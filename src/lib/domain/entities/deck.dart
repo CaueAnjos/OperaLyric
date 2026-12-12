@@ -1,79 +1,59 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:path/path.dart';
+
 import 'entities.dart';
 
-final class Deck extends Entity {
-  Deck({
-    EntityId? id,
-    this.filePath,
-    this.slides,
-    this.dirty = false,
-  }) : id = id ?? EntityId();
+part 'deck.freezed.dart';
+part 'deck.g.dart';
 
-  @override
-  final EntityId id;
-
-  List<Slide>? slides;
-  String? filePath;
-  bool dirty;
-
-  bool get loaded => slides != null;
+@freezed
+@JsonSerializable()
+final class const Deck({
+  required final String id,
+  required final String? filePath,
+  required final List<Slide> slides,
+}) with _$Deck {
   String get name => nameFromPath(filePath);
 
   static String nameFromPath(String? path) =>
       basename(withoutExtension(path ?? 'Utitled'));
 
-  Deck copyWith({
-    EntityId? id,
-    List<Slide>? slides,
-    String? filePath,
-  }) =>
-      Deck(
-        id: id ?? this.id,
-        slides: slides ?? this.slides?.map((s) => s.copyWith()).toList(),
-        filePath: filePath ?? this.filePath,
-      );
+  factory Deck.fromJson(Map<String, dynamic> json) => _$DeckFromJson(json);
 
-  Map<String, dynamic> toJson() => {
-        'id': id.toString(),
-        'filePath': filePath,
-        'dirty': dirty,
-        'slides': slides?.map((s) => s.toJson()).toList(),
-      };
+  Map<String, dynamic> toJson() => _$DeckToJson(this);
 
-  Deck.fromJson(Map<String, dynamic> json)
-      : id = EntityId.fromString(json['id'] as String?),
-        filePath = json['filePath'] as String?,
-        dirty = json['dirty'] as bool? ?? false,
-        slides = (json['slides'] as List? ?? const [])
-            .map((s) => Slide.fromJson(s))
-            .toList();
-
-  static final Deck starterDeck = Deck(slides: [
-    Slide(
-      title: 'Your first deck',
-      body: 'Write slides on the left, present them full screen',
-      layout: SlideLayout.title,
-      theme: SlideTheme.midnight,
-    ),
-    Slide(
-      title: 'Three layouts',
-      body:
-          'Title slides for openers\nBullet slides, one line per point\nQuote slides for a single big idea',
-      layout: SlideLayout.bullets,
-      theme: SlideTheme.graphite,
-    ),
-    Slide(
-      title: 'While presenting',
-      body:
-          'Arrow keys, space or a tap to move\nEsc closes the presentation\nControls fade out after a moment',
-      layout: SlideLayout.bullets,
-      theme: SlideTheme.stage,
-    ),
-    Slide(
-      title: 'Anyone who ships it',
-      body: 'Make it simple enough that the next change is obvious.',
-      layout: SlideLayout.quote,
-      theme: SlideTheme.midnight,
-    ),
-  ]);
+  static const Deck starterDeck = Deck(
+    id: '9a8fb957-f457-4c09-9294-51d4ef18f50b',
+    filePath: null,
+    slides: [
+      Slide(
+        id: 'f913b3b7-1cdd-46d2-844d-50647e5f7ffc',
+        title: 'Your first deck',
+        body: 'Write slides on the left, present them full screen',
+        layout: 'title',
+        theme: SlideTheme.midnight,
+      ),
+      Slide(
+        id: '1913fbf2-7568-4636-8b13-4db426e7b14d',
+        title: 'Three layouts',
+        body: 'Title slides for openers\nBullet slides, one line per point\nQuote slides for a single big idea',
+        layout: 'bullets',
+        theme: SlideTheme.graphite,
+      ),
+      Slide(
+        id: '539bde1b-8bf8-4b28-8372-d0d84cacc0cb',
+        title: 'While presenting',
+        body: 'Arrow keys, space or a tap to move\nEsc closes the presentation\nControls fade out after a moment',
+        layout: 'bullets',
+        theme: SlideTheme.stage,
+      ),
+      Slide(
+        id: 'f4f30dda-b74c-4e49-8022-4dc0600f2a41',
+        title: 'Anyone who ships it',
+        body: 'Make it simple enough that the next change is obvious.',
+        layout: 'quote',
+        theme: SlideTheme.midnight,
+      ),
+    ],
+  );
 }

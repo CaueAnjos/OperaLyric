@@ -4,7 +4,7 @@ import 'package:mediatr/mediatr.dart';
 
 final class RemoveDeckFromPlaylistRequest
     implements IRequest<RemoveDeckFromPlaylistResult> {
-  final EntityId toRemove;
+  final Deck toRemove;
 
   RemoveDeckFromPlaylistRequest({required this.toRemove});
 }
@@ -20,19 +20,26 @@ final class RemoveDeckFromPlaylistDeckBeingPresented
 final class RemoveDeckFromPlaylistSuccess
     extends RemoveDeckFromPlaylistResult {}
 
-final class RemoveDeckFromPlaylistHandler extends IRequestHandler<
-    RemoveDeckFromPlaylistRequest, RemoveDeckFromPlaylistResult> {
-  RemoveDeckFromPlaylistHandler(
-      {required this.playlistRepo, required this.presentationController});
+final class RemoveDeckFromPlaylistHandler
+    extends
+        IRequestHandler<
+          RemoveDeckFromPlaylistRequest,
+          RemoveDeckFromPlaylistResult
+        > {
+  RemoveDeckFromPlaylistHandler({
+    required this.playlistRepo,
+    required this.presentationController,
+  });
 
   final IPlaylistRepository playlistRepo;
   final IPresentationController presentationController;
 
   @override
   Future<RemoveDeckFromPlaylistResult> call(
-      RemoveDeckFromPlaylistRequest request) async {
+    RemoveDeckFromPlaylistRequest request,
+  ) async {
     final presentingDeck = presentationController.currentDeck;
-    if (presentingDeck?.id == request.toRemove) {
+    if (presentingDeck?.id == request.toRemove.id) {
       return RemoveDeckFromPlaylistDeckBeingPresented();
     }
 

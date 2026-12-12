@@ -16,13 +16,12 @@ final class SystemPresentationController implements IPresentationController {
 
   @override
   Future<void> present(Deck deck, {int slideIndex = 0}) async {
-    if (!deck.loaded) return;
-
-    final i =
-        slideIndex < deck.slides!.length && slideIndex >= 0 ? slideIndex : 0;
+    final i = slideIndex < deck.slides.length && slideIndex >= 0
+        ? slideIndex
+        : 0;
 
     _currentDeck = deck;
-    _currentSlide = deck.slides?[i];
+    _currentSlide = deck.slides[i];
 
     // TODO: implement present
   }

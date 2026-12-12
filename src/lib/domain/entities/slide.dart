@@ -1,54 +1,19 @@
-import 'package:operalyric/domain/entities/entity.dart';
-import 'package:operalyric/domain/entities/id.dart';
-import 'package:operalyric/domain/entities/slide_layout.dart';
-import 'package:operalyric/domain/entities/slide_theme.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:operalyric/domain/domain.dart';
 
-final class Slide extends Entity {
-  Slide({
-    EntityId? id,
-    this.title = '',
-    this.body = '',
-    this.layout = SlideLayout.title,
-    this.theme = SlideTheme.stage,
-  }) : id = id ?? EntityId();
+part 'slide.freezed.dart';
+part 'slide.g.dart';
 
-  @override
-  final EntityId id;
+@freezed
+@JsonSerializable()
+final class const Slide({
+  required final String id,
+  required final String title,
+  required final String body,
+  required final String layout,
+  required final SlideTheme theme,
+}) with _$Slide {
+  factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
 
-  SlideLayout layout;
-  SlideTheme theme;
-  String title;
-  String body;
-
-  Slide copyWith({
-    EntityId? id,
-    String? title,
-    String? body,
-    SlideLayout? layout,
-    SlideTheme? theme,
-  }) =>
-      Slide(
-        id: id,
-        title: title ?? this.title,
-        body: body ?? this.body,
-        layout: layout ?? this.layout,
-        theme: theme ?? this.theme,
-      );
-
-  Map<String, dynamic> toJson() => {
-        'id': id.toString(),
-        'title': title,
-        'body': body,
-        'layout': layout.name,
-        'theme': theme.toString(),
-      };
-
-  factory Slide.fromJson(Map<String, dynamic> json) => Slide(
-        id: EntityId.fromString(json['id'] as String?),
-        title: json['title'] as String? ?? '',
-        body: json['body'] as String? ?? '',
-        layout:
-            SlideLayout.values.asNameMap()[json['layout']] ?? SlideLayout.title,
-        theme: SlideTheme.fromName(json['theme'] as String?),
-      );
+  Map<String, dynamic> toJson() => _$SlideToJson(this);
 }

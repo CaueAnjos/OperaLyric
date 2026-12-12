@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/services/parsers/expressions/slide_exp.dart';
-import 'package:operalyric/domain/entities/slide_layout.dart';
-import 'package:operalyric/domain/entities/slide_theme.dart';
 import 'package:operalyric/services/parsers/tokenizer.dart';
 
 void main() {
@@ -89,9 +88,9 @@ This is a test Slide
     });
 
     test(
-        'should evaluate to slide with padding bettew title and meta attr line',
-        () async {
-      final text = '''
+      'should evaluate to slide with padding bettew title and meta attr line',
+      () async {
+        final text = '''
 <!-- layout: bullets; theme: Stage -->
 
 
@@ -102,21 +101,22 @@ This is a test Slide
 This is a test Slide
 ''';
 
-      final tokens = TokenStream(Stream.value(text));
-      await tokens.nextLine;
+        final tokens = TokenStream(Stream.value(text));
+        await tokens.nextLine;
 
-      final eval = await exp.evaluate(tokens);
+        final eval = await exp.evaluate(tokens);
 
-      expect(eval.failureMessage, isEmpty);
-      expect(eval.successful, isTrue);
-      expect(eval.failed, isFalse);
-      expect(eval.result, isNotNull);
+        expect(eval.failureMessage, isEmpty);
+        expect(eval.successful, isTrue);
+        expect(eval.failed, isFalse);
+        expect(eval.result, isNotNull);
 
-      expect(eval.result!.title, equals('Hello'));
-      expect(eval.result!.body, equals('This is a test Slide'));
-      expect(eval.result!.layout, equals(SlideLayout.bullets));
-      expect(eval.result!.theme, equals(SlideTheme.stage));
-    });
+        expect(eval.result!.title, equals('Hello'));
+        expect(eval.result!.body, equals('This is a test Slide'));
+        expect(eval.result!.layout, equals(SlideLayout.bullets));
+        expect(eval.result!.theme, equals(SlideTheme.stage));
+      },
+    );
 
     test('should evaluate to slide without body', () async {
       final text = '''
