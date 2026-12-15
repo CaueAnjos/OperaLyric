@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
 final class Main extends StatelessWidget {
