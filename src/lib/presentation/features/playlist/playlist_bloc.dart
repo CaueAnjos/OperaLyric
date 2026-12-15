@@ -66,7 +66,7 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
     });
 
     on<PlaylistClear>((event, emit) async {
-      await mediator.send(ClearPlaylistCommand());
+      await mediator.send(ClearPlaylistRequest());
     });
 
     add(_PlaylistSubscribe());
