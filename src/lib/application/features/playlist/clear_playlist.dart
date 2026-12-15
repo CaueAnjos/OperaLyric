@@ -1,24 +1,26 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class ClearPlaylistRequest extends IRequest<ClearPlaylistResult>;
+part 'clear_playlist.freezed.dart';
 
-sealed class ClearPlaylistResult;
+@freezed
+final class ClearPlaylistRequest
+    with _$ClearPlaylistRequest
+    implements IRequest<ClearPlaylistResult>;
 
-final class ClearPlaylistSuccess extends ClearPlaylistResult;
+@freezed
+sealed class ClearPlaylistResult with _$ClearPlaylistResult {
+  const factory ClearPlaylistResult.success() = ClearPlaylistSuccess;
 
-final class ClearPlaylistBeingPresented extends ClearPlaylistResult;
+  const factory ClearPlaylistResult.beingPresented() =
+      ClearPlaylistBeingPresented;
+}
 
-final class ClearPlaylistHandler
-    extends IRequestHandler<ClearPlaylistRequest, ClearPlaylistResult> {
-  ClearPlaylistHandler({
-    required this.playlistRepo,
-    required this.presentationController,
-  });
-
-  final IPlaylistRepository playlistRepo;
-  final IPresentationController presentationController;
-
+final class ClearPlaylistHandler({
+  required final IPlaylistRepository playlistRepo,
+  required final IPresentationController presentationController,
+}) implements IRequestHandler<ClearPlaylistRequest, ClearPlaylistResult> {
   @override
   Future<ClearPlaylistResult> call(ClearPlaylistRequest request) async {
     final presentingDeck = presentationController.isPresenting
@@ -27,10 +29,10 @@ final class ClearPlaylistHandler
 
     if (presentingDeck != null &&
         await playlistRepo.containsDeck(presentingDeck)) {
-      return ClearPlaylistBeingPresented();
+      return ClearPlaylistResult.beingPresented();
     }
 
     await playlistRepo.clear();
-    return ClearPlaylistSuccess();
+    return ClearPlaylistResult.success();
   }
 }
