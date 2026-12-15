@@ -33,8 +33,8 @@ extension PlaylistHandlers on Mediator {
     );
 
     registerHandler<
-      ImportDecksToPlaylistCommand,
-      void,
+      ImportDecksToPlaylistRequest,
+      ImportDecksToPlaylistResult,
       ImportDecksToPlaylistHandler
     >(
       () => ImportDecksToPlaylistHandler(

@@ -3,13 +3,12 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository;
+final class MockPlayListRepository extends Mock implements IPlaylistRepository;
 
 final class MockDeckPicker extends Mock implements IDeckPicker;
 
 void main() {
-  late ImportDecksToPlaylistCommand command;
+  late ImportDecksToPlaylistRequest request;
   late ImportDecksToPlaylistHandler handler;
   late List<Deck> sampleDecks;
   late MockDeckPicker mockDeckPicker;
@@ -38,15 +37,31 @@ void main() {
       deckPicker: mockDeckPicker,
     );
 
-    command = ImportDecksToPlaylistCommand();
+    request = ImportDecksToPlaylistRequest();
   });
 
-  group('AddDeckToPlaylistHandler', () {
+  group('ImportDecksToPlaylistHandler', () {
     test('should add a deck to playlist', () async {
-      await expectLater(handler.call(command), completes);
+      await expectLater(
+        handler.call(request),
+        completion(isA<ImportDecksToPlaylistSuccess>()),
+      );
 
-      expect(verify(() => mockRepo.addDecks(sampleDecks)).callCount, equals(1));
-      expect(verify(() => mockDeckPicker.pick()).callCount, equals(1));
+      verify(() => mockDeckPicker.pick());
+      verify(() => mockRepo.addDecks(sampleDecks));
+    });
+
+    test('should return cancelled if no decks are picked', () async {
+      when(() => mockDeckPicker.pick())
+          .thenAnswer((_) => Future.value(const []));
+
+      await expectLater(
+        handler.call(request),
+        completion(isA<ImportDecksToPlaylistCancelled>()),
+      );
+
+      verify(() => mockDeckPicker.pick());
+      verifyNever(() => mockRepo.addDecks(sampleDecks));
     });
   });
 }

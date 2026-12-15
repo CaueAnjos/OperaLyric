@@ -46,7 +46,7 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
     );
 
     on<PlaylistImport>((event, emit) async {
-      await mediator.send(ImportDecksToPlaylistCommand());
+      await mediator.send(ImportDecksToPlaylistRequest());
     });
 
     on<PlaylistAdd>((event, emit) async {
