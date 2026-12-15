@@ -2,17 +2,16 @@ import 'package:operalyric/domain/domain.dart';
 
 abstract interface class IEditorController {
   Deck? currentlyEditing;
+  Slide? selected;
 
-  bool get haveUnsavedChanges => isEditing && isDirty;
+  bool get haveUnsavedChanges;
   bool get isDirty;
-  bool get isEditing => currentlyEditing != null;
+  bool get isEditing;
 
-  Future<void> saveChanges();
-
-  Future<void> addSlide(Slide slide);
+  Future<void> addSlide(Slide slide, {int at = 0});
   Future<void> updateSlide(Slide slide);
   Future<void> removeSlide(Slide slide);
+  Future<void> moveSlide(Slide slide, {required int to});
 
   Stream<Deck?> watch();
-  Stream<Slide?> watchSlide(Slide slide);
 }
