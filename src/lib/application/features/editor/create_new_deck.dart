@@ -1,29 +1,30 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class CreateNewDeckRequest extends IRequest<CreateNewDeckResult>;
+part 'create_new_deck.freezed.dart';
 
-sealed class CreateNewDeckResult;
+@freezed
+final class CreateNewDeckRequest
+    with _$CreateNewDeckRequest
+    implements IRequest<CreateNewDeckResult>;
 
-final class CreateNewDeckSuccess extends CreateNewDeckResult;
+@freezed
+sealed class CreateNewDeckResult with _$CreateNewDeckResult {
+  const factory CreateNewDeckResult.success() = CreateNewDeckSuccess;
 
-final class CreateNewDeckUnsavedChanges extends CreateNewDeckResult {
-  Deck editing;
-
-  CreateNewDeckUnsavedChanges({required this.editing});
+  const factory CreateNewDeckResult.unsavedChanges({required Deck editing}) =
+      CreateNewDeckUnsavedChanges;
 }
 
-final class CreateNewDeckHandler
-    extends IRequestHandler<CreateNewDeckRequest, CreateNewDeckResult> {
-  CreateNewDeckHandler({required this.editorController});
-
-  final IEditorController editorController;
-
+final class CreateNewDeckHandler({
+  required final IEditorController editorController,
+}) implements IRequestHandler<CreateNewDeckRequest, CreateNewDeckResult> {
   @override
   Future<CreateNewDeckResult> call(CreateNewDeckRequest request) async {
-    if (editorController.isEditing && editorController.isDirty) {
-      return CreateNewDeckUnsavedChanges(
+    if (editorController.haveUnsavedChanges) {
+      return CreateNewDeckResult.unsavedChanges(
         editing: editorController.currentlyEditing!,
       );
     }
@@ -42,6 +43,6 @@ final class CreateNewDeckHandler
       ],
     );
 
-    return CreateNewDeckSuccess();
+    return CreateNewDeckResult.success();
   }
 }

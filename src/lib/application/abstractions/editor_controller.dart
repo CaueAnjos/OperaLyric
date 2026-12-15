@@ -3,8 +3,9 @@ import 'package:operalyric/domain/domain.dart';
 abstract interface class IEditorController {
   Deck? currentlyEditing;
 
-  bool get isEditing => currentlyEditing != null;
+  bool get haveUnsavedChanges => isEditing && isDirty;
   bool get isDirty;
+  bool get isEditing => currentlyEditing != null;
 
   Future<void> saveChanges();
 

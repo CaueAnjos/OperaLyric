@@ -20,7 +20,7 @@ void main() {
 
     test('should set the current editing', () async {
       when(() => mockEditorController.isEditing).thenReturn(false);
-      when(() => mockEditorController.isDirty).thenReturn(false);
+      when(() => mockEditorController.haveUnsavedChanges).thenReturn(false);
 
       await expectLater(
         handler.call(request),
@@ -38,9 +38,8 @@ void main() {
           filePath: null,
           slides: [],
         );
-        when(() => mockEditorController.isEditing).thenReturn(true);
         when(() => mockEditorController.currentlyEditing).thenReturn(editing);
-        when(() => mockEditorController.isDirty).thenReturn(true);
+        when(() => mockEditorController.haveUnsavedChanges).thenReturn(true);
 
         await expectLater(
           handler.call(request),
