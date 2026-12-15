@@ -1,24 +1,26 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class RemoveDeckFromPlaylistRequest
-    implements IRequest<RemoveDeckFromPlaylistResult> {
-  final Deck toRemove;
+part 'remove_deck_from_playlist.freezed.dart';
 
-  RemoveDeckFromPlaylistRequest({required this.toRemove});
+@freezed
+final class RemoveDeckFromPlaylistRequest({required final Deck toRemove})
+    with _$RemoveDeckFromPlaylistRequest
+    implements IRequest<RemoveDeckFromPlaylistResult>;
+
+@freezed
+sealed class RemoveDeckFromPlaylistResult with _$RemoveDeckFromPlaylistResult {
+  const factory RemoveDeckFromPlaylistResult.success() =
+      RemoveDeckFromPlaylistSuccess;
+
+  const factory RemoveDeckFromPlaylistResult.beingPresented() =
+      RemoveDeckFromPlaylistDeckBeingPresented;
+
+  const factory RemoveDeckFromPlaylistResult.notInPlayList() =
+      RemoveDeckFromPlaylistDeckNotInPlaylist;
 }
-
-sealed class RemoveDeckFromPlaylistResult;
-
-final class RemoveDeckFromPlaylistDeckNotInPlaylist
-    extends RemoveDeckFromPlaylistResult;
-
-final class RemoveDeckFromPlaylistDeckBeingPresented
-    extends RemoveDeckFromPlaylistResult;
-
-final class RemoveDeckFromPlaylistSuccess
-    extends RemoveDeckFromPlaylistResult;
 
 final class RemoveDeckFromPlaylistHandler
     extends
@@ -40,14 +42,14 @@ final class RemoveDeckFromPlaylistHandler
   ) async {
     final presentingDeck = presentationController.currentDeck;
     if (presentingDeck?.id == request.toRemove.id) {
-      return RemoveDeckFromPlaylistDeckBeingPresented();
+      return RemoveDeckFromPlaylistResult.beingPresented();
     }
 
     if (!await playlistRepo.containsDeck(request.toRemove)) {
-      return RemoveDeckFromPlaylistDeckNotInPlaylist();
+      return RemoveDeckFromPlaylistResult.notInPlayList();
     }
 
     await playlistRepo.removeDeck(request.toRemove);
-    return RemoveDeckFromPlaylistSuccess();
+    return RemoveDeckFromPlaylistResult.success();
   }
 }
