@@ -1,49 +1,38 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
-import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
+import 'package:operalyric/domain/domain.dart';
 
-final class ReorderPlaylistRequest extends IRequest<ReorderPlaylistResult> {
-  final int from;
-  final int to;
+part 'reorder_playlist.freezed.dart';
 
-  ReorderPlaylistRequest({required this.from, required this.to});
+@freezed
+final class ReorderPlaylistRequest({
+  required final int from,
+  required final int to,
+}) with _$ReorderPlaylistRequest implements IRequest<ReorderPlaylistResult>;
+
+@freezed
+sealed class ReorderPlaylistResult with _$ReorderPlaylistResult {
+  const factory ReorderPlaylistResult.success({
+    required Deck movedDeck,
+    required int from,
+    required int to,
+  }) = ReorderPlaylistSuccess;
+
+  const factory ReorderPlaylistResult.outOfBounds({
+    required int from,
+    required int playlistLength,
+  }) = ReorderPlaylistFromOutOfBounds;
 }
 
-sealed class ReorderPlaylistResult;
-
-final class ReorderPlaylistSuccess extends ReorderPlaylistResult {
-  ReorderPlaylistSuccess({
-    required this.from,
-    required this.movedDeck,
-    required this.to,
-  });
-
-  final Deck movedDeck;
-  final int from;
-  final int to;
-}
-
-final class ReorderPlaylistFromOutOfBounds extends ReorderPlaylistResult {
-  ReorderPlaylistFromOutOfBounds({
-    required this.from,
-    required this.playlistLength,
-  });
-
-  final int from;
-  final int playlistLength;
-}
-
-final class ReorderPlaylistHandler
-    extends IRequestHandler<ReorderPlaylistRequest, ReorderPlaylistResult> {
-  ReorderPlaylistHandler({required this.playlistRepo});
-
-  final IPlaylistRepository playlistRepo;
-
+final class ReorderPlaylistHandler({
+  required final IPlaylistRepository playlistRepo,
+}) implements IRequestHandler<ReorderPlaylistRequest, ReorderPlaylistResult> {
   @override
   Future<ReorderPlaylistResult> call(ReorderPlaylistRequest request) async {
     final movedDeck = await playlistRepo.getAt(request.from);
     if (movedDeck == null) {
-      return ReorderPlaylistFromOutOfBounds(
+      return ReorderPlaylistResult.outOfBounds(
         from: request.from,
         playlistLength: await playlistRepo.length,
       );
@@ -51,7 +40,7 @@ final class ReorderPlaylistHandler
 
     final to = await playlistRepo.move(request.from, request.to);
 
-    return ReorderPlaylistSuccess(
+    return ReorderPlaylistResult.success(
       from: request.from,
       movedDeck: movedDeck,
       to: to,
