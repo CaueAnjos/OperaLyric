@@ -1,13 +1,15 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class ToggleThemeCommand extends ICommand;
+part 'toggle_theme.freezed.dart';
 
-final class ToggleThemeHandler extends ICommandHandler<ToggleThemeCommand> {
-  ToggleThemeHandler({required this.themeController});
+@freezed
+final class ToggleThemeCommand with _$ToggleThemeCommand implements ICommand;
 
-  final IThemeController themeController;
-
+final class ToggleThemeHandler({
+  required final IThemeController themeController,
+}) implements ICommandHandler<ToggleThemeCommand> {
   @override
   Future<void> call(ToggleThemeCommand request) async {
     themeController.toggleBrightness();
