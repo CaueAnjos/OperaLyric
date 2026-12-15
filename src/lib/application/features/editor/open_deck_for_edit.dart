@@ -1,88 +1,50 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class OpenDeckForEditRequest extends IRequest<OpenDeckForEditResult> {
-  OpenDeckForEditRequest({required this.loader, this.deck});
+part 'open_deck_for_edit.freezed.dart';
 
-  final Deck? deck;
-  final IDeckLoader loader;
+@freezed
+final class OpenDeckForEditRequest({final Deck? deck})
+    with _$OpenDeckForEditRequest
+    implements IRequest<OpenDeckForEditResult>;
+
+@freezed
+sealed class OpenDeckForEditResult with _$OpenDeckForEditResult {
+  const factory OpenDeckForEditResult.unsavedChanges({required Deck editing}) =
+      OpenDeckForEditUnsavedChanges;
+
+  const factory OpenDeckForEditResult.success() = OpenDeckForEditSuccess;
+
+  const factory OpenDeckForEditResult.cancelled({required String reason}) =
+      OpenDeckForEditCancelled;
 }
 
-sealed class OpenDeckForEditResult;
-
-final class OpenDeckForEditUnsavedChanges extends OpenDeckForEditResult {
-  final Deck editing;
-
-  OpenDeckForEditUnsavedChanges({required this.editing});
-}
-
-final class OpenDeckForEditSuccess extends OpenDeckForEditResult {
-  Deck deck;
-
-  OpenDeckForEditSuccess({required this.deck});
-}
-
-final class OpenDeckForEditCancelled extends OpenDeckForEditResult;
-
-final class OpenDeckForEditCouldNotLoad extends OpenDeckForEditResult {
-  Deck tryingToLoad;
-  DeckLoaderResult reason;
-  IDeckLoader loader;
-
-  OpenDeckForEditCouldNotLoad({
-    required this.reason,
-    required this.tryingToLoad,
-    required this.loader,
-  });
-}
-
-final class OpenDeckForEditNotExist extends OpenDeckForEditResult {
-  final Deck deck;
-
-  OpenDeckForEditNotExist({required this.deck});
-}
-
-final class OpenDeckForEditHandler
-    extends IRequestHandler<OpenDeckForEditRequest, OpenDeckForEditResult> {
-  OpenDeckForEditHandler({
-    required this.editorController,
-    required this.deckPicker,
-  });
-
-  final IEditorController editorController;
-  final IDeckPicker deckPicker;
-
+final class OpenDeckForEditHandler({
+  required final IEditorController editorController,
+  required final IDeckPicker deckPicker,
+}) extends IRequestHandler<OpenDeckForEditRequest, OpenDeckForEditResult> {
   Future<Deck?> _pickOrUseDeck(OpenDeckForEditRequest request) async {
     return request.deck ?? await deckPicker.pickOne();
   }
 
   @override
   Future<OpenDeckForEditResult> call(OpenDeckForEditRequest request) async {
-    if (editorController.isEditing && editorController.isDirty) {
-      return OpenDeckForEditUnsavedChanges(
+    if (editorController.haveUnsavedChanges) {
+      return OpenDeckForEditResult.unsavedChanges(
         editing: editorController.currentlyEditing!,
       );
     }
 
     final deck = await _pickOrUseDeck(request);
     if (deck == null) {
-      return OpenDeckForEditCancelled();
+      return OpenDeckForEditResult.cancelled(
+        reason: 'no deck was provided or picked',
+      );
     }
 
-    final loader = request.loader;
-
-    final loadResult = await loader.load(deck);
-
-    if (loadResult case DeckLoaderSuccess successLoad) {
-      editorController.currentlyEditing = successLoad.loaded;
-      return OpenDeckForEditSuccess(deck: successLoad.loaded);
-    }
-
-    return OpenDeckForEditCouldNotLoad(
-      reason: loadResult,
-      tryingToLoad: deck,
-      loader: loader,
-    );
+    editorController.currentlyEditing = deck;
+    return OpenDeckForEditResult.success();
   }
 }

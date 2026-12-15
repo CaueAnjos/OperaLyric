@@ -7,13 +7,10 @@ final class MockEditorController extends Mock implements IEditorController;
 
 final class MockDeckPicker extends Mock implements IDeckPicker;
 
-final class MockDeckLoader extends Mock implements IDeckLoader;
-
 void main() {
   group('OpenDeckForEditHandler', () {
     late MockEditorController mockEditorController;
     late MockDeckPicker mockDeckPicker;
-    late MockDeckLoader mockDeckLoader;
 
     late OpenDeckForEditHandler handler;
     late OpenDeckForEditRequest request;
@@ -28,27 +25,16 @@ void main() {
       );
 
       mockEditorController = MockEditorController();
-      when(() => mockEditorController.isEditing).thenReturn(false);
+      when(() => mockEditorController.haveUnsavedChanges).thenReturn(false);
 
       mockDeckPicker = MockDeckPicker();
-
-      mockDeckLoader = MockDeckLoader();
-      when(() => mockDeckLoader.load(any())).thenAnswer(
-        (invocation) => Future.value(
-          DeckLoaderSuccess(
-            loaded: (invocation.positionalArguments.first as Deck).copyWith(
-              slides: [],
-            ),
-          ),
-        ),
-      );
 
       handler = OpenDeckForEditHandler(
         editorController: mockEditorController,
         deckPicker: mockDeckPicker,
       );
 
-      request = OpenDeckForEditRequest(loader: mockDeckLoader);
+      request = OpenDeckForEditRequest();
     });
 
     test(
@@ -59,9 +45,8 @@ void main() {
           filePath: null,
           slides: [],
         );
-        when(() => mockEditorController.isEditing).thenReturn(true);
         when(() => mockEditorController.currentlyEditing).thenReturn(editing);
-        when(() => mockEditorController.isDirty).thenReturn(true);
+        when(() => mockEditorController.haveUnsavedChanges).thenReturn(true);
 
         await expectLater(
           handler.call(request),
@@ -87,13 +72,7 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(
-          isA<OpenDeckForEditSuccess>().having(
-            (r) => r.deck,
-            'deck',
-            equals(deck),
-          ),
-        ),
+        completion(isA<OpenDeckForEditSuccess>()),
       );
 
       verify(() => mockDeckPicker.pickOne());
@@ -110,37 +89,5 @@ void main() {
 
       verify(() => mockDeckPicker.pickOne());
     });
-
-    test(
-      'should return a could not load if the loader returns an error',
-      () async {
-        final deck = const Deck(
-          id: 'ae88c987-55ad-4cd6-9592-e9b6c6489256',
-          filePath: null,
-          slides: [],
-        );
-        when(() => mockDeckPicker.pickOne())
-            .thenAnswer((_) => Future.value(deck));
-        when(() => mockDeckLoader.load(any())).thenAnswer(
-          (_) => Future.value(
-            DeckLoaderCouldNotLoad(message: 'this is a failure test'),
-          ),
-        );
-
-        await expectLater(
-          handler.call(request),
-          completion(
-            isA<OpenDeckForEditCouldNotLoad>()
-                .having((r) => r.tryingToLoad, 'tryingToLoad', equals(deck))
-                .having((r) => r.loader, 'loader', equals(mockDeckLoader))
-                .having(
-                  (r) => r.reason,
-                  'reason',
-                  isNot(isA<DeckLoaderSuccess>()),
-                ),
-          ),
-        );
-      },
-    );
   });
 }
