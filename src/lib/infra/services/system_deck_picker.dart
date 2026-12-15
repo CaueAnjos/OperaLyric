@@ -1,16 +1,30 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:logger/web.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
-import 'package:uuid/v4.dart';
 
-// WARNING: should not create empty decks, should put the path into a load queue!
-final class SystemDeckPicker implements IDeckPicker {
-  // Get only files that have path
-  static List<Deck> decksFromPicked(Iterable<String?> paths) => [
-    for (final path in paths)
-      if (path case final path?)
-        Deck(id: UuidV4().generate(), filePath: path, slides: const []),
-  ];
+final class SystemDeckPicker({
+  required final IDeckParser parser,
+  required final Logger logger,
+}) implements IDeckPicker {
+  Future<List<Deck>> _decksFromPicked(List<PlatformFile> files) async {
+    final futures = <Future<DeckParserResult>>[];
+
+    for (final file in files) {
+      final path = file.path;
+      if (path == null) continue;
+
+      final future = parser.parse(path);
+      futures.add(future);
+    }
+
+    final results = await Future.wait(futures);
+
+    return results
+        .whereType<DeckParserSuccess>()
+        .map((r) => r.parsedDeck)
+        .toList();
+  }
 
   @override
   Future<List<Deck>> pick() async {
@@ -20,7 +34,7 @@ final class SystemDeckPicker implements IDeckPicker {
       allowedExtensions: const ['md'],
     );
 
-    return decksFromPicked(files.map((f) => f.path));
+    return _decksFromPicked(files);
   }
 
   @override
@@ -33,6 +47,6 @@ final class SystemDeckPicker implements IDeckPicker {
 
     if (file == null || file.path == null) return null;
 
-    return Deck(id: UuidV4().generate(), filePath: file.path, slides: []);
+    return (await _decksFromPicked([file])).firstOrNull;
   }
 }
