@@ -32,7 +32,7 @@ final class PlaylistClear extends PlaylistEvent;
 
 final class PlaylistPresent extends PlaylistEvent;
 
-final class PlaylistEdit extends PlaylistEvent;
+final class PlaylistEdit({required final Deck toEdit}) extends PlaylistEvent;
 
 final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
   final Mediator mediator;
@@ -67,6 +67,10 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
 
     on<PlaylistClear>((event, emit) async {
       await mediator.send(ClearPlaylistRequest());
+    });
+
+    on<PlaylistEdit>((event, emit) async {
+      await mediator.send(SelectDeckForEditRequest(toEdit: event.toEdit));
     });
 
     add(_PlaylistSubscribe());

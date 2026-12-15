@@ -20,7 +20,7 @@ final class PlaylistView extends StatelessWidget {
         context.read<PlaylistBloc>().add(PlaylistPresent());
       },
       onEdit: () {
-        context.read<PlaylistBloc>().add(PlaylistEdit());
+        context.read<PlaylistBloc>().add(PlaylistEdit(toEdit: deck));
       },
       onRemove: () {
         context.read<PlaylistBloc>().add(PlaylistRemove(toRemove: deck));

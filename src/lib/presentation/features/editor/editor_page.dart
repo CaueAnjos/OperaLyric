@@ -10,12 +10,7 @@ final class EditorPage extends StatelessWidget {
     return Column(
       children: [
         SlideEditor(),
-        SizedBox(
-          height: 300,
-          child: DeckView(
-            deck: Deck.starterDeck,
-          ),
-        ),
+        SizedBox(height: 300, child: DeckView(deck: Deck.starterDeck)),
       ],
     );
   }
