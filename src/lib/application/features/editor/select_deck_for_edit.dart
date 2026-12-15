@@ -1,39 +1,38 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class SelectDeckForEditRequest extends IRequest<SelectDeckForEditResult> {
-  final Deck toEdit;
+part 'select_deck_for_edit.freezed.dart';
 
-  SelectDeckForEditRequest({required this.toEdit});
+@freezed
+final class SelectDeckForEditRequest({required final Deck toEdit})
+    with _$SelectDeckForEditRequest
+    implements IRequest<SelectDeckForEditResult>;
+
+@freezed
+sealed class SelectDeckForEditResult with _$SelectDeckForEditResult {
+  const factory SelectDeckForEditResult.success() = SelectDeckForEditSuccess;
+
+  const factory SelectDeckForEditResult.unsavedChanges({
+    required Deck editing,
+  }) = SelectDeckForEditUnsavedChanges;
 }
 
-sealed class SelectDeckForEditResult;
-
-final class SelectDeckForEditSuccess extends SelectDeckForEditResult;
-
-final class SelectDeckForEditUnsavedChanges extends SelectDeckForEditResult {
-  Deck editing;
-
-  SelectDeckForEditUnsavedChanges({required this.editing});
-}
-
-final class SelectDeckForEditHandler
-    extends IRequestHandler<SelectDeckForEditRequest, SelectDeckForEditResult> {
-  SelectDeckForEditHandler({required this.editorController});
-
-  final IEditorController editorController;
-
+final class SelectDeckForEditHandler({
+  required final IEditorController editorController,
+}) implements
+    IRequestHandler<SelectDeckForEditRequest, SelectDeckForEditResult> {
   @override
   Future<SelectDeckForEditResult> call(SelectDeckForEditRequest request) async {
-    if (editorController.isEditing && editorController.isDirty) {
-      return SelectDeckForEditUnsavedChanges(
+    if (editorController.haveUnsavedChanges) {
+      return SelectDeckForEditResult.unsavedChanges(
         editing: editorController.currentlyEditing!,
       );
     }
 
     editorController.currentlyEditing = request.toEdit;
 
-    return SelectDeckForEditSuccess();
+    return SelectDeckForEditResult.success();
   }
 }
