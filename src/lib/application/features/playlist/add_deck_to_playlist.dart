@@ -1,12 +1,14 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class AddDeckToPlaylistCommand extends ICommand {
-  final Deck toAdd;
+part 'add_deck_to_playlist.freezed.dart';
 
-  AddDeckToPlaylistCommand({required this.toAdd});
-}
+@freezed
+final class AddDeckToPlaylistCommand({required final Deck toAdd})
+    with _$AddDeckToPlaylistCommand
+    implements ICommand;
 
 final class AddDeckToPlaylistHandler
     extends ICommandHandler<AddDeckToPlaylistCommand> {
