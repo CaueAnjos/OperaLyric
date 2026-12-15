@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 
-sealed class ThemeEvent {}
+sealed class ThemeEvent;
 
-final class _ThemeSubscribe extends ThemeEvent {}
+final class _ThemeSubscribe extends ThemeEvent;
 
-final class ThemeToggle extends ThemeEvent {}
+final class ThemeToggle extends ThemeEvent;
 
 final class ThemeBloc extends Bloc<ThemeEvent, ThemeMode> {
   ThemeBloc({

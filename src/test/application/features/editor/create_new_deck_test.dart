@@ -3,7 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-final class MockEditorController extends Mock implements IEditorController {}
+final class MockEditorController extends Mock implements IEditorController;
 
 void main() {
   group('CreateNewDeckHandler', () {

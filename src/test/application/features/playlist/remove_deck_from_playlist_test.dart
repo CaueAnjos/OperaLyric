@@ -4,10 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository {}
+    implements IPlaylistRepository;
 
 final class MockPresentationController extends Mock
-    implements IPresentationController {}
+    implements IPresentationController;
 
 void main() {
   late Deck sampleDeck;

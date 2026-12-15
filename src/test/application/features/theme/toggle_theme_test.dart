@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 
-final class MockThemeController extends Mock implements IThemeController {}
+final class MockThemeController extends Mock implements IThemeController;
 
 void main() {
   late ToggleThemeCommand command;

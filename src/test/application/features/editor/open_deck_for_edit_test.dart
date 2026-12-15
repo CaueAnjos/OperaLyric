@@ -3,11 +3,11 @@ import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-final class MockEditorController extends Mock implements IEditorController {}
+final class MockEditorController extends Mock implements IEditorController;
 
-final class MockDeckPicker extends Mock implements IDeckPicker {}
+final class MockDeckPicker extends Mock implements IDeckPicker;
 
-final class MockDeckLoader extends Mock implements IDeckLoader {}
+final class MockDeckLoader extends Mock implements IDeckLoader;
 
 void main() {
   group('OpenDeckForEditHandler', () {

@@ -4,10 +4,10 @@ import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/domain/entities/entities.dart';
 
 final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository {}
+    implements IPlaylistRepository;
 
 final class MockPresentationController extends Mock
-    implements IPresentationController {}
+    implements IPresentationController;
 
 void main() {
   late ClearPlaylistRequest request;

@@ -9,7 +9,7 @@ final class ReorderPlaylistRequest extends IRequest<ReorderPlaylistResult> {
   ReorderPlaylistRequest({required this.from, required this.to});
 }
 
-sealed class ReorderPlaylistResult {}
+sealed class ReorderPlaylistResult;
 
 final class ReorderPlaylistSuccess extends ReorderPlaylistResult {
   ReorderPlaylistSuccess({

@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository {}
+    implements IPlaylistRepository;
 
-final class MockDeckPicker extends Mock implements IDeckPicker {}
+final class MockDeckPicker extends Mock implements IDeckPicker;
 
 void main() {
   late ImportDecksToPlaylistCommand command;

@@ -3,11 +3,11 @@ import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-sealed class PlaylistEvent {}
+sealed class PlaylistEvent;
 
-final class _PlaylistSubscribe extends PlaylistEvent {}
+final class _PlaylistSubscribe extends PlaylistEvent;
 
-final class PlaylistImport extends PlaylistEvent {}
+final class PlaylistImport extends PlaylistEvent;
 
 final class PlaylistAdd extends PlaylistEvent {
   PlaylistAdd({required this.toAdd});
@@ -28,11 +28,11 @@ final class PlaylistRemove extends PlaylistEvent {
   final Deck toRemove;
 }
 
-final class PlaylistClear extends PlaylistEvent {}
+final class PlaylistClear extends PlaylistEvent;
 
-final class PlaylistPresent extends PlaylistEvent {}
+final class PlaylistPresent extends PlaylistEvent;
 
-final class PlaylistEdit extends PlaylistEvent {}
+final class PlaylistEdit extends PlaylistEvent;
 
 final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
   final Mediator mediator;

@@ -9,16 +9,16 @@ final class RemoveDeckFromPlaylistRequest
   RemoveDeckFromPlaylistRequest({required this.toRemove});
 }
 
-sealed class RemoveDeckFromPlaylistResult {}
+sealed class RemoveDeckFromPlaylistResult;
 
 final class RemoveDeckFromPlaylistDeckNotInPlaylist
-    extends RemoveDeckFromPlaylistResult {}
+    extends RemoveDeckFromPlaylistResult;
 
 final class RemoveDeckFromPlaylistDeckBeingPresented
-    extends RemoveDeckFromPlaylistResult {}
+    extends RemoveDeckFromPlaylistResult;
 
 final class RemoveDeckFromPlaylistSuccess
-    extends RemoveDeckFromPlaylistResult {}
+    extends RemoveDeckFromPlaylistResult;
 
 final class RemoveDeckFromPlaylistHandler
     extends

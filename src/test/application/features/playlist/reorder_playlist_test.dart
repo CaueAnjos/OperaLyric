@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository {}
+    implements IPlaylistRepository;
 
 void main() {
   late ReorderPlaylistRequest command;

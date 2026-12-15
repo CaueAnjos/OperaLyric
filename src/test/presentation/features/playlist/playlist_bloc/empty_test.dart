@@ -9,7 +9,7 @@ import 'package:operalyric/bootstrap.dart';
 import 'package:operalyric/domain/entities/deck.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
-final class MockDeckPiker extends Mock implements IDeckPicker {}
+final class MockDeckPiker extends Mock implements IDeckPicker;
 
 void main() {
   group('PlaylistBloc empty', () {

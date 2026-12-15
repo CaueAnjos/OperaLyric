@@ -9,7 +9,7 @@ final class OpenDeckForEditRequest extends IRequest<OpenDeckForEditResult> {
   final IDeckLoader loader;
 }
 
-sealed class OpenDeckForEditResult {}
+sealed class OpenDeckForEditResult;
 
 final class OpenDeckForEditUnsavedChanges extends OpenDeckForEditResult {
   final Deck editing;
@@ -23,7 +23,7 @@ final class OpenDeckForEditSuccess extends OpenDeckForEditResult {
   OpenDeckForEditSuccess({required this.deck});
 }
 
-final class OpenDeckForEditCancelled extends OpenDeckForEditResult {}
+final class OpenDeckForEditCancelled extends OpenDeckForEditResult;
 
 final class OpenDeckForEditCouldNotLoad extends OpenDeckForEditResult {
   Deck tryingToLoad;

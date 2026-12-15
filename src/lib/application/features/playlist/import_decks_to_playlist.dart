@@ -1,7 +1,7 @@
 import 'package:operalyric/application/application.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class ImportDecksToPlaylistCommand extends ICommand {}
+final class ImportDecksToPlaylistCommand extends ICommand;
 
 final class ImportDecksToPlaylistHandler
     extends ICommandHandler<ImportDecksToPlaylistCommand> {

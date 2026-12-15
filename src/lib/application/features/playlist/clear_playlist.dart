@@ -1,13 +1,13 @@
 import 'package:operalyric/application/application.dart';
 import 'package:mediatr/mediatr.dart';
 
-final class ClearPlaylistRequest extends IRequest<ClearPlaylistResult> {}
+final class ClearPlaylistRequest extends IRequest<ClearPlaylistResult>;
 
-sealed class ClearPlaylistResult {}
+sealed class ClearPlaylistResult;
 
-final class ClearPlaylistSuccess extends ClearPlaylistResult {}
+final class ClearPlaylistSuccess extends ClearPlaylistResult;
 
-final class ClearPlaylistBeingPresented extends ClearPlaylistResult {}
+final class ClearPlaylistBeingPresented extends ClearPlaylistResult;
 
 final class ClearPlaylistHandler
     extends IRequestHandler<ClearPlaylistRequest, ClearPlaylistResult> {

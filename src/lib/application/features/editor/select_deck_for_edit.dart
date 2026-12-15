@@ -8,9 +8,9 @@ final class SelectDeckForEditRequest extends IRequest<SelectDeckForEditResult> {
   SelectDeckForEditRequest({required this.toEdit});
 }
 
-sealed class SelectDeckForEditResult {}
+sealed class SelectDeckForEditResult;
 
-final class SelectDeckForEditSuccess extends SelectDeckForEditResult {}
+final class SelectDeckForEditSuccess extends SelectDeckForEditResult;
 
 final class SelectDeckForEditUnsavedChanges extends SelectDeckForEditResult {
   Deck editing;
