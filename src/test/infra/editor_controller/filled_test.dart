@@ -56,7 +56,7 @@ void main() {
 
     test('moveSlide should move a slide', () async {
       final slide = editorController.currentlyEditing!.slides[0];
-      editorController.moveSlide(slide, to: 2);
+      editorController.moveSlide(from: 0, to: 2);
 
       expect(editorController.currentlyEditing?.slides, isNotEmpty);
       expect(editorController.currentlyEditing?.slides, contains(slide));

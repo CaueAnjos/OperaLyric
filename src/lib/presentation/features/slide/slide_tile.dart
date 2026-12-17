@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
+import 'package:popover/popover.dart';
 
 final class SlideTile extends StatefulWidget {
   const SlideTile({
@@ -10,6 +11,9 @@ final class SlideTile extends StatefulWidget {
     this.onEdit,
     this.onRemove,
     this.onPresent,
+    this.onDuplicate,
+    this.onAddAfter,
+    this.onAddBefore,
     this.edit = false,
     this.present = false,
   });
@@ -20,6 +24,9 @@ final class SlideTile extends StatefulWidget {
   final bool present;
 
   final VoidCallback? onEdit;
+  final VoidCallback? onDuplicate;
+  final VoidCallback? onAddAfter;
+  final VoidCallback? onAddBefore;
   final VoidCallback? onRemove;
   final VoidCallback? onPresent;
   final int index;
@@ -31,46 +38,69 @@ final class SlideTile extends StatefulWidget {
 final class _SlideTileState extends State<SlideTile> {
   @override
   Widget build(BuildContext context) {
-    final tile = ExpansionTile(
+    final tile = ListTile(
+      selected: widget.edit,
       leading: widget.present
-          ? Icon(
-              Icons.monitor,
-              color: ColorScheme.of(context).primary,
-            )
+          ? Icon(Icons.monitor, color: ColorScheme.of(context).primary)
           : Icon(Icons.drag_indicator),
       title: SlideView(slide: widget.slide),
-      children: [
-        Padding(
-          padding: EdgeInsetsGeometry.symmetric(vertical: 10, horizontal: 5),
-          child: Builder(builder: (context) {
-            return Row(
-              children: [
-                TextButton.icon(
-                  onPressed: widget.onEdit,
-                  label: Text('Edit'),
-                  icon: Icon(Icons.edit),
-                ),
-                TextButton.icon(
-                  onPressed: widget.onRemove,
-                  label: Text('Remove'),
-                  icon: Icon(Icons.remove),
-                ),
-                Spacer(),
-                FilledButton.icon(
-                  onPressed: widget.onPresent,
-                  label: Text('Present'),
-                  icon: Icon(Icons.present_to_all),
-                ),
-              ],
-            );
-          }),
-        ),
-      ],
     );
 
-    return ReorderableDragStartListener(
-      index: widget.index,
-      child: widget.edit ? Card.filled(child: tile) : Card(child: tile),
+    return GestureDetector(
+      onDoubleTap: widget.onEdit,
+      onSecondaryTap: () async {
+        await showPopover<String>(
+          context: context,
+          width: 160,
+          height: 224,
+          bodyBuilder: (context) => Material(
+            type: MaterialType.transparency,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.edit),
+                  title: const Text('Edit'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    widget.onEdit?.call();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.add),
+                  title: const Text('After'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    widget.onAddAfter?.call();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.add),
+                  title: const Text('Before'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    widget.onAddBefore?.call();
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  textColor: ColorScheme.of(context).error,
+                  iconColor: ColorScheme.of(context).error,
+                  leading: const Icon(Icons.remove),
+                  title: const Text('Remove'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    widget.onRemove?.call();
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+      child: ReorderableDragStartListener(
+        index: widget.index,
+        child: widget.edit ? Card.outlined(child: tile) : Card(child: tile),
+      ),
     );
   }
 }

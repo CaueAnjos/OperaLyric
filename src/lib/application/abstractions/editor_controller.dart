@@ -11,7 +11,7 @@ abstract interface class IEditorController {
   Future<void> addSlide(Slide slide, {int at = 0});
   Future<void> updateSlide(Slide slide);
   Future<void> removeSlide(Slide slide);
-  Future<void> moveSlide(Slide slide, {required int to});
+  Future<void> moveSlide({required int from, required int to});
 
   Stream<Deck?> watch();
 }

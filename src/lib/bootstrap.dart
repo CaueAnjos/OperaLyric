@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logger/web.dart';
 import 'package:mediatr/mediatr.dart';
@@ -16,6 +17,14 @@ $request''');
     logger.i('''[mediator response] ${response.runtimeType}: 
 $response''');
     return response;
+  }
+}
+
+final class Observer({required final Logger logger}) extends BlocObserver {
+  @override
+  void onChange(BlocBase bloc, Change change) {
+    super.onChange(bloc, change);
+    logger.t('${bloc.runtimeType} $change');
   }
 }
 
@@ -41,4 +50,6 @@ Future<void> bootstrap() async {
   getIt
     ..registerSingleton(mediator)
     ..registerServices();
+
+  Bloc.observer = Observer(logger: getIt<Logger>());
 }

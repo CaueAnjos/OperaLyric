@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/infra/infra.dart';
 import 'package:operalyric/presentation/presentation.dart';
@@ -7,13 +8,16 @@ import 'package:operalyric/presentation/presentation.dart';
 void main() {
   group('EditorBloc', () {
     late EditorBloc bloc;
+    late Mediator mediator;
     late EditorController controller;
 
     setUp(() {
+      mediator = Mediator(Pipeline());
+
       controller = EditorController();
       controller.currentlyEditing = Deck.starterDeck;
 
-      bloc = EditorBloc(editorController: controller);
+      bloc = EditorBloc(editorController: controller, mediator: mediator);
     });
 
     blocTest(
@@ -84,9 +88,7 @@ void main() {
     blocTest(
       'on EditorMoveSlide should move a slide',
       build: () => bloc,
-      act: (bloc) => bloc.add(
-        EditorMoveSlide(toMove: Deck.starterDeck.slides.first, toPosition: 2),
-      ),
+      act: (bloc) => bloc.add(EditorMoveSlide(from: 0, to: 2)),
       expect: () => [
         isA<EditorSession>().having(
           (d) => d.editing.slides,

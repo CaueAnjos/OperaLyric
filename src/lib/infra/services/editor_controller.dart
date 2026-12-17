@@ -62,6 +62,11 @@ final class EditorController implements IEditorController {
     _currentlyEditing = deck.copyWith(
       slides: [...deck.slides.where((s) => s.id != slide.id)],
     );
+
+    if (slide.id == selected?.id) {
+      _selected = null;
+    }
+
     _isDirty = true;
     _push();
   }
@@ -74,19 +79,27 @@ final class EditorController implements IEditorController {
     _currentlyEditing = deck.copyWith(
       slides: [...deck.slides.map((s) => s.id == slide.id ? slide : s)],
     );
+
+    if (slide.id == selected?.id) {
+      _selected = slide;
+    }
+
     _isDirty = true;
     _push();
   }
 
   @override
-  Future<void> moveSlide(Slide slide, {required int to}) async {
+  Future<void> moveSlide({required int from, required int to}) async {
     final deck = currentlyEditing;
     if (deck == null) return;
+
+    final slide = deck.slides[from];
 
     _currentlyEditing = deck.copyWith(
       slides: [...deck.slides.where((s) => s.id != slide.id)]
         ..insert(to, slide),
     );
+
     _isDirty = true;
     _push();
   }
