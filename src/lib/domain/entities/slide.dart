@@ -8,10 +8,10 @@ part 'slide.g.dart';
 @JsonSerializable()
 final class const Slide({
   required final String id,
-  required final String title,
-  required final String body,
-  required final String layout,
-  required final SlideTheme theme,
+  final String title = 'Untitled',
+  final String body = 'Try writing something!',
+  final String layout = SlideLayout.title,
+  final SlideTheme theme = SlideTheme.midnight,
 }) with _$Slide {
   factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
 
