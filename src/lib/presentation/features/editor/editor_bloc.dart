@@ -72,18 +72,10 @@ final class EditorBloc({
       editorController.addSlide(toAdd, at: event.at);
     });
 
-    on<EditorRemoveSlide>((event, emit) {
-      if (event.toRemove.id == editorController.selected?.id) {
-        final index = editorController.currentlyEditing?.slides.indexOf(
-          event.toRemove,
-        );
-
-        editorController.selected = index != null && index - 1 >= 0
-            ? editorController.currentlyEditing?.slides[index - 1]
-            : null;
-      }
-      editorController.removeSlide(event.toRemove);
-    });
+    on<EditorRemoveSlide>(
+      (event, emit) =>
+          mediator.send(RemoveSlideFromEditRequest(toRemove: event.toRemove)),
+    );
 
     on<EditorUpdateSlide>(
       (event, emit) => editorController.updateSlide(event.toUpdate),

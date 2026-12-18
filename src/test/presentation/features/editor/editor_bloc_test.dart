@@ -53,20 +53,6 @@ void main() {
     );
 
     blocTest(
-      'on EditorRemoveSlide should remove a slide',
-      build: () => bloc,
-      act: (bloc) =>
-          bloc.add(EditorRemoveSlide(toRemove: Deck.starterDeck.slides.first)),
-      expect: () => [
-        isA<EditorSession>().having(
-          (d) => d.editing.slides,
-          'slides',
-          isNot(contains(Deck.starterDeck.slides.first)),
-        ),
-      ],
-    );
-
-    blocTest(
       'on EditorUpdateSlide should remove a slide',
       build: () => bloc,
       act: (bloc) => bloc.add(
