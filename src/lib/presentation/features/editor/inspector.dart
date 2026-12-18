@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
@@ -15,11 +14,13 @@ class _EditorInspectorState extends State<EditorInspector> {
   late TextEditingController _titleController;
   late TextEditingController _bodyController;
   late TextEditingController _themeController;
+  late TextEditingController _layoutController;
 
   void _syncControllers(Slide? toInspect) {
     _titleController = TextEditingController(text: toInspect?.title);
     _bodyController = TextEditingController(text: toInspect?.body);
     _themeController = TextEditingController(text: toInspect?.theme.name);
+    _layoutController = TextEditingController(text: toInspect?.layout.name);
   }
 
   @override
@@ -123,6 +124,27 @@ class _EditorInspectorState extends State<EditorInspector> {
                         dropdownMenuEntries: [
                           for (final MapEntry(:key, :value)
                               in SlideTheme.kThemes.entries)
+                            DropdownMenuEntry(label: key, value: value),
+                        ],
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      DropdownMenu<SlideLayout>(
+                        controller: _layoutController,
+                        onSelected: (layout) {
+                          _updateSlide(
+                            context,
+                            (slide) => slide.copyWith(
+                              layout: layout ?? SlideLayout.title,
+                            ),
+                          );
+                        },
+                        leadingIcon: const Icon(Icons.layers_outlined),
+                        label: const Text('Layout'),
+                        dropdownMenuEntries: [
+                          for (final MapEntry(:key, :value)
+                              in SlideLayout.layouts.entries)
                             DropdownMenuEntry(label: key, value: value),
                         ],
                       ),

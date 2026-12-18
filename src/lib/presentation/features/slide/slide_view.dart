@@ -34,17 +34,52 @@ final class SlideView extends StatelessWidget {
                     ),
                     const SizedBox(width: 16),
                     Expanded(
-                      child: Text(
-                        slide.title,
-                        style: TextStyle(
-                          color: Color(slide.theme.fg.value),
-                          fontSize: 78,
-                          fontWeight: FontWeight.bold,
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: slide.title,
+                              style: TextStyle(
+                                color: Color(slide.theme.fg.value),
+                                fontSize: 78,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            TextSpan(
+                              text: slide.body.isNotEmpty
+                                  ? '\n${slide.body}'
+                                  : '',
+                              style: TextStyle(
+                                color: Color(slide.theme.fg.value),
+                                fontSize: 40,
+                                fontStyle: FontStyle.italic,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+
+      'lyrics' => Stack(
+        textDirection: TextDirection.ltr,
+        children: [
+          SlideBackGround(slide: slide),
+          Center(
+            child: Text(
+              slide.body.toUpperCase(),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Color(slide.theme.fg.value),
+                fontSize: 64,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
