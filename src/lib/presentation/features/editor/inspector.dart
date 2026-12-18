@@ -2,158 +2,165 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
+import 'package:popover/popover.dart';
 
-final class EditorInspector extends StatefulWidget {
+final class EditorInspector extends StatelessWidget {
   const EditorInspector({super.key});
 
-  @override
-  State<EditorInspector> createState() => _EditorInspectorState();
-}
+  Future<void> _titlePressed(BuildContext context) async {
+    final bloc = context.read<EditorBloc>();
+    final slide = bloc.state?.selected;
+    if (slide == null) return;
 
-class _EditorInspectorState extends State<EditorInspector> {
-  late TextEditingController _titleController;
-  late TextEditingController _bodyController;
-  late TextEditingController _themeController;
-  late TextEditingController _layoutController;
+    final controller = TextEditingController(text: slide.title);
 
-  void _syncControllers(Slide? toInspect) {
-    _titleController = TextEditingController(text: toInspect?.title);
-    _bodyController = TextEditingController(text: toInspect?.body);
-    _themeController = TextEditingController(text: toInspect?.theme.name);
-    _layoutController = TextEditingController(text: toInspect?.layout.name);
+    await showPopover(
+      width: 300,
+      context: context,
+      bodyBuilder: (context) => Material(
+        type: MaterialType.transparency,
+        child: TextField(
+          autofocus: true,
+          controller: controller,
+          maxLength: 128,
+          onChanged: (title) => bloc.add(
+            EditorUpdateSlide(toUpdate: slide.copyWith(title: title)),
+          ),
+          onSubmitted: (_) => Navigator.pop(context),
+        ),
+      ),
+    );
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _syncControllers(context.read<EditorBloc>().state?.selected);
+  Future<void> _bodyPressed(BuildContext context) async {
+    final bloc = context.read<EditorBloc>();
+    final slide = bloc.state?.selected;
+    if (slide == null) return;
+
+    final controller = TextEditingController(text: slide.body);
+
+    await showPopover(
+      width: 300,
+      context: context,
+      bodyBuilder: (context) => Material(
+        type: MaterialType.transparency,
+        child: TextField(
+          minLines: 1,
+          maxLines: 6,
+          autofocus: true,
+          controller: controller,
+          maxLength: 512,
+          onChanged: (body) =>
+              bloc.add(EditorUpdateSlide(toUpdate: slide.copyWith(body: body))),
+          onSubmitted: (_) => Navigator.pop(context),
+        ),
+      ),
+    );
   }
 
-  @override
-  void dispose() {
-    _titleController.dispose();
-    _bodyController.dispose();
-    _themeController.dispose();
+  Future<void> _layoutPressed(BuildContext context) async {
+    final bloc = context.read<EditorBloc>();
+    final slide = bloc.state?.selected;
+    if (slide == null) return;
 
-    super.dispose();
+    final controller = TextEditingController(text: slide.layout.name);
+
+    await showPopover(
+      context: context,
+      bodyBuilder: (context) => Material(
+        type: MaterialType.transparency,
+        child: DropdownMenu<SlideLayout>(
+          controller: controller,
+          onSelected: (layout) => bloc.add(
+            EditorUpdateSlide(
+              toUpdate: slide.copyWith(layout: layout ?? slide.layout),
+            ),
+          ),
+          dropdownMenuEntries: [
+            for (final MapEntry(:key, :value) in SlideLayout.layouts.entries)
+              DropdownMenuEntry(value: value, label: key),
+          ],
+        ),
+      ),
+    );
   }
 
-  void _updateSlide(BuildContext context, Slide Function(Slide) change) {
-    final toInspect = context.read<EditorBloc>().state?.selected;
-    if (toInspect == null) return;
+  Future<void> _themePressed(BuildContext context) async {
+    final bloc = context.read<EditorBloc>();
+    final slide = bloc.state?.selected;
+    if (slide == null) return;
 
-    context.read<EditorBloc>().add(
-      EditorUpdateSlide(toUpdate: change(toInspect)),
+    final controller = TextEditingController(text: slide.theme.name);
+
+    await showPopover(
+      context: context,
+      bodyBuilder: (context) => Material(
+        type: MaterialType.transparency,
+        child: DropdownMenu<SlideTheme>(
+          controller: controller,
+          onSelected: (theme) => bloc.add(
+            EditorUpdateSlide(
+              toUpdate: slide.copyWith(theme: theme ?? slide.theme),
+            ),
+          ),
+          dropdownMenuEntries: [
+            for (final MapEntry(:key, :value) in SlideTheme.kThemes.entries)
+              DropdownMenuEntry(value: value, label: key),
+          ],
+        ),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<EditorBloc, EditorSession?>(
-      listenWhen: (previous, current) =>
-          previous?.selected?.id != current?.selected?.id,
-      listener: (context, session) => setState(() {
-        _syncControllers(session?.selected);
-      }),
-      child: Card(
-        elevation: 5,
-        child: SizedBox(
-          width: 400,
-          height: 600,
-          child: Padding(
-            padding: EdgeInsetsDirectional.all(10),
-            child: Column(
-              children: [
-                Row(
-                  spacing: 10,
-                  children: [
-                    const Icon(Icons.edit),
-                    const Text(
-                      'Inspector',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-                const Divider(),
-                Expanded(
-                  child: ListView(
-                    children: [
-                      TextField(
-                        controller: _titleController,
-                        onChanged: (title) {
-                          _updateSlide(
-                            context,
-                            (slide) => slide.copyWith(title: title),
-                          );
-                        },
-                        decoration: const InputDecoration(labelText: 'Title'),
-                      ),
-
-                      const SizedBox(height: 10),
-
-                      TextField(
-                        controller: _bodyController,
-                        onChanged: (body) {
-                          _updateSlide(
-                            context,
-                            (slide) => slide.copyWith(body: body),
-                          );
-                        },
-                        decoration: const InputDecoration(labelText: 'Body'),
-                        keyboardType: TextInputType.multiline,
-                        maxLines: 6,
-                      ),
-
-                      const SizedBox(height: 10),
-
-                      DropdownMenu<SlideTheme>(
-                        controller: _themeController,
-                        onSelected: (theme) {
-                          _updateSlide(
-                            context,
-                            (slide) => slide.copyWith(
-                              theme: theme ?? SlideTheme.midnight,
-                            ),
-                          );
-                        },
-                        leadingIcon: const Icon(Icons.colorize),
-                        label: const Text('Theme'),
-                        dropdownMenuEntries: [
-                          for (final MapEntry(:key, :value)
-                              in SlideTheme.kThemes.entries)
-                            DropdownMenuEntry(label: key, value: value),
-                        ],
-                      ),
-
-                      const SizedBox(height: 10),
-
-                      DropdownMenu<SlideLayout>(
-                        controller: _layoutController,
-                        onSelected: (layout) {
-                          _updateSlide(
-                            context,
-                            (slide) => slide.copyWith(
-                              layout: layout ?? SlideLayout.title,
-                            ),
-                          );
-                        },
-                        leadingIcon: const Icon(Icons.layers_outlined),
-                        label: const Text('Layout'),
-                        dropdownMenuEntries: [
-                          for (final MapEntry(:key, :value)
-                              in SlideLayout.layouts.entries)
-                            DropdownMenuEntry(label: key, value: value),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+    return Container(
+      height: 50,
+      decoration: BoxDecoration(
+        color: ColorScheme.of(context).surfaceContainerHigh,
+        borderRadius: BorderRadiusGeometry.circular(10),
+        border: BoxBorder.all(color: ColorScheme.of(context).tertiary),
+        boxShadow: [
+          BoxShadow(
+            color: ColorScheme.of(context).tertiary,
+            spreadRadius: -0.5,
+            blurRadius: 5,
           ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          children: [
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Title',
+                onPressed: () async => await _titlePressed(context),
+                icon: const Icon(Icons.title, size: 16),
+              ),
+            ),
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Body',
+                onPressed: () async => await _bodyPressed(context),
+                icon: const Icon(Icons.subtitles, size: 16),
+              ),
+            ),
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Layout',
+                onPressed: () async => await _layoutPressed(context),
+                icon: const Icon(Icons.layers, size: 16),
+              ),
+            ),
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Theme',
+                onPressed: () async => await _themePressed(context),
+                icon: const Icon(Icons.format_paint, size: 16),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:operalyric/presentation/presentation.dart';
 import 'package:operalyric/domain/domain.dart';
+import 'package:operalyric/presentation/presentation.dart';
 
 final class SlideEditor extends StatelessWidget {
   const SlideEditor({super.key});
@@ -13,24 +13,25 @@ final class SlideEditor extends StatelessWidget {
       buildWhen: (previous, current) =>
           previous?.selected?.id != current?.selected?.id,
       builder: (context, session) => session?.selected != null
-          ? Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  width: 1000,
-                  child: Card(
+          ? SizedBox(
+              height: 600,
+              width: 900,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  EditorInspector(),
+                  Card(
                     elevation: 5.0,
                     clipBehavior: Clip.antiAlias,
                     child: BlocSelector<EditorBloc, EditorSession?, Slide?>(
                       selector: (session) => session?.selected,
                       builder: (context, slide) => slide != null
-                          ? SlideView(slide: slide)
+                          ? GestureDetector(child: SlideView(slide: slide))
                           : const SizedBox(),
                     ),
                   ),
-                ),
-                EditorInspector(),
-              ],
+                ],
+              ),
             )
           : SizedBox(
               width: 500,
@@ -46,4 +47,6 @@ final class SlideEditor extends StatelessWidget {
             ),
     );
   }
+
+  void _showEditOptions(BuildContext context, EditorSession session) {}
 }
