@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
-import 'package:logger/web.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
@@ -15,29 +14,46 @@ final class EditorInspector extends StatefulWidget {
 class _EditorInspectorState extends State<EditorInspector> {
   late TextEditingController _titleController;
   late TextEditingController _bodyController;
-  late Slide? selected;
+  late TextEditingController _themeController;
 
-  void _resetFields(Slide? slide) {
-    _titleController = TextEditingController(text: slide?.title ?? '');
-    _bodyController = TextEditingController(text: slide?.body ?? '');
-    selected = slide;
+  void _syncControllers(Slide? toInspect) {
+    _titleController = TextEditingController(text: toInspect?.title);
+    _bodyController = TextEditingController(text: toInspect?.body);
+    _themeController = TextEditingController(text: toInspect?.theme.name);
   }
 
   @override
   void initState() {
     super.initState();
+    _syncControllers(context.read<EditorBloc>().state?.selected);
+  }
 
-    _resetFields(null);
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _bodyController.dispose();
+    _themeController.dispose();
+
+    super.dispose();
+  }
+
+  void _updateSlide(BuildContext context, Slide Function(Slide) change) {
+    final toInspect = context.read<EditorBloc>().state?.selected;
+    if (toInspect == null) return;
+
+    context.read<EditorBloc>().add(
+      EditorUpdateSlide(toUpdate: change(toInspect)),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<EditorBloc, EditorSession?>(
-      listenWhen: (previous, current) {
-        return previous?.selected?.id != current?.selected?.id;
-      },
-      listener: (context, session) =>
-          setState(() => _resetFields(session?.selected)),
+      listenWhen: (previous, current) =>
+          previous?.selected?.id != current?.selected?.id,
+      listener: (context, session) => setState(() {
+        _syncControllers(session?.selected);
+      }),
       child: Card(
         elevation: 5,
         child: SizedBox(
@@ -67,30 +83,48 @@ class _EditorInspectorState extends State<EditorInspector> {
                       TextField(
                         controller: _titleController,
                         onChanged: (title) {
-                          final s = selected;
-                          if (s == null) return;
-
-                          context.read<EditorBloc>().add(
-                            EditorUpdateSlide(
-                              toUpdate: s.copyWith(title: title),
-                            ),
+                          _updateSlide(
+                            context,
+                            (slide) => slide.copyWith(title: title),
                           );
                         },
                         decoration: const InputDecoration(labelText: 'Title'),
                       ),
+
+                      const SizedBox(height: 10),
+
                       TextField(
                         controller: _bodyController,
                         onChanged: (body) {
-                          final s = selected;
-                          if (s == null) return;
-
-                          context.read<EditorBloc>().add(
-                            EditorUpdateSlide(toUpdate: s.copyWith(body: body)),
+                          _updateSlide(
+                            context,
+                            (slide) => slide.copyWith(body: body),
                           );
                         },
                         decoration: const InputDecoration(labelText: 'Body'),
                         keyboardType: TextInputType.multiline,
                         maxLines: 6,
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      DropdownMenu<SlideTheme>(
+                        controller: _themeController,
+                        onSelected: (theme) {
+                          _updateSlide(
+                            context,
+                            (slide) => slide.copyWith(
+                              theme: theme ?? SlideTheme.midnight,
+                            ),
+                          );
+                        },
+                        leadingIcon: const Icon(Icons.colorize),
+                        label: const Text('Theme'),
+                        dropdownMenuEntries: [
+                          for (final MapEntry(:key, :value)
+                              in SlideTheme.kThemes.entries)
+                            DropdownMenuEntry(label: key, value: value),
+                        ],
                       ),
                     ],
                   ),
