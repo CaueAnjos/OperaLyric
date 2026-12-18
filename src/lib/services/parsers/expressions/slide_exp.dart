@@ -47,8 +47,9 @@ final class SlideExp extends Expression<Slide> {
     }
     final body = evalBody.result!;
 
-    final layout =
-        attrs?['layout']?.firstOrNull as String? ?? SlideLayout.title;
+    final layout = SlideLayout.fromName(
+      attrs?['layout']?.firstOrNull as String?,
+    );
 
     final theme = SlideTheme.fromName(attrs?['theme']?.firstOrNull as String?);
 

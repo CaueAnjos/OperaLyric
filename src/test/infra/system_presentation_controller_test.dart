@@ -21,7 +21,7 @@ void main() {
         id: 'd815c7dc-ea6e-4080-8f3f-4ed7c96453d3',
         title: 'Hello',
         body: 'Body',
-        layout: 'title',
+        layout: SlideLayout.title,
         theme: SlideTheme.midnight,
       );
 

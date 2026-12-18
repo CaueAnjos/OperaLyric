@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/features/slide/bg.dart';
 
-// TODO: this should adapt to layouts
 final class SlideView extends StatelessWidget {
   const SlideView({
     required this.slide,
@@ -13,6 +12,52 @@ final class SlideView extends StatelessWidget {
   final (double, double) resolution;
   final Slide slide;
 
+  Widget _viewFromLayout(SlideLayout layout) {
+    return switch (layout.name) {
+      'title' => Stack(
+        textDirection: TextDirection.ltr,
+        children: [
+          SlideBackGround(slide: slide),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      width: 8,
+                      decoration: BoxDecoration(
+                        color: Color(slide.theme.accent.value),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        slide.title,
+                        style: TextStyle(
+                          color: Color(slide.theme.fg.value),
+                          fontSize: 78,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+
+      _ => Stack(
+        textDirection: TextDirection.ltr,
+        children: [SlideBackGround(slide: slide)],
+      ),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
@@ -21,21 +66,7 @@ final class SlideView extends StatelessWidget {
         child: SizedBox(
           width: resolution.$1,
           height: resolution.$2,
-          child: Stack(
-            textDirection: TextDirection.ltr,
-            children: [
-              SlideBackGround(slide: slide),
-              Center(
-                child: Text(
-                  slide.body,
-                  style: TextStyle(
-                    color: Color(slide.theme.fg.value),
-                    fontSize: 64,
-                  ),
-                ),
-              ),
-            ],
-          ),
+          child: _viewFromLayout(slide.layout),
         ),
       ),
     );

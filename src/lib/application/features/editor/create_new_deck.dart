@@ -37,7 +37,7 @@ final class CreateNewDeckHandler({
           id: 'f668991b-3a59-48fa-b6e0-65397d7e03df',
           title: 'Untitled',
           body: '',
-          layout: 'title',
+          layout: SlideLayout.title,
           theme: SlideTheme.coral,
         ),
       ],

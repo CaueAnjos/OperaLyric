@@ -20,7 +20,6 @@ final class const SlideTheme({
   required final ColorValue accent,
   final bool dark = true,
 }) with _$SlideTheme {
-  @Deprecated('Use `SlideThemeRepository.getByName` instead')
   factory SlideTheme.fromName(String? name) => kThemes[name] ?? stage;
 
   ColorValue get fg =>

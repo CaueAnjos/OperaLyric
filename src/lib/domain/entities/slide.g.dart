@@ -10,7 +10,9 @@ Slide _$SlideFromJson(Map<String, dynamic> json) => Slide(
   id: json['id'] as String,
   title: json['title'] as String? ?? 'Untitled',
   body: json['body'] as String? ?? 'Try writing something!',
-  layout: json['layout'] as String? ?? SlideLayout.title,
+  layout: json['layout'] == null
+      ? SlideLayout.title
+      : SlideLayout.fromJson(json['layout'] as Map<String, dynamic>),
   theme: json['theme'] == null
       ? SlideTheme.midnight
       : SlideTheme.fromJson(json['theme'] as Map<String, dynamic>),

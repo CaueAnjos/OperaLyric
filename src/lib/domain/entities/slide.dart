@@ -10,7 +10,7 @@ final class const Slide({
   required final String id,
   final String title = 'Untitled',
   final String body = 'Try writing something!',
-  final String layout = SlideLayout.title,
+  final SlideLayout layout = SlideLayout.title,
   final SlideTheme theme = SlideTheme.midnight,
 }) with _$Slide {
   factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);

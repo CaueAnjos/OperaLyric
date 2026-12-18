@@ -52,11 +52,11 @@ abstract mixin class $SlideCopyWith<$Res>  {
   factory $SlideCopyWith(Slide value, $Res Function(Slide) _then) = _$SlideCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String body, String layout, SlideTheme theme
+ String id, String title, String body, SlideLayout layout, SlideTheme theme
 });
 
 
-$SlideThemeCopyWith<$Res> get theme;
+$SlideLayoutCopyWith<$Res> get layout;$SlideThemeCopyWith<$Res> get theme;
 
 }
 /// @nodoc
@@ -75,11 +75,20 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,layout: null == layout ? _self.layout : layout // ignore: cast_nullable_to_non_nullable
-as String,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
+as SlideLayout,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
 as SlideTheme,
   ));
 }
 /// Create a copy of Slide
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SlideLayoutCopyWith<$Res> get layout {
+  
+  return $SlideLayoutCopyWith<$Res>(_self.layout, (value) {
+    return _then(_self.copyWith(layout: value));
+  });
+}/// Create a copy of Slide
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

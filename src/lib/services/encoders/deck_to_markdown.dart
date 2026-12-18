@@ -15,7 +15,7 @@ abstract class DeckToMarkdown {
     return (StringBuffer()
       ..write('<!-- ')
       ..write('layout: ')
-      ..write(slide.layout.trim().toLowerCase())
+      ..write(slide.layout.name.trim().toLowerCase())
       ..write('; ')
       ..write('theme: ')
       ..write(slide.theme.name.trim())
