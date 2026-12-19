@@ -7,6 +7,49 @@ import 'package:popover/popover.dart';
 final class EditorInspector extends StatelessWidget {
   const EditorInspector({super.key});
 
+  Future<void> _saveLongPressed(BuildContext context) async {
+    final bloc = context.read<EditorBloc>();
+    final editing = bloc.state?.editing;
+    if (editing == null) return;
+
+    await showPopover(
+      width: 160,
+      height: 260,
+      context: context,
+      bodyBuilder: (context) => Material(
+        type: MaterialType.transparency,
+        child: Column(
+          children: [
+            ListTile(
+              title: Text('Save'),
+              onTap: () {
+                bloc.add(EditorSaveChanges(toSave: editing));
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: Text('Save As'),
+              onTap: () {
+                bloc.add(
+                  EditorSaveChanges(toSave: editing, shouldSelect: true),
+                );
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _savePressed(BuildContext context) async {
+    final bloc = context.read<EditorBloc>();
+    final editing = bloc.state?.editing;
+    if (editing == null) return;
+
+    bloc.add(EditorSaveChanges(toSave: editing));
+  }
+
   Future<void> _titlePressed(BuildContext context) async {
     final bloc = context.read<EditorBloc>();
     final slide = bloc.state?.selected;
@@ -159,6 +202,38 @@ final class EditorInspector extends StatelessWidget {
                 onPressed: () async => await _themePressed(context),
                 icon: const Icon(Icons.format_paint, size: 16),
               ),
+            ),
+
+            const VerticalDivider(),
+
+            const Spacer(),
+            BlocBuilder<EditorBloc, EditorSession?>(
+              buildWhen: (previous, current) =>
+                  previous?.editing.name != current?.editing.name ||
+                  previous?.isDirty != current?.isDirty,
+              builder: (context, session) => session != null
+                  ? Row(
+                      children: [
+                        Badge(
+                          isLabelVisible: session.isDirty,
+                          smallSize: 8,
+                          backgroundColor: Theme.of(context).colorScheme.error,
+                          alignment: AlignmentDirectional.topEnd,
+                          child: GestureDetector(
+                            onSecondaryTap: () async =>
+                                await _saveLongPressed(context),
+                            child: TextButton(
+                              onPressed: () async =>
+                                  await _savePressed(context),
+                              onLongPress: () async =>
+                                  await _saveLongPressed(context),
+                              child: Text(session.editing.name),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : const SizedBox(),
             ),
           ],
         ),

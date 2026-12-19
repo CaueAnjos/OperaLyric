@@ -8,6 +8,8 @@ abstract interface class IEditorController {
   bool get isDirty;
   bool get isEditing;
 
+  void notifySaved(String? path);
+
   Future<void> addSlide(Slide slide, {int at = 0});
   Future<void> updateSlide(Slide slide);
   Future<void> removeSlide(Slide slide);

@@ -1,10 +1,12 @@
 import 'package:get_it/get_it.dart';
+import 'package:logger/logger.dart';
 import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 
 export 'create_new_deck.dart';
 export 'open_deck_for_edit.dart';
 export 'remove_slide_from_edit.dart';
+export 'save_deck.dart';
 export 'select_deck_for_edit.dart';
 
 extension EditorHandlers on Mediator {
@@ -44,6 +46,15 @@ extension EditorHandlers on Mediator {
       () => RemoveSlideFromEditHandler(
         editorController: getIt<IEditorController>(),
         presentationController: getIt<IPresentationController>(),
+      ),
+    );
+
+    registerHandler<SaveDeckRequest, SaveDeckResult, SaveDeckHandler>(
+      () => SaveDeckHandler(
+        deckPicker: getIt<IDeckPicker>(),
+        deckRepository: getIt<IDeckRepository>(),
+        editorController: getIt<IEditorController>(),
+        logger: getIt<Logger>(),
       ),
     );
   }

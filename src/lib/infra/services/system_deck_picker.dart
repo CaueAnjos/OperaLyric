@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:file_picker/file_picker.dart';
-import 'package:logger/web.dart';
+import 'package:logger/logger.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
+import 'package:path/path.dart';
 
 final class SystemDeckPicker({
   required final IDeckParser parser,
@@ -48,5 +51,21 @@ final class SystemDeckPicker({
     if (file == null || file.path == null) return null;
 
     return (await _decksFromPicked([file])).firstOrNull;
+  }
+
+  @override
+  Future<Uri?> pickSaveLocation(Deck toSave) async {
+    final fileName = withoutExtension(toSave.name);
+
+    return await FilePicker.saveFile(
+      dialogTitle: 'Select a place to save $fileName',
+      fileName: '$fileName.md',
+      windowsOptions: WindowsOptions(saveExtensions: ['md']),
+      linuxOptions: LinuxOptions(saveExtensions: ['md']),
+      darwinOptions: DarwinOptions(saveExtensions: ['md']),
+
+      // create a dummy file, to be filled after
+      bytes: utf8.encode(''),
+    );
   }
 }

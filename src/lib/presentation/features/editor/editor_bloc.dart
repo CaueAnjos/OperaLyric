@@ -21,6 +21,11 @@ final class _EditorSubscribe extends EditorEvent;
 final class EditorSelectSlide({required final Slide selected})
     extends EditorEvent;
 
+final class EditorSaveChanges({
+  required final Deck toSave,
+  final bool shouldSelect = false,
+}) extends EditorEvent;
+
 final class EditorAddSlide({
   final Slide? toAdd,
   final int at = 0,
@@ -73,8 +78,9 @@ final class EditorBloc({
     });
 
     on<EditorRemoveSlide>(
-      (event, emit) =>
-          mediator.send(RemoveSlideFromEditRequest(toRemove: event.toRemove)),
+      (event, emit) async => await mediator.send(
+        RemoveSlideFromEditRequest(toRemove: event.toRemove),
+      ),
     );
 
     on<EditorUpdateSlide>(
@@ -91,11 +97,18 @@ final class EditorBloc({
     );
 
     on<EditorOpenDeck>(
-      (event, emit) => mediator.send(OpenDeckForEditRequest()),
+      (event, emit) async => await mediator.send(OpenDeckForEditRequest()),
     );
 
     on<EditorCreateNewDeck>(
-      (event, emit) => mediator.send(CreateNewDeckRequest()),
+      (event, emit) async => await mediator.send(CreateNewDeckRequest()),
+    );
+
+    on<EditorSaveChanges>(
+      (event, emit) async => await mediator.send(
+        SaveDeckRequest(toSave: event.toSave, shouldSelect: event.shouldSelect),
+      ),
+    );
     );
 
     add(_EditorSubscribe());

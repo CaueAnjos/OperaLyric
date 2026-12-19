@@ -112,4 +112,15 @@ final class EditorController implements IEditorController {
   Stream<Deck?> watch() async* {
     yield* _controller.stream;
   }
+
+  @override
+  void notifySaved(String? path) {
+    final deck = _currentlyEditing;
+    if (deck == null) return;
+
+    if (path != null) _currentlyEditing = deck.copyWith(filePath: path);
+
+    _isDirty = false;
+    _push();
+  }
 }

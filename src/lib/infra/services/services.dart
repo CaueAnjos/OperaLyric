@@ -4,6 +4,7 @@ import 'package:operalyric/application/application.dart';
 import 'package:operalyric/infra/infra.dart';
 
 export 'editor_controller.dart';
+export 'inmemory_deck_repository.dart';
 export 'inmemory_playlist_repository.dart';
 export 'markdown_deck_parser.dart';
 export 'system_deck_picker.dart';
@@ -16,14 +17,23 @@ extension Services on GetIt {
       () =>
           SystemDeckPicker(parser: this<IDeckParser>(), logger: this<Logger>()),
     );
+
     registerLazySingleton<IPresentationController>(
       () => SystemPresentationController(),
     );
+
     registerLazySingleton<IPlaylistRepository>(
       () => InMemoryPlaylistRepository(),
     );
+
     registerLazySingleton<IThemeController>(() => ThemeController());
+
     registerLazySingleton<IEditorController>(() => EditorController());
+
     registerFactory<IDeckParser>(() => MarkdownDeckParser());
+
+    registerCachedFactory<IDeckRepository>(
+      () => InMemoryDeckRepository(logger: this<Logger>()),
+    );
   }
 }
