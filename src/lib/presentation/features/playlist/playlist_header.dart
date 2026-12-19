@@ -8,7 +8,7 @@ final class PlaylistHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PlaylistBloc, List<Deck>>(
+    return BlocBuilder<PlaylistBloc, Playlist>(
       builder: (context, playlist) => Row(
         children: [
           Text(
@@ -24,7 +24,7 @@ final class PlaylistHeader extends StatelessWidget {
               color: ColorScheme.of(context).secondary,
             ),
             child: Text(
-              playlist.length.toString(),
+              playlist.list.length.toString(),
               style: TextStyle(color: ColorScheme.of(context).onSecondary),
             ),
           ),
@@ -34,7 +34,7 @@ final class PlaylistHeader extends StatelessWidget {
               context.read<PlaylistBloc>().add(PlaylistImport());
             },
             child: Text('+'),
-          )
+          ),
         ],
       ),
     );

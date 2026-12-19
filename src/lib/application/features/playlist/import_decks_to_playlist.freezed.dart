@@ -16,29 +16,74 @@ T _$identity<T>(T value) => value;
 mixin _$ImportDecksToPlaylistRequest {
 
 
+/// Create a copy of ImportDecksToPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ImportDecksToPlaylistRequestCopyWith<ImportDecksToPlaylistRequest> get copyWith => _$ImportDecksToPlaylistRequestCopyWithImpl<ImportDecksToPlaylistRequest>(this as ImportDecksToPlaylistRequest, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportDecksToPlaylistRequest);
+  final _this = this as ImportDecksToPlaylistRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportDecksToPlaylistRequest&&(identical(other.playlist, _this.playlist) || other.playlist == _this.playlist));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+  final _this = this as ImportDecksToPlaylistRequest;
+  return Object.hash(runtimeType,_this.playlist);
+}
 
 @override
 String toString() {
-    return 'ImportDecksToPlaylistRequest()';
+  final _this = this as ImportDecksToPlaylistRequest;
+  return 'ImportDecksToPlaylistRequest(playlist: ${_this.playlist})';
 }
 
 
 }
 
 /// @nodoc
-class $ImportDecksToPlaylistRequestCopyWith<$Res>  {
-$ImportDecksToPlaylistRequestCopyWith(ImportDecksToPlaylistRequest _, $Res Function(ImportDecksToPlaylistRequest) __);
+abstract mixin class $ImportDecksToPlaylistRequestCopyWith<$Res>  {
+  factory $ImportDecksToPlaylistRequestCopyWith(ImportDecksToPlaylistRequest value, $Res Function(ImportDecksToPlaylistRequest) _then) = _$ImportDecksToPlaylistRequestCopyWithImpl;
+@useResult
+$Res call({
+ Playlist playlist
+});
+
+
+$PlaylistCopyWith<$Res> get playlist;
+
+}
+/// @nodoc
+class _$ImportDecksToPlaylistRequestCopyWithImpl<$Res>
+    implements $ImportDecksToPlaylistRequestCopyWith<$Res> {
+  _$ImportDecksToPlaylistRequestCopyWithImpl(this._self, this._then);
+
+  final ImportDecksToPlaylistRequest _self;
+  final $Res Function(ImportDecksToPlaylistRequest) _then;
+
+/// Create a copy of ImportDecksToPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? playlist = null,}) {
+  return _then(ImportDecksToPlaylistRequest(
+null == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
+as Playlist,
+  ));
+}
+/// Create a copy of ImportDecksToPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlaylistCopyWith<$Res> get playlist {
+  
+  return $PlaylistCopyWith<$Res>(_self.playlist, (value) {
+    return _then(_self.copyWith(playlist: value));
+  });
+}
 }
 
 
@@ -151,10 +196,10 @@ return cancelled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Playlist playlist,  List<Deck> imported)?  success,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ImportDecksToPlaylistSuccess() when success != null:
-return success();case ImportDecksToPlaylistCancelled() when cancelled != null:
+return success(_that.playlist,_that.imported);case ImportDecksToPlaylistCancelled() when cancelled != null:
 return cancelled();case _:
   return orElse();
 
@@ -173,10 +218,10 @@ return cancelled();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function()  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Playlist playlist,  List<Deck> imported)  success,required TResult Function()  cancelled,}) {final _that = this;
 switch (_that) {
 case ImportDecksToPlaylistSuccess():
-return success();case ImportDecksToPlaylistCancelled():
+return success(_that.playlist,_that.imported);case ImportDecksToPlaylistCancelled():
 return cancelled();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -191,10 +236,10 @@ return cancelled();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function()?  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Playlist playlist,  List<Deck> imported)?  success,TResult? Function()?  cancelled,}) {final _that = this;
 switch (_that) {
 case ImportDecksToPlaylistSuccess() when success != null:
-return success();case ImportDecksToPlaylistCancelled() when cancelled != null:
+return success(_that.playlist,_that.imported);case ImportDecksToPlaylistCancelled() when cancelled != null:
 return cancelled();case _:
   return null;
 
@@ -207,33 +252,86 @@ return cancelled();case _:
 
 
 class ImportDecksToPlaylistSuccess implements ImportDecksToPlaylistResult {
-  const ImportDecksToPlaylistSuccess();
+  const ImportDecksToPlaylistSuccess(this.playlist,  List<Deck> imported): _imported = imported;
   
 
+ final  Playlist playlist;
+ final  List<Deck> _imported;
+ List<Deck> get imported {
+  if (_imported is EqualUnmodifiableListView) return _imported;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_imported);
+}
 
 
+/// Create a copy of ImportDecksToPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ImportDecksToPlaylistSuccessCopyWith<ImportDecksToPlaylistSuccess> get copyWith => _$ImportDecksToPlaylistSuccessCopyWithImpl<ImportDecksToPlaylistSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportDecksToPlaylistSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportDecksToPlaylistSuccess&&(identical(other.playlist, playlist) || other.playlist == playlist)&&const DeepCollectionEquality().equals(other.imported, _imported));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,playlist,const DeepCollectionEquality().hash(_imported));
+}
 
 @override
 String toString() {
-    return 'ImportDecksToPlaylistResult.success()';
+    return 'ImportDecksToPlaylistResult.success(playlist: $playlist, imported: $imported)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $ImportDecksToPlaylistSuccessCopyWith<$Res> implements $ImportDecksToPlaylistResultCopyWith<$Res> {
+  factory $ImportDecksToPlaylistSuccessCopyWith(ImportDecksToPlaylistSuccess value, $Res Function(ImportDecksToPlaylistSuccess) _then) = _$ImportDecksToPlaylistSuccessCopyWithImpl;
+@useResult
+$Res call({
+ Playlist playlist, List<Deck> imported
+});
 
 
+$PlaylistCopyWith<$Res> get playlist;
+
+}
+/// @nodoc
+class _$ImportDecksToPlaylistSuccessCopyWithImpl<$Res>
+    implements $ImportDecksToPlaylistSuccessCopyWith<$Res> {
+  _$ImportDecksToPlaylistSuccessCopyWithImpl(this._self, this._then);
+
+  final ImportDecksToPlaylistSuccess _self;
+  final $Res Function(ImportDecksToPlaylistSuccess) _then;
+
+/// Create a copy of ImportDecksToPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? playlist = null,Object? imported = null,}) {
+  return _then(ImportDecksToPlaylistSuccess(
+null == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
+as Playlist,null == imported ? _self._imported : imported // ignore: cast_nullable_to_non_nullable
+as List<Deck>,
+  ));
+}
+
+/// Create a copy of ImportDecksToPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlaylistCopyWith<$Res> get playlist {
+  
+  return $PlaylistCopyWith<$Res>(_self.playlist, (value) {
+    return _then(_self.copyWith(playlist: value));
+  });
+}
+}
 
 /// @nodoc
 

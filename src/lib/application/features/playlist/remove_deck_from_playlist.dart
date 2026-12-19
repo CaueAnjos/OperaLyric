@@ -1,55 +1,54 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:operalyric/application/application.dart';
+import 'package:logger/logger.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:mediatr/mediatr.dart';
 
 part 'remove_deck_from_playlist.freezed.dart';
 
 @freezed
-final class RemoveDeckFromPlaylistRequest({required final Deck toRemove})
-    with _$RemoveDeckFromPlaylistRequest
+final class RemoveDeckFromPlaylistRequest(
+  final Playlist playlist,
+  final Deck toRemove, {
+  final PresentationSession? session,
+}) with _$RemoveDeckFromPlaylistRequest
     implements IRequest<RemoveDeckFromPlaylistResult>;
 
 @freezed
 sealed class RemoveDeckFromPlaylistResult with _$RemoveDeckFromPlaylistResult {
-  const factory RemoveDeckFromPlaylistResult.success() =
+  const factory RemoveDeckFromPlaylistResult.success(Playlist playlist) =
       RemoveDeckFromPlaylistSuccess;
 
-  const factory RemoveDeckFromPlaylistResult.beingPresented() =
-      RemoveDeckFromPlaylistDeckBeingPresented;
-
-  const factory RemoveDeckFromPlaylistResult.notInPlayList() =
-      RemoveDeckFromPlaylistDeckNotInPlaylist;
+  const factory RemoveDeckFromPlaylistResult.beingPresented(
+    PresentationSession session,
+  ) = RemoveDeckFromPlaylistDeckBeingPresented;
 }
 
-final class RemoveDeckFromPlaylistHandler
+final class RemoveDeckFromPlaylistHandler({final Logger? logger})
     extends
         IRequestHandler<
           RemoveDeckFromPlaylistRequest,
           RemoveDeckFromPlaylistResult
         > {
-  RemoveDeckFromPlaylistHandler({
-    required this.playlistRepo,
-    required this.presentationController,
-  });
-
-  final IPlaylistRepository playlistRepo;
-  final IPresentationController presentationController;
-
   @override
   Future<RemoveDeckFromPlaylistResult> call(
     RemoveDeckFromPlaylistRequest request,
   ) async {
-    final presentingDeck = presentationController.currentDeck;
-    if (presentingDeck?.id == request.toRemove.id) {
-      return RemoveDeckFromPlaylistResult.beingPresented();
+    final session = request.session;
+    if (session != null && session.presenting == request.toRemove) {
+      return RemoveDeckFromPlaylistResult.beingPresented(session);
     }
 
-    if (!await playlistRepo.containsDeck(request.toRemove)) {
-      return RemoveDeckFromPlaylistResult.notInPlayList();
+    final list = request.playlist.list;
+    if (!list.contains(request.toRemove)) {
+      logger?.w(
+        '[RemoveDeckFromPlaylistHandler]: requested toRemove is not part of playlist ${request.playlist.name}',
+      );
     }
 
-    await playlistRepo.removeDeck(request.toRemove);
-    return RemoveDeckFromPlaylistResult.success();
+    return RemoveDeckFromPlaylistResult.success(
+      request.playlist.copyWith(
+        list: [...list.where((d) => d != request.toRemove)],
+      ),
+    );
   }
 }

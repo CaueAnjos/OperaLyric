@@ -4,6 +4,7 @@ import 'package:logger/web.dart';
 import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/infra/infra.dart';
+import 'package:operalyric/presentation/presentation.dart';
 
 final class LoggingBehavior({required final Logger logger})
     extends IPipelineBehavior {
@@ -49,7 +50,8 @@ Future<void> bootstrap() async {
 
   getIt
     ..registerSingleton(mediator)
-    ..registerServices();
+    ..registerServices()
+    ..registerFeaturesBlocs();
 
   Bloc.observer = Observer(logger: getIt<Logger>());
 }

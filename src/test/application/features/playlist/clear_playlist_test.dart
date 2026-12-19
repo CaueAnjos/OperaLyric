@@ -3,72 +3,104 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/domain/entities/entities.dart';
 
-final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository;
-
-final class MockPresentationController extends Mock
-    implements IPresentationController;
+final class MockPlayListRepository extends Mock implements IPlaylistRepository;
 
 void main() {
   late ClearPlaylistRequest request;
   late ClearPlaylistHandler handler;
-  late MockPlayListRepository mockRepo;
-  late MockPresentationController mockPresentationController;
 
   setUp(() {
-    final deck = const Deck(
-      id: '80614596-79a1-4249-b236-f5879aa5b567',
-      filePath: null,
-      slides: [],
-    );
+    registerFallbackValue(NotificationLevel.info);
 
-    mockRepo = MockPlayListRepository();
-    when(() => mockRepo.clear()).thenAnswer((_) => Future.value());
-    when(() => mockRepo.containsDeck(deck))
-        .thenAnswer((_) => Future.value(true));
-
-    mockPresentationController = MockPresentationController();
-    when(() => mockPresentationController.currentDeck).thenReturn(deck);
-    when(() => mockPresentationController.isPresenting).thenReturn(false);
-
-    handler = ClearPlaylistHandler(
-      playlistRepo: mockRepo,
-      presentationController: mockPresentationController,
-    );
-    request = ClearPlaylistRequest();
+    handler = ClearPlaylistHandler();
+    request = ClearPlaylistRequest(Playlist(name: 'main'));
   });
 
   group('ClearPlaylistHandler', () {
-    test('should return false', () async {
-      final presentingDeck = mockPresentationController.isPresenting
-          ? mockPresentationController.currentDeck
-          : null;
-
-      expect(presentingDeck != null, isFalse);
-      expect(
-        presentingDeck != null && await mockRepo.containsDeck(presentingDeck),
-        isFalse,
-      );
-    });
-
     test('should clear playlist', () async {
-      await expectLater(
-        handler.call(request),
-        completion(isA<ClearPlaylistSuccess>()),
+      request = ClearPlaylistRequest(
+        const Playlist(
+          name: 'main',
+          list: [
+            Deck(id: 'cca8d791-c683-4018-927f-45db9d998dce'),
+            Deck(id: 'c6bdab3d-7bb0-4ba6-961a-0901d29866ee'),
+            Deck(id: 'e7fb37d5-449a-42ff-a5c5-dc3223ca2fc6'),
+          ],
+        ),
       );
 
-      verify(() => mockRepo.clear());
+      await expectLater(
+        handler.call(request),
+        completion(
+          isA<ClearPlaylistSuccess>().having(
+            (r) => r.playlist.list,
+            'list',
+            const [],
+          ),
+        ),
+      );
     });
 
-    test('should not clear playlist if presenting', () async {
-      when(() => mockPresentationController.isPresenting).thenReturn(true);
+    test('should clear playlist if force', () async {
+      const deck = Deck(
+        id: '80614596-79a1-4249-b236-f5879aa5b567',
+        filePath: null,
+        slides: [],
+      );
+
+      final session = PresentationSession(presenting: deck);
+
+      request = request.copyWith(session: session, force: true);
+      request = request.copyWith.playlist(
+        list: [
+          Deck(id: 'cca8d791-c683-4018-927f-45db9d998dce'),
+          Deck(id: 'c6bdab3d-7bb0-4ba6-961a-0901d29866ee'),
+          Deck(id: 'e7fb37d5-449a-42ff-a5c5-dc3223ca2fc6'),
+          deck,
+        ],
+      );
 
       await expectLater(
         handler.call(request),
-        completion(isA<ClearPlaylistBeingPresented>()),
+        completion(
+          isA<ClearPlaylistSuccess>().having(
+            (r) => r.playlist.list,
+            'list',
+            const [],
+          ),
+        ),
+      );
+    });
+
+    test('should not clear playlist if containing deck presenting', () async {
+      const deck = Deck(
+        id: '80614596-79a1-4249-b236-f5879aa5b567',
+        filePath: null,
+        slides: [],
       );
 
-      verifyNever(() => mockRepo.clear());
+      final session = PresentationSession(presenting: deck);
+
+      request = request.copyWith(session: session);
+      request = request.copyWith.playlist(
+        list: [
+          Deck(id: 'cca8d791-c683-4018-927f-45db9d998dce'),
+          Deck(id: 'c6bdab3d-7bb0-4ba6-961a-0901d29866ee'),
+          Deck(id: 'e7fb37d5-449a-42ff-a5c5-dc3223ca2fc6'),
+          deck,
+        ],
+      );
+
+      await expectLater(
+        handler.call(request),
+        completion(
+          isA<ClearPlaylistBeingPresented>().having(
+            (r) => r.session,
+            'session',
+            equals(request.session),
+          ),
+        ),
+      );
     });
   });
 }

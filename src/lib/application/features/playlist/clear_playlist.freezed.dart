@@ -16,29 +16,88 @@ T _$identity<T>(T value) => value;
 mixin _$ClearPlaylistRequest {
 
 
+/// Create a copy of ClearPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ClearPlaylistRequestCopyWith<ClearPlaylistRequest> get copyWith => _$ClearPlaylistRequestCopyWithImpl<ClearPlaylistRequest>(this as ClearPlaylistRequest, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearPlaylistRequest);
+  final _this = this as ClearPlaylistRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearPlaylistRequest&&(identical(other.playlist, _this.playlist) || other.playlist == _this.playlist)&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.force, _this.force) || other.force == _this.force));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+  final _this = this as ClearPlaylistRequest;
+  return Object.hash(runtimeType,_this.playlist,_this.session,_this.force);
+}
 
 @override
 String toString() {
-    return 'ClearPlaylistRequest()';
+  final _this = this as ClearPlaylistRequest;
+  return 'ClearPlaylistRequest(playlist: ${_this.playlist}, session: ${_this.session}, force: ${_this.force})';
 }
 
 
 }
 
 /// @nodoc
-class $ClearPlaylistRequestCopyWith<$Res>  {
-$ClearPlaylistRequestCopyWith(ClearPlaylistRequest _, $Res Function(ClearPlaylistRequest) __);
+abstract mixin class $ClearPlaylistRequestCopyWith<$Res>  {
+  factory $ClearPlaylistRequestCopyWith(ClearPlaylistRequest value, $Res Function(ClearPlaylistRequest) _then) = _$ClearPlaylistRequestCopyWithImpl;
+@useResult
+$Res call({
+ Playlist playlist, PresentationSession? session, bool force
+});
+
+
+$PlaylistCopyWith<$Res> get playlist;$PresentationSessionCopyWith<$Res>? get session;
+
+}
+/// @nodoc
+class _$ClearPlaylistRequestCopyWithImpl<$Res>
+    implements $ClearPlaylistRequestCopyWith<$Res> {
+  _$ClearPlaylistRequestCopyWithImpl(this._self, this._then);
+
+  final ClearPlaylistRequest _self;
+  final $Res Function(ClearPlaylistRequest) _then;
+
+/// Create a copy of ClearPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? playlist = null,Object? session = freezed,Object? force = null,}) {
+  return _then(ClearPlaylistRequest(
+null == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
+as Playlist,session: freezed == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as PresentationSession?,force: null == force ? _self.force : force // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+/// Create a copy of ClearPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlaylistCopyWith<$Res> get playlist {
+  
+  return $PlaylistCopyWith<$Res>(_self.playlist, (value) {
+    return _then(_self.copyWith(playlist: value));
+  });
+}/// Create a copy of ClearPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PresentationSessionCopyWith<$Res>? get session {
+    if (_self.session == null) {
+    return null;
+  }
+
+  return $PresentationSessionCopyWith<$Res>(_self.session!, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
 }
 
 
@@ -151,11 +210,11 @@ return beingPresented(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function()?  beingPresented,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Playlist playlist)?  success,TResult Function( PresentationSession session)?  beingPresented,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ClearPlaylistSuccess() when success != null:
-return success();case ClearPlaylistBeingPresented() when beingPresented != null:
-return beingPresented();case _:
+return success(_that.playlist);case ClearPlaylistBeingPresented() when beingPresented != null:
+return beingPresented(_that.session);case _:
   return orElse();
 
 }
@@ -173,11 +232,11 @@ return beingPresented();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function()  beingPresented,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Playlist playlist)  success,required TResult Function( PresentationSession session)  beingPresented,}) {final _that = this;
 switch (_that) {
 case ClearPlaylistSuccess():
-return success();case ClearPlaylistBeingPresented():
-return beingPresented();}
+return success(_that.playlist);case ClearPlaylistBeingPresented():
+return beingPresented(_that.session);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -191,11 +250,11 @@ return beingPresented();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function()?  beingPresented,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Playlist playlist)?  success,TResult? Function( PresentationSession session)?  beingPresented,}) {final _that = this;
 switch (_that) {
 case ClearPlaylistSuccess() when success != null:
-return success();case ClearPlaylistBeingPresented() when beingPresented != null:
-return beingPresented();case _:
+return success(_that.playlist);case ClearPlaylistBeingPresented() when beingPresented != null:
+return beingPresented(_that.session);case _:
   return null;
 
 }
@@ -207,64 +266,154 @@ return beingPresented();case _:
 
 
 class ClearPlaylistSuccess implements ClearPlaylistResult {
-  const ClearPlaylistSuccess();
+  const ClearPlaylistSuccess(this.playlist);
   
 
+ final  Playlist playlist;
 
-
+/// Create a copy of ClearPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ClearPlaylistSuccessCopyWith<ClearPlaylistSuccess> get copyWith => _$ClearPlaylistSuccessCopyWithImpl<ClearPlaylistSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearPlaylistSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearPlaylistSuccess&&(identical(other.playlist, playlist) || other.playlist == playlist));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,playlist);
+}
 
 @override
 String toString() {
-    return 'ClearPlaylistResult.success()';
+    return 'ClearPlaylistResult.success(playlist: $playlist)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $ClearPlaylistSuccessCopyWith<$Res> implements $ClearPlaylistResultCopyWith<$Res> {
+  factory $ClearPlaylistSuccessCopyWith(ClearPlaylistSuccess value, $Res Function(ClearPlaylistSuccess) _then) = _$ClearPlaylistSuccessCopyWithImpl;
+@useResult
+$Res call({
+ Playlist playlist
+});
 
 
+$PlaylistCopyWith<$Res> get playlist;
+
+}
+/// @nodoc
+class _$ClearPlaylistSuccessCopyWithImpl<$Res>
+    implements $ClearPlaylistSuccessCopyWith<$Res> {
+  _$ClearPlaylistSuccessCopyWithImpl(this._self, this._then);
+
+  final ClearPlaylistSuccess _self;
+  final $Res Function(ClearPlaylistSuccess) _then;
+
+/// Create a copy of ClearPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? playlist = null,}) {
+  return _then(ClearPlaylistSuccess(
+null == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
+as Playlist,
+  ));
+}
+
+/// Create a copy of ClearPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlaylistCopyWith<$Res> get playlist {
+  
+  return $PlaylistCopyWith<$Res>(_self.playlist, (value) {
+    return _then(_self.copyWith(playlist: value));
+  });
+}
+}
 
 /// @nodoc
 
 
 class ClearPlaylistBeingPresented implements ClearPlaylistResult {
-  const ClearPlaylistBeingPresented();
+  const ClearPlaylistBeingPresented(this.session);
   
 
+ final  PresentationSession session;
 
-
+/// Create a copy of ClearPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ClearPlaylistBeingPresentedCopyWith<ClearPlaylistBeingPresented> get copyWith => _$ClearPlaylistBeingPresentedCopyWithImpl<ClearPlaylistBeingPresented>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearPlaylistBeingPresented);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearPlaylistBeingPresented&&(identical(other.session, session) || other.session == session));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,session);
+}
 
 @override
 String toString() {
-    return 'ClearPlaylistResult.beingPresented()';
+    return 'ClearPlaylistResult.beingPresented(session: $session)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $ClearPlaylistBeingPresentedCopyWith<$Res> implements $ClearPlaylistResultCopyWith<$Res> {
+  factory $ClearPlaylistBeingPresentedCopyWith(ClearPlaylistBeingPresented value, $Res Function(ClearPlaylistBeingPresented) _then) = _$ClearPlaylistBeingPresentedCopyWithImpl;
+@useResult
+$Res call({
+ PresentationSession session
+});
 
 
+$PresentationSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$ClearPlaylistBeingPresentedCopyWithImpl<$Res>
+    implements $ClearPlaylistBeingPresentedCopyWith<$Res> {
+  _$ClearPlaylistBeingPresentedCopyWithImpl(this._self, this._then);
+
+  final ClearPlaylistBeingPresented _self;
+  final $Res Function(ClearPlaylistBeingPresented) _then;
+
+/// Create a copy of ClearPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
+  return _then(ClearPlaylistBeingPresented(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as PresentationSession,
+  ));
+}
+
+/// Create a copy of ClearPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PresentationSessionCopyWith<$Res> get session {
+  
+  return $PresentationSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
+}
 
 // dart format on

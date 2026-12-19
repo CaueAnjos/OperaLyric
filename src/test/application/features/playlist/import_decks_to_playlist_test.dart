@@ -7,24 +7,14 @@ final class MockPlayListRepository extends Mock implements IPlaylistRepository;
 
 final class MockDeckPicker extends Mock implements IDeckPicker;
 
-final class MockNotifier extends Mock implements INotifier;
-
 void main() {
   late ImportDecksToPlaylistRequest request;
   late ImportDecksToPlaylistHandler handler;
-  late List<Deck> sampleDecks;
+  late List<Deck> toImport;
   late MockDeckPicker mockDeckPicker;
-  late MockPlayListRepository mockRepo;
-  late MockNotifier mockNotifier;
 
   setUp(() {
-    registerFallbackValue(NotificationLevel.info);
-
-    mockNotifier = MockNotifier();
-    when(() => mockNotifier.snack(any(), any()))
-        .thenAnswer((_) => Future.value());
-
-    sampleDecks = List.filled(
+    toImport = List.filled(
       10,
       const Deck(
         id: '550cae88-2247-4379-a956-b3e5a2cadd9a',
@@ -34,31 +24,25 @@ void main() {
     );
 
     mockDeckPicker = MockDeckPicker();
-    when(() => mockDeckPicker.pick())
-        .thenAnswer((_) => Future.value(sampleDecks));
+    when(() => mockDeckPicker.pick()).thenAnswer((_) => Future.value(toImport));
 
-    mockRepo = MockPlayListRepository();
-    when(() => mockRepo.addDecks(sampleDecks))
-        .thenAnswer((_) => Future.value());
+    handler = ImportDecksToPlaylistHandler(deckPicker: mockDeckPicker);
 
-    handler = ImportDecksToPlaylistHandler(
-      playlistRepo: mockRepo,
-      deckPicker: mockDeckPicker,
-      notifier: mockNotifier,
-    );
-
-    request = ImportDecksToPlaylistRequest();
+    request = ImportDecksToPlaylistRequest(Playlist(name: 'main'));
   });
 
   group('ImportDecksToPlaylistHandler', () {
-    test('should add a deck to playlist', () async {
+    test('should import decks to playlist', () async {
       await expectLater(
         handler.call(request),
-        completion(isA<ImportDecksToPlaylistSuccess>()),
+        completion(
+          isA<ImportDecksToPlaylistSuccess>()
+              .having((r) => r.playlist.list, 'list', equals(toImport))
+              .having((r) => r.imported, 'imported', equals(toImport)),
+        ),
       );
 
       verify(() => mockDeckPicker.pick());
-      verify(() => mockRepo.addDecks(sampleDecks));
     });
 
     test('should return cancelled if no decks are picked', () async {
@@ -71,7 +55,6 @@ void main() {
       );
 
       verify(() => mockDeckPicker.pick());
-      verifyNever(() => mockRepo.addDecks(sampleDecks));
     });
   });
 }

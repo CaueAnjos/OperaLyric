@@ -5,7 +5,6 @@ import 'package:operalyric/infra/infra.dart';
 
 export 'editor_controller.dart';
 export 'inmemory_deck_repository.dart';
-export 'inmemory_playlist_repository.dart';
 export 'markdown_deck_parser.dart';
 export 'notifications.dart';
 export 'system_deck_picker.dart';
@@ -21,10 +20,6 @@ extension Services on GetIt {
 
     registerLazySingleton<IPresentationController>(
       () => SystemPresentationController(),
-    );
-
-    registerLazySingleton<IPlaylistRepository>(
-      () => InMemoryPlaylistRepository(),
     );
 
     registerLazySingleton<IThemeController>(() => ThemeController());

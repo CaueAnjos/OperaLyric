@@ -27,20 +27,20 @@ $RemoveDeckFromPlaylistRequestCopyWith<RemoveDeckFromPlaylistRequest> get copyWi
 @override
 bool operator ==(Object other) {
   final _this = this as RemoveDeckFromPlaylistRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistRequest&&(identical(other.toRemove, _this.toRemove) || other.toRemove == _this.toRemove));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistRequest&&(identical(other.playlist, _this.playlist) || other.playlist == _this.playlist)&&(identical(other.toRemove, _this.toRemove) || other.toRemove == _this.toRemove)&&(identical(other.session, _this.session) || other.session == _this.session));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RemoveDeckFromPlaylistRequest;
-  return Object.hash(runtimeType,_this.toRemove);
+  return Object.hash(runtimeType,_this.playlist,_this.toRemove,_this.session);
 }
 
 @override
 String toString() {
   final _this = this as RemoveDeckFromPlaylistRequest;
-  return 'RemoveDeckFromPlaylistRequest(toRemove: ${_this.toRemove})';
+  return 'RemoveDeckFromPlaylistRequest(playlist: ${_this.playlist}, toRemove: ${_this.toRemove}, session: ${_this.session})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $RemoveDeckFromPlaylistRequestCopyWith<$Res>  {
   factory $RemoveDeckFromPlaylistRequestCopyWith(RemoveDeckFromPlaylistRequest value, $Res Function(RemoveDeckFromPlaylistRequest) _then) = _$RemoveDeckFromPlaylistRequestCopyWithImpl;
 @useResult
 $Res call({
- Deck toRemove
+ Playlist playlist, Deck toRemove, PresentationSession? session
 });
 
 
-$DeckCopyWith<$Res> get toRemove;
+$PlaylistCopyWith<$Res> get playlist;$DeckCopyWith<$Res> get toRemove;$PresentationSessionCopyWith<$Res>? get session;
 
 }
 /// @nodoc
@@ -68,13 +68,24 @@ class _$RemoveDeckFromPlaylistRequestCopyWithImpl<$Res>
 
 /// Create a copy of RemoveDeckFromPlaylistRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? toRemove = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? playlist = null,Object? toRemove = null,Object? session = freezed,}) {
   return _then(RemoveDeckFromPlaylistRequest(
-toRemove: null == toRemove ? _self.toRemove : toRemove // ignore: cast_nullable_to_non_nullable
-as Deck,
+null == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
+as Playlist,null == toRemove ? _self.toRemove : toRemove // ignore: cast_nullable_to_non_nullable
+as Deck,session: freezed == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as PresentationSession?,
   ));
 }
 /// Create a copy of RemoveDeckFromPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlaylistCopyWith<$Res> get playlist {
+  
+  return $PlaylistCopyWith<$Res>(_self.playlist, (value) {
+    return _then(_self.copyWith(playlist: value));
+  });
+}/// Create a copy of RemoveDeckFromPlaylistRequest
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -82,6 +93,18 @@ $DeckCopyWith<$Res> get toRemove {
   
   return $DeckCopyWith<$Res>(_self.toRemove, (value) {
     return _then(_self.copyWith(toRemove: value));
+  });
+}/// Create a copy of RemoveDeckFromPlaylistRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PresentationSessionCopyWith<$Res>? get session {
+    if (_self.session == null) {
+    return null;
+  }
+
+  return $PresentationSessionCopyWith<$Res>(_self.session!, (value) {
+    return _then(_self.copyWith(session: value));
   });
 }
 }
@@ -132,13 +155,12 @@ extension RemoveDeckFromPlaylistResultPatterns on RemoveDeckFromPlaylistResult {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RemoveDeckFromPlaylistSuccess value)?  success,TResult Function( RemoveDeckFromPlaylistDeckBeingPresented value)?  beingPresented,TResult Function( RemoveDeckFromPlaylistDeckNotInPlaylist value)?  notInPlayList,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RemoveDeckFromPlaylistSuccess value)?  success,TResult Function( RemoveDeckFromPlaylistDeckBeingPresented value)?  beingPresented,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case RemoveDeckFromPlaylistSuccess() when success != null:
 return success(_that);case RemoveDeckFromPlaylistDeckBeingPresented() when beingPresented != null:
-return beingPresented(_that);case RemoveDeckFromPlaylistDeckNotInPlaylist() when notInPlayList != null:
-return notInPlayList(_that);case _:
+return beingPresented(_that);case _:
   return orElse();
 
 }
@@ -156,13 +178,12 @@ return notInPlayList(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RemoveDeckFromPlaylistSuccess value)  success,required TResult Function( RemoveDeckFromPlaylistDeckBeingPresented value)  beingPresented,required TResult Function( RemoveDeckFromPlaylistDeckNotInPlaylist value)  notInPlayList,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RemoveDeckFromPlaylistSuccess value)  success,required TResult Function( RemoveDeckFromPlaylistDeckBeingPresented value)  beingPresented,}){
 final _that = this;
 switch (_that) {
 case RemoveDeckFromPlaylistSuccess():
 return success(_that);case RemoveDeckFromPlaylistDeckBeingPresented():
-return beingPresented(_that);case RemoveDeckFromPlaylistDeckNotInPlaylist():
-return notInPlayList(_that);}
+return beingPresented(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -176,13 +197,12 @@ return notInPlayList(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RemoveDeckFromPlaylistSuccess value)?  success,TResult? Function( RemoveDeckFromPlaylistDeckBeingPresented value)?  beingPresented,TResult? Function( RemoveDeckFromPlaylistDeckNotInPlaylist value)?  notInPlayList,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RemoveDeckFromPlaylistSuccess value)?  success,TResult? Function( RemoveDeckFromPlaylistDeckBeingPresented value)?  beingPresented,}){
 final _that = this;
 switch (_that) {
 case RemoveDeckFromPlaylistSuccess() when success != null:
 return success(_that);case RemoveDeckFromPlaylistDeckBeingPresented() when beingPresented != null:
-return beingPresented(_that);case RemoveDeckFromPlaylistDeckNotInPlaylist() when notInPlayList != null:
-return notInPlayList(_that);case _:
+return beingPresented(_that);case _:
   return null;
 
 }
@@ -199,12 +219,11 @@ return notInPlayList(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function()?  beingPresented,TResult Function()?  notInPlayList,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Playlist playlist)?  success,TResult Function( PresentationSession session)?  beingPresented,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case RemoveDeckFromPlaylistSuccess() when success != null:
-return success();case RemoveDeckFromPlaylistDeckBeingPresented() when beingPresented != null:
-return beingPresented();case RemoveDeckFromPlaylistDeckNotInPlaylist() when notInPlayList != null:
-return notInPlayList();case _:
+return success(_that.playlist);case RemoveDeckFromPlaylistDeckBeingPresented() when beingPresented != null:
+return beingPresented(_that.session);case _:
   return orElse();
 
 }
@@ -222,12 +241,11 @@ return notInPlayList();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function()  beingPresented,required TResult Function()  notInPlayList,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Playlist playlist)  success,required TResult Function( PresentationSession session)  beingPresented,}) {final _that = this;
 switch (_that) {
 case RemoveDeckFromPlaylistSuccess():
-return success();case RemoveDeckFromPlaylistDeckBeingPresented():
-return beingPresented();case RemoveDeckFromPlaylistDeckNotInPlaylist():
-return notInPlayList();}
+return success(_that.playlist);case RemoveDeckFromPlaylistDeckBeingPresented():
+return beingPresented(_that.session);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -241,12 +259,11 @@ return notInPlayList();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function()?  beingPresented,TResult? Function()?  notInPlayList,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Playlist playlist)?  success,TResult? Function( PresentationSession session)?  beingPresented,}) {final _that = this;
 switch (_that) {
 case RemoveDeckFromPlaylistSuccess() when success != null:
-return success();case RemoveDeckFromPlaylistDeckBeingPresented() when beingPresented != null:
-return beingPresented();case RemoveDeckFromPlaylistDeckNotInPlaylist() when notInPlayList != null:
-return notInPlayList();case _:
+return success(_that.playlist);case RemoveDeckFromPlaylistDeckBeingPresented() when beingPresented != null:
+return beingPresented(_that.session);case _:
   return null;
 
 }
@@ -258,96 +275,154 @@ return notInPlayList();case _:
 
 
 class RemoveDeckFromPlaylistSuccess implements RemoveDeckFromPlaylistResult {
-  const RemoveDeckFromPlaylistSuccess();
+  const RemoveDeckFromPlaylistSuccess(this.playlist);
   
 
+ final  Playlist playlist;
 
-
+/// Create a copy of RemoveDeckFromPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RemoveDeckFromPlaylistSuccessCopyWith<RemoveDeckFromPlaylistSuccess> get copyWith => _$RemoveDeckFromPlaylistSuccessCopyWithImpl<RemoveDeckFromPlaylistSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistSuccess&&(identical(other.playlist, playlist) || other.playlist == playlist));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,playlist);
+}
 
 @override
 String toString() {
-    return 'RemoveDeckFromPlaylistResult.success()';
+    return 'RemoveDeckFromPlaylistResult.success(playlist: $playlist)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $RemoveDeckFromPlaylistSuccessCopyWith<$Res> implements $RemoveDeckFromPlaylistResultCopyWith<$Res> {
+  factory $RemoveDeckFromPlaylistSuccessCopyWith(RemoveDeckFromPlaylistSuccess value, $Res Function(RemoveDeckFromPlaylistSuccess) _then) = _$RemoveDeckFromPlaylistSuccessCopyWithImpl;
+@useResult
+$Res call({
+ Playlist playlist
+});
 
 
+$PlaylistCopyWith<$Res> get playlist;
+
+}
+/// @nodoc
+class _$RemoveDeckFromPlaylistSuccessCopyWithImpl<$Res>
+    implements $RemoveDeckFromPlaylistSuccessCopyWith<$Res> {
+  _$RemoveDeckFromPlaylistSuccessCopyWithImpl(this._self, this._then);
+
+  final RemoveDeckFromPlaylistSuccess _self;
+  final $Res Function(RemoveDeckFromPlaylistSuccess) _then;
+
+/// Create a copy of RemoveDeckFromPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? playlist = null,}) {
+  return _then(RemoveDeckFromPlaylistSuccess(
+null == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
+as Playlist,
+  ));
+}
+
+/// Create a copy of RemoveDeckFromPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlaylistCopyWith<$Res> get playlist {
+  
+  return $PlaylistCopyWith<$Res>(_self.playlist, (value) {
+    return _then(_self.copyWith(playlist: value));
+  });
+}
+}
 
 /// @nodoc
 
 
 class RemoveDeckFromPlaylistDeckBeingPresented implements RemoveDeckFromPlaylistResult {
-  const RemoveDeckFromPlaylistDeckBeingPresented();
+  const RemoveDeckFromPlaylistDeckBeingPresented(this.session);
   
 
+ final  PresentationSession session;
 
-
+/// Create a copy of RemoveDeckFromPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RemoveDeckFromPlaylistDeckBeingPresentedCopyWith<RemoveDeckFromPlaylistDeckBeingPresented> get copyWith => _$RemoveDeckFromPlaylistDeckBeingPresentedCopyWithImpl<RemoveDeckFromPlaylistDeckBeingPresented>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistDeckBeingPresented);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistDeckBeingPresented&&(identical(other.session, session) || other.session == session));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,session);
+}
 
 @override
 String toString() {
-    return 'RemoveDeckFromPlaylistResult.beingPresented()';
+    return 'RemoveDeckFromPlaylistResult.beingPresented(session: $session)';
 }
 
 
 }
-
-
-
 
 /// @nodoc
+abstract mixin class $RemoveDeckFromPlaylistDeckBeingPresentedCopyWith<$Res> implements $RemoveDeckFromPlaylistResultCopyWith<$Res> {
+  factory $RemoveDeckFromPlaylistDeckBeingPresentedCopyWith(RemoveDeckFromPlaylistDeckBeingPresented value, $Res Function(RemoveDeckFromPlaylistDeckBeingPresented) _then) = _$RemoveDeckFromPlaylistDeckBeingPresentedCopyWithImpl;
+@useResult
+$Res call({
+ PresentationSession session
+});
 
 
-class RemoveDeckFromPlaylistDeckNotInPlaylist implements RemoveDeckFromPlaylistResult {
-  const RemoveDeckFromPlaylistDeckNotInPlaylist();
+$PresentationSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$RemoveDeckFromPlaylistDeckBeingPresentedCopyWithImpl<$Res>
+    implements $RemoveDeckFromPlaylistDeckBeingPresentedCopyWith<$Res> {
+  _$RemoveDeckFromPlaylistDeckBeingPresentedCopyWithImpl(this._self, this._then);
+
+  final RemoveDeckFromPlaylistDeckBeingPresented _self;
+  final $Res Function(RemoveDeckFromPlaylistDeckBeingPresented) _then;
+
+/// Create a copy of RemoveDeckFromPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
+  return _then(RemoveDeckFromPlaylistDeckBeingPresented(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as PresentationSession,
+  ));
+}
+
+/// Create a copy of RemoveDeckFromPlaylistResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PresentationSessionCopyWith<$Res> get session {
   
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveDeckFromPlaylistDeckNotInPlaylist);
+  return $PresentationSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
 }
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'RemoveDeckFromPlaylistResult.notInPlayList()';
 }
-
-
-}
-
-
-
 
 // dart format on

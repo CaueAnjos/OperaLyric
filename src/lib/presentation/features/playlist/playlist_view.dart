@@ -30,8 +30,8 @@ final class PlaylistView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PlaylistBloc, List<Deck>>(
-      builder: (context, playlist) => playlist.isNotEmpty
+    return BlocBuilder<PlaylistBloc, Playlist>(
+      builder: (context, playlist) => playlist.list.isNotEmpty
           ? ReorderableListView.builder(
               buildDefaultDragHandles: false,
               footer: Padding(
@@ -53,8 +53,9 @@ final class PlaylistView extends StatelessWidget {
                   PlaylistReorder(from: from, to: to),
                 );
               },
-              itemCount: playlist.length,
-              itemBuilder: (context, i) => _itemBuilder(context, i, playlist),
+              itemCount: playlist.list.length,
+              itemBuilder: (context, i) =>
+                  _itemBuilder(context, i, playlist.list),
             )
           : Center(child: Text('Empty')),
     );

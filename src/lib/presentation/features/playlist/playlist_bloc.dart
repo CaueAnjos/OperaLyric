@@ -5,8 +5,6 @@ import 'package:operalyric/domain/domain.dart';
 
 sealed class PlaylistEvent;
 
-final class _PlaylistSubscribe extends PlaylistEvent;
-
 final class PlaylistImport extends PlaylistEvent;
 
 final class PlaylistAdd extends PlaylistEvent {
@@ -34,45 +32,46 @@ final class PlaylistPresent extends PlaylistEvent;
 
 final class PlaylistEdit({required final Deck toEdit}) extends PlaylistEvent;
 
-final class PlaylistBloc extends Bloc<PlaylistEvent, List<Deck>> {
+final class PlaylistBloc extends Bloc<PlaylistEvent, Playlist> {
   final Mediator mediator;
-  final IPlaylistRepository playlistRepository;
-
-  PlaylistBloc({required this.mediator, required this.playlistRepository})
-    : super(playlistRepository.playlist) {
-    on<_PlaylistSubscribe>(
-      (event, emit) =>
-          emit.forEach(playlistRepository.watch(), onData: (state) => state),
-    );
-
-    on<PlaylistImport>((event, emit) async {
-      await mediator.send(ImportDecksToPlaylistRequest());
-    });
-
+  PlaylistBloc({required this.mediator}) : super(Playlist(name: 'default')) {
     on<PlaylistAdd>((event, emit) async {
-      await mediator.send(AddDeckToPlaylistCommand(toAdd: event.toAdd));
+      emit(state.copyWith(list: [...state.list, event.toAdd]));
     });
 
     on<PlaylistReorder>((event, emit) async {
-      await mediator.send(
-        ReorderPlaylistRequest(from: event.from, to: event.to),
-      );
+      final list = [...state.list];
+      final removed = list.removeAt(event.from);
+      list.insert(event.to, removed);
+
+      emit(state.copyWith(list: list));
+    });
+
+    on<PlaylistImport>((event, emit) async {
+      final response = await mediator.send(ImportDecksToPlaylistRequest(state));
+      if (response case ImportDecksToPlaylistSuccess success) {
+        emit(success.playlist);
+      }
     });
 
     on<PlaylistRemove>((event, emit) async {
-      await mediator.send(
-        RemoveDeckFromPlaylistRequest(toRemove: event.toRemove),
+      final response = await mediator.send(
+        RemoveDeckFromPlaylistRequest(state, event.toRemove),
       );
+      if (response case RemoveDeckFromPlaylistSuccess success) {
+        emit(success.playlist);
+      }
     });
 
     on<PlaylistClear>((event, emit) async {
-      await mediator.send(ClearPlaylistRequest());
+      final response = await mediator.send(ClearPlaylistRequest(state));
+      if (response case ClearPlaylistSuccess success) {
+        emit(success.playlist);
+      }
     });
 
     on<PlaylistEdit>((event, emit) async {
       await mediator.send(SelectDeckForEditRequest(toEdit: event.toEdit));
     });
-
-    add(_PlaylistSubscribe());
   }
 }

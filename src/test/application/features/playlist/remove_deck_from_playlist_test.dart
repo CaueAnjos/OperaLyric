@@ -1,95 +1,57 @@
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-
-final class MockPlayListRepository extends Mock
-    implements IPlaylistRepository;
-
-final class MockPresentationController extends Mock
-    implements IPresentationController;
 
 void main() {
-  late Deck sampleDeck;
-  late MockPlayListRepository mockRepo;
-  late MockPresentationController mockPresentationController;
-  late RemoveDeckFromPlaylistRequest command;
+  late RemoveDeckFromPlaylistRequest request;
   late RemoveDeckFromPlaylistHandler handler;
 
+  const toRemove = Deck(
+    id: 'deb00c53-b805-40a5-a639-91851b24a026',
+    slides: [],
+    filePath: null,
+  );
+
   setUp(() {
-    sampleDeck = const Deck(
-      id: 'deb00c53-b805-40a5-a639-91851b24a026',
-      slides: [],
-      filePath: null,
+    handler = RemoveDeckFromPlaylistHandler();
+
+    request = RemoveDeckFromPlaylistRequest(
+      Playlist(name: 'main', list: const [toRemove]),
+      toRemove,
     );
-
-    mockRepo = MockPlayListRepository();
-    when(() => mockRepo.removeDeck(sampleDeck))
-        .thenAnswer((_) => Future.value());
-
-    mockPresentationController = MockPresentationController();
-    when(() => mockPresentationController.currentDeck).thenReturn(
-      const Deck(
-        id: '5ec2a342-e83d-4f37-ac2c-c5001501a991',
-        slides: [],
-        filePath: null,
-      ),
-    );
-
-    handler = RemoveDeckFromPlaylistHandler(
-      playlistRepo: mockRepo,
-      presentationController: mockPresentationController,
-    );
-
-    command = RemoveDeckFromPlaylistRequest(toRemove: sampleDeck);
   });
 
   group('RemoveDeckFromPlaylistHandler', () {
-    test(
-      'should remove a deck from playlist when the deck is on the playlist',
-      () async {
-        when(() => mockRepo.containsDeck(sampleDeck))
-            .thenAnswer((_) => Future.value(true));
-
-        await expectLater(
-          handler.call(command),
-          completion(isA<RemoveDeckFromPlaylistSuccess>()),
-        );
-
-        verify(() => mockRepo.removeDeck(sampleDeck)).called(1);
-      },
-    );
-
-    test(
-      'should not remove a deck from playlist when the deck is not on playlist',
-      () async {
-        when(() => mockRepo.containsDeck(sampleDeck))
-            .thenAnswer((_) => Future.value(false));
-
-        await expectLater(
-          handler.call(command),
-          completion(isA<RemoveDeckFromPlaylistDeckNotInPlaylist>()),
-        );
-
-        verifyNever(() => mockRepo.removeDeck(sampleDeck));
-      },
-    );
+    test('should remove a deck from playlist', () async {
+      await expectLater(
+        handler.call(request),
+        completion(
+          isA<RemoveDeckFromPlaylistSuccess>().having(
+            (r) => r.playlist.list,
+            'list',
+            equals(const []),
+          ),
+        ),
+      );
+    });
 
     test(
       'should not remove a deck from playlist when the deck being presented',
       () async {
-        when(() => mockRepo.containsDeck(sampleDeck))
-            .thenAnswer((_) => Future.value(true));
+        final session = PresentationSession(presenting: toRemove);
 
-        when(() => mockPresentationController.currentDeck)
-            .thenReturn(sampleDeck);
+        request = request.copyWith(session: session);
 
         await expectLater(
-          handler.call(command),
-          completion(isA<RemoveDeckFromPlaylistDeckBeingPresented>()),
+          handler.call(request),
+          completion(
+            isA<RemoveDeckFromPlaylistDeckBeingPresented>().having(
+              (r) => r.session,
+              'session',
+              equals(session),
+            ),
+          ),
         );
-
-        verifyNever(() => mockRepo.removeDeck(sampleDeck));
       },
     );
   });
