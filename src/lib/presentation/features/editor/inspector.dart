@@ -14,7 +14,7 @@ final class EditorInspector extends StatelessWidget {
 
     await showPopover(
       width: 160,
-      height: 260,
+      height: 220,
       context: context,
       bodyBuilder: (context) => Material(
         type: MaterialType.transparency,
@@ -33,6 +33,23 @@ final class EditorInspector extends StatelessWidget {
                 bloc.add(
                   EditorSaveChanges(toSave: editing, shouldSelect: true),
                 );
+                Navigator.pop(context);
+              },
+            ),
+            const Divider(),
+            ListTile(
+              textColor: ColorScheme.of(context).tertiary,
+              title: Text('Open'),
+              onTap: () {
+                bloc.add(EditorOpenDeck());
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              textColor: ColorScheme.of(context).error,
+              title: Text('Close'),
+              onTap: () {
+                bloc.add(EditorCloseSession());
                 Navigator.pop(context);
               },
             ),

@@ -3,6 +3,7 @@ import 'package:logger/logger.dart';
 import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 
+export 'close_editor_session.dart';
 export 'create_new_deck.dart';
 export 'open_deck_for_edit.dart';
 export 'remove_slide_from_edit.dart';
@@ -34,6 +35,16 @@ extension EditorHandlers on Mediator {
       SelectDeckForEditHandler
     >(
       () => SelectDeckForEditHandler(
+        editorController: getIt<IEditorController>(),
+      ),
+    );
+
+    registerHandler<
+      CloseEditorSessionRequest,
+      CloseEditorSessionResult,
+      CloseEditorSessionHandler
+    >(
+      () => CloseEditorSessionHandler(
         editorController: getIt<IEditorController>(),
       ),
     );

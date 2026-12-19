@@ -21,6 +21,8 @@ final class _EditorSubscribe extends EditorEvent;
 final class EditorSelectSlide({required final Slide selected})
     extends EditorEvent;
 
+final class EditorCloseSession() extends EditorEvent;
+
 final class EditorSaveChanges({
   required final Deck toSave,
   final bool shouldSelect = false,
@@ -109,6 +111,9 @@ final class EditorBloc({
         SaveDeckRequest(toSave: event.toSave, shouldSelect: event.shouldSelect),
       ),
     );
+
+    on<EditorCloseSession>(
+      (event, emit) async => await mediator.send(CloseEditorSessionRequest()),
     );
 
     add(_EditorSubscribe());
