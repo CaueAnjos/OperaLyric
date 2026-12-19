@@ -7,6 +7,7 @@ export 'editor_controller.dart';
 export 'inmemory_deck_repository.dart';
 export 'inmemory_playlist_repository.dart';
 export 'markdown_deck_parser.dart';
+export 'notifications.dart';
 export 'system_deck_picker.dart';
 export 'system_presentation_controller.dart';
 export 'theme_controller.dart';
@@ -35,5 +36,7 @@ extension Services on GetIt {
     registerCachedFactory<IDeckRepository>(
       () => InMemoryDeckRepository(logger: this<Logger>()),
     );
+
+    registerLazySingleton<INotifier>(() => Notifications());
   }
 }

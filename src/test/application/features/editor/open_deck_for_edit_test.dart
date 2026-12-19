@@ -7,10 +7,13 @@ final class MockEditorController extends Mock implements IEditorController;
 
 final class MockDeckPicker extends Mock implements IDeckPicker;
 
+final class MockNotifier extends Mock implements INotifier;
+
 void main() {
   group('OpenDeckForEditHandler', () {
     late MockEditorController mockEditorController;
     late MockDeckPicker mockDeckPicker;
+    late MockNotifier mockNotifier;
 
     late OpenDeckForEditHandler handler;
     late OpenDeckForEditRequest request;
@@ -24,6 +27,12 @@ void main() {
         ),
       );
 
+      registerFallbackValue(NotificationLevel.info);
+
+      mockNotifier = MockNotifier();
+      when(() => mockNotifier.snack(any(), any()))
+          .thenAnswer((_) => Future.value());
+
       mockEditorController = MockEditorController();
       when(() => mockEditorController.haveUnsavedChanges).thenReturn(false);
 
@@ -32,6 +41,7 @@ void main() {
       handler = OpenDeckForEditHandler(
         editorController: mockEditorController,
         deckPicker: mockDeckPicker,
+        notifier: mockNotifier,
       );
 
       request = OpenDeckForEditRequest();

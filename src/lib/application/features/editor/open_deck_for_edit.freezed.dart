@@ -202,12 +202,12 @@ return cancelled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Deck editing)?  unsavedChanges,TResult Function()?  success,TResult Function( String reason)?  cancelled,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Deck editing)?  unsavedChanges,TResult Function()?  success,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case OpenDeckForEditUnsavedChanges() when unsavedChanges != null:
 return unsavedChanges(_that.editing);case OpenDeckForEditSuccess() when success != null:
 return success();case OpenDeckForEditCancelled() when cancelled != null:
-return cancelled(_that.reason);case _:
+return cancelled();case _:
   return orElse();
 
 }
@@ -225,12 +225,12 @@ return cancelled(_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Deck editing)  unsavedChanges,required TResult Function()  success,required TResult Function( String reason)  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Deck editing)  unsavedChanges,required TResult Function()  success,required TResult Function()  cancelled,}) {final _that = this;
 switch (_that) {
 case OpenDeckForEditUnsavedChanges():
 return unsavedChanges(_that.editing);case OpenDeckForEditSuccess():
 return success();case OpenDeckForEditCancelled():
-return cancelled(_that.reason);}
+return cancelled();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -244,12 +244,12 @@ return cancelled(_that.reason);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Deck editing)?  unsavedChanges,TResult? Function()?  success,TResult? Function( String reason)?  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Deck editing)?  unsavedChanges,TResult? Function()?  success,TResult? Function()?  cancelled,}) {final _that = this;
 switch (_that) {
 case OpenDeckForEditUnsavedChanges() when unsavedChanges != null:
 return unsavedChanges(_that.editing);case OpenDeckForEditSuccess() when success != null:
 return success();case OpenDeckForEditCancelled() when cancelled != null:
-return cancelled(_that.reason);case _:
+return cancelled();case _:
   return null;
 
 }
@@ -370,68 +370,32 @@ String toString() {
 
 
 class OpenDeckForEditCancelled implements OpenDeckForEditResult {
-  const OpenDeckForEditCancelled({required this.reason});
+  const OpenDeckForEditCancelled();
   
 
- final  String reason;
 
-/// Create a copy of OpenDeckForEditResult
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$OpenDeckForEditCancelledCopyWith<OpenDeckForEditCancelled> get copyWith => _$OpenDeckForEditCancelledCopyWithImpl<OpenDeckForEditCancelled>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditCancelled&&(identical(other.reason, reason) || other.reason == reason));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditCancelled);
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,reason);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'OpenDeckForEditResult.cancelled(reason: $reason)';
+    return 'OpenDeckForEditResult.cancelled()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $OpenDeckForEditCancelledCopyWith<$Res> implements $OpenDeckForEditResultCopyWith<$Res> {
-  factory $OpenDeckForEditCancelledCopyWith(OpenDeckForEditCancelled value, $Res Function(OpenDeckForEditCancelled) _then) = _$OpenDeckForEditCancelledCopyWithImpl;
-@useResult
-$Res call({
- String reason
-});
 
 
-
-
-}
-/// @nodoc
-class _$OpenDeckForEditCancelledCopyWithImpl<$Res>
-    implements $OpenDeckForEditCancelledCopyWith<$Res> {
-  _$OpenDeckForEditCancelledCopyWithImpl(this._self, this._then);
-
-  final OpenDeckForEditCancelled _self;
-  final $Res Function(OpenDeckForEditCancelled) _then;
-
-/// Create a copy of OpenDeckForEditResult
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? reason = null,}) {
-  return _then(OpenDeckForEditCancelled(
-reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
 
 // dart format on

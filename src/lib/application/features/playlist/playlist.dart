@@ -40,6 +40,7 @@ extension PlaylistHandlers on Mediator {
       () => ImportDecksToPlaylistHandler(
         playlistRepo: getIt<IPlaylistRepository>(),
         deckPicker: getIt<IDeckPicker>(),
+        notifier: getIt<INotifier>(),
       ),
     );
 

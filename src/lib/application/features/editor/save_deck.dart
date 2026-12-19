@@ -27,6 +27,7 @@ final class SaveDeckHandler({
   required final IEditorController editorController,
   required final IDeckPicker deckPicker,
   required final IDeckRepository deckRepository,
+  required final INotifier notifier,
   required final Logger logger,
 }) implements IRequestHandler<SaveDeckRequest, SaveDeckResult> {
   @override
@@ -46,13 +47,13 @@ final class SaveDeckHandler({
     }
 
     try {
-      deckRepository.save(
-        request.toSave.copyWith(filePath: toSaveUri.toFilePath()),
-      );
+      final path = toSaveUri.toFilePath();
+      deckRepository.save(request.toSave.copyWith(filePath: path));
 
       // WARNING: should use `EditorSession` instead
-      editorController.notifySaved(toSaveUri.toFilePath());
+      editorController.notifySaved(path);
 
+      notifier.snack('saved at $path', NotificationLevel.success);
       return SaveDeckResult.success();
     } catch (e) {
       return SaveDeckResult.cancelled();

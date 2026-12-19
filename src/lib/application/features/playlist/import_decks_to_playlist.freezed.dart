@@ -151,11 +151,11 @@ return cancelled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function( String reason)?  cancelled,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ImportDecksToPlaylistSuccess() when success != null:
 return success();case ImportDecksToPlaylistCancelled() when cancelled != null:
-return cancelled(_that.reason);case _:
+return cancelled();case _:
   return orElse();
 
 }
@@ -173,11 +173,11 @@ return cancelled(_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function( String reason)  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function()  cancelled,}) {final _that = this;
 switch (_that) {
 case ImportDecksToPlaylistSuccess():
 return success();case ImportDecksToPlaylistCancelled():
-return cancelled(_that.reason);}
+return cancelled();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -191,11 +191,11 @@ return cancelled(_that.reason);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function( String reason)?  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function()?  cancelled,}) {final _that = this;
 switch (_that) {
 case ImportDecksToPlaylistSuccess() when success != null:
 return success();case ImportDecksToPlaylistCancelled() when cancelled != null:
-return cancelled(_that.reason);case _:
+return cancelled();case _:
   return null;
 
 }
@@ -239,68 +239,32 @@ String toString() {
 
 
 class ImportDecksToPlaylistCancelled implements ImportDecksToPlaylistResult {
-  const ImportDecksToPlaylistCancelled({required this.reason});
+  const ImportDecksToPlaylistCancelled();
   
 
- final  String reason;
 
-/// Create a copy of ImportDecksToPlaylistResult
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ImportDecksToPlaylistCancelledCopyWith<ImportDecksToPlaylistCancelled> get copyWith => _$ImportDecksToPlaylistCancelledCopyWithImpl<ImportDecksToPlaylistCancelled>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportDecksToPlaylistCancelled&&(identical(other.reason, reason) || other.reason == reason));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportDecksToPlaylistCancelled);
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,reason);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'ImportDecksToPlaylistResult.cancelled(reason: $reason)';
+    return 'ImportDecksToPlaylistResult.cancelled()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $ImportDecksToPlaylistCancelledCopyWith<$Res> implements $ImportDecksToPlaylistResultCopyWith<$Res> {
-  factory $ImportDecksToPlaylistCancelledCopyWith(ImportDecksToPlaylistCancelled value, $Res Function(ImportDecksToPlaylistCancelled) _then) = _$ImportDecksToPlaylistCancelledCopyWithImpl;
-@useResult
-$Res call({
- String reason
-});
 
 
-
-
-}
-/// @nodoc
-class _$ImportDecksToPlaylistCancelledCopyWithImpl<$Res>
-    implements $ImportDecksToPlaylistCancelledCopyWith<$Res> {
-  _$ImportDecksToPlaylistCancelledCopyWithImpl(this._self, this._then);
-
-  final ImportDecksToPlaylistCancelled _self;
-  final $Res Function(ImportDecksToPlaylistCancelled) _then;
-
-/// Create a copy of ImportDecksToPlaylistResult
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? reason = null,}) {
-  return _then(ImportDecksToPlaylistCancelled(
-reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
 
 // dart format on

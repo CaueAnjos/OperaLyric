@@ -24,8 +24,9 @@ extension EditorHandlers on Mediator {
       OpenDeckForEditHandler
     >(
       () => OpenDeckForEditHandler(
-        editorController: getIt<IEditorController>(),
         deckPicker: getIt<IDeckPicker>(),
+        editorController: getIt<IEditorController>(),
+        notifier: getIt<INotifier>(),
       ),
     );
 
@@ -66,6 +67,7 @@ extension EditorHandlers on Mediator {
         deckRepository: getIt<IDeckRepository>(),
         editorController: getIt<IEditorController>(),
         logger: getIt<Logger>(),
+        notifier: getIt<INotifier>(),
       ),
     );
   }

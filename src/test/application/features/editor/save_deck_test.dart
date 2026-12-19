@@ -12,11 +12,14 @@ final class MockDeckPicker extends Mock implements IDeckPicker;
 
 final class MockLogger extends Mock implements Logger;
 
+final class MockNotifier extends Mock implements INotifier;
+
 void main() {
   group('SelectDeckForEditHandler', () {
     late MockEditorController mockEditorController;
     late MockDeckPicker mockDeckPicker;
     late MockDeckRepository mockDeckRepository;
+    late MockNotifier mockNotifier;
     late SaveDeckHandler handler;
     late SaveDeckRequest request;
 
@@ -24,10 +27,15 @@ void main() {
       registerFallbackValue(
         const Deck(
           id: '8502e403-5fbe-4b5d-8fa6-ca4e69e907c0',
-          slides: [],
           filePath: '/home/user/my_deck.md',
         ),
       );
+
+      registerFallbackValue(NotificationLevel.info);
+
+      mockNotifier = MockNotifier();
+      when(() => mockNotifier.snack(any(), any()))
+          .thenAnswer((_) => Future.value());
 
       mockEditorController = MockEditorController();
       mockDeckPicker = MockDeckPicker();
@@ -43,6 +51,7 @@ void main() {
         deckPicker: mockDeckPicker,
         deckRepository: mockDeckRepository,
         logger: MockLogger(),
+        notifier: mockNotifier,
       );
 
       request = SaveDeckRequest(

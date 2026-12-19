@@ -7,14 +7,23 @@ final class MockPlayListRepository extends Mock implements IPlaylistRepository;
 
 final class MockDeckPicker extends Mock implements IDeckPicker;
 
+final class MockNotifier extends Mock implements INotifier;
+
 void main() {
   late ImportDecksToPlaylistRequest request;
   late ImportDecksToPlaylistHandler handler;
   late List<Deck> sampleDecks;
   late MockDeckPicker mockDeckPicker;
   late MockPlayListRepository mockRepo;
+  late MockNotifier mockNotifier;
 
   setUp(() {
+    registerFallbackValue(NotificationLevel.info);
+
+    mockNotifier = MockNotifier();
+    when(() => mockNotifier.snack(any(), any()))
+        .thenAnswer((_) => Future.value());
+
     sampleDecks = List.filled(
       10,
       const Deck(
@@ -35,6 +44,7 @@ void main() {
     handler = ImportDecksToPlaylistHandler(
       playlistRepo: mockRepo,
       deckPicker: mockDeckPicker,
+      notifier: mockNotifier,
     );
 
     request = ImportDecksToPlaylistRequest();

@@ -14,14 +14,14 @@ sealed class ImportDecksToPlaylistResult with _$ImportDecksToPlaylistResult {
   const factory ImportDecksToPlaylistResult.success() =
       ImportDecksToPlaylistSuccess;
 
-  const factory ImportDecksToPlaylistResult.cancelled({
-    required String reason,
-  }) = ImportDecksToPlaylistCancelled;
+  const factory ImportDecksToPlaylistResult.cancelled() =
+      ImportDecksToPlaylistCancelled;
 }
 
 final class ImportDecksToPlaylistHandler({
   required final IPlaylistRepository playlistRepo,
   required final IDeckPicker deckPicker,
+  required final INotifier notifier,
 }) implements
     IRequestHandler<ImportDecksToPlaylistRequest, ImportDecksToPlaylistResult> {
   @override
@@ -30,12 +30,12 @@ final class ImportDecksToPlaylistHandler({
   ) async {
     final toAdd = await deckPicker.pick();
     if (toAdd.isEmpty) {
-      return ImportDecksToPlaylistResult.cancelled(
-        reason: 'no decks were picked',
-      );
+      notifier.snack('No decks were picked', NotificationLevel.error);
+      return ImportDecksToPlaylistResult.cancelled();
     }
 
     await playlistRepo.addDecks(toAdd);
+    notifier.snack('Decks imported', NotificationLevel.success);
     return ImportDecksToPlaylistResult.success();
   }
 }

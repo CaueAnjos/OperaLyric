@@ -17,6 +17,7 @@ final class OperaApp extends StatelessWidget {
       ),
       child: BlocBuilder<ThemeBloc, ThemeMode>(
         builder: (context, themeMode) => MaterialApp(
+          scaffoldMessengerKey: GetIt.instance<INotifier>().snackbarKey,
           debugShowCheckedModeBanner: false,
           themeMode: themeMode,
           theme: ThemeData.from(
