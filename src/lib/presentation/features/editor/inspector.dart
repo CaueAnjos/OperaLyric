@@ -9,8 +9,9 @@ final class EditorInspector extends StatelessWidget {
 
   Future<void> _saveLongPressed(BuildContext context) async {
     final bloc = context.read<EditorBloc>();
+    final session = bloc.state;
     final editing = bloc.state?.editing;
-    if (editing == null) return;
+    if (session == null || editing == null) return;
 
     await showPopover(
       width: 160,
@@ -48,6 +49,42 @@ final class EditorInspector extends StatelessWidget {
             ListTile(
               textColor: ColorScheme.of(context).error,
               title: Text('Close'),
+              onLongPress: () async {
+                if (session.isDirty) {
+                  await showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Unsaved Changes'),
+                      content: const Text(
+                        'Closing without saving will cause you to lose your progress. Is this what you want to do?',
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () {
+                            bloc.add(EditorCloseSession(force: true));
+                            Navigator.pop(context);
+                          },
+                          child: const Text('Close anyway'),
+                        ),
+                        FilledButton(
+                          onPressed: () {
+                            bloc.add(EditorSaveChanges(toSave: editing));
+                            bloc.add(EditorCloseSession());
+                            Navigator.pop(context);
+                          },
+                          child: const Text('Save and Close'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                bloc.add(EditorCloseSession());
+                if (context.mounted) {
+                  Navigator.pop(context);
+                }
+              },
+
               onTap: () {
                 bloc.add(EditorCloseSession());
                 Navigator.pop(context);

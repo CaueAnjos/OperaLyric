@@ -16,29 +16,65 @@ T _$identity<T>(T value) => value;
 mixin _$CloseEditorSessionRequest {
 
 
+/// Create a copy of CloseEditorSessionRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CloseEditorSessionRequestCopyWith<CloseEditorSessionRequest> get copyWith => _$CloseEditorSessionRequestCopyWithImpl<CloseEditorSessionRequest>(this as CloseEditorSessionRequest, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CloseEditorSessionRequest);
+  final _this = this as CloseEditorSessionRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CloseEditorSessionRequest&&(identical(other.force, _this.force) || other.force == _this.force));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+  final _this = this as CloseEditorSessionRequest;
+  return Object.hash(runtimeType,_this.force);
+}
 
 @override
 String toString() {
-    return 'CloseEditorSessionRequest()';
+  final _this = this as CloseEditorSessionRequest;
+  return 'CloseEditorSessionRequest(force: ${_this.force})';
 }
 
 
 }
 
 /// @nodoc
-class $CloseEditorSessionRequestCopyWith<$Res>  {
-$CloseEditorSessionRequestCopyWith(CloseEditorSessionRequest _, $Res Function(CloseEditorSessionRequest) __);
+abstract mixin class $CloseEditorSessionRequestCopyWith<$Res>  {
+  factory $CloseEditorSessionRequestCopyWith(CloseEditorSessionRequest value, $Res Function(CloseEditorSessionRequest) _then) = _$CloseEditorSessionRequestCopyWithImpl;
+@useResult
+$Res call({
+ bool force
+});
+
+
+
+
+}
+/// @nodoc
+class _$CloseEditorSessionRequestCopyWithImpl<$Res>
+    implements $CloseEditorSessionRequestCopyWith<$Res> {
+  _$CloseEditorSessionRequestCopyWithImpl(this._self, this._then);
+
+  final CloseEditorSessionRequest _self;
+  final $Res Function(CloseEditorSessionRequest) _then;
+
+/// Create a copy of CloseEditorSessionRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? force = null,}) {
+  return _then(CloseEditorSessionRequest(
+force: null == force ? _self.force : force // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
 }
 
 

@@ -47,6 +47,7 @@ extension EditorHandlers on Mediator {
     >(
       () => CloseEditorSessionHandler(
         editorController: getIt<IEditorController>(),
+        notifier: getIt<INotifier>(),
       ),
     );
 
