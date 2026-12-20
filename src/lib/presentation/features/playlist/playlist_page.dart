@@ -9,7 +9,9 @@ final class PlaylistPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => GetIt.instance<PlaylistBloc>(),
+      create: (context) =>
+          GetIt.instance<PlaylistBloc>()
+            ..editorSession = context.read<EditorBloc>().state,
       child: Column(
         children: [
           PlaylistHeader(),

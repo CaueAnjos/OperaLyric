@@ -29,7 +29,7 @@ final class EditorRemoveSlide({required final Slide toRemove})
 final class EditorUpdateSlide({required final Slide toUpdate})
     extends EditorEvent;
 
-final class EditorOpenDeck() extends EditorEvent;
+final class EditorOpenDeck([final Deck? toOpen]) extends EditorEvent;
 
 final class EditorCreateNewDeck() extends EditorEvent;
 
@@ -126,7 +126,9 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
     });
 
     on<EditorOpenDeck>((event, emit) async {
-      final response = await mediator.send(OpenDeckForEditRequest(null));
+      final response = await mediator.send(
+        OpenDeckForEditRequest(state, event.toOpen),
+      );
 
       if (response case OpenDeckForEditSuccess success) {
         emit(success.session);

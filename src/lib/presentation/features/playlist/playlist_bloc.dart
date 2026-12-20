@@ -30,10 +30,11 @@ final class PlaylistClear extends PlaylistEvent;
 
 final class PlaylistPresent extends PlaylistEvent;
 
-final class PlaylistEdit({required final Deck toEdit}) extends PlaylistEvent;
-
 final class PlaylistBloc extends Bloc<PlaylistEvent, Playlist> {
   final Mediator mediator;
+
+  EditorSession? editorSession;
+
   PlaylistBloc({required this.mediator}) : super(Playlist(name: 'default')) {
     on<PlaylistAdd>((event, emit) async {
       emit(state.copyWith(list: [...state.list, event.toAdd]));
@@ -65,15 +66,6 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, Playlist> {
 
     on<PlaylistClear>((event, emit) async {
       final response = await mediator.send(ClearPlaylistRequest(state));
-      if (response case ClearPlaylistSuccess success) {
-        emit(success.playlist);
-      }
-    });
-
-    on<PlaylistEdit>((event, emit) async {
-      final response = await mediator.send(
-        SelectDeckForEditRequest(null, toEdit: event.toEdit),
-      );
       if (response case ClearPlaylistSuccess success) {
         emit(success.playlist);
       }

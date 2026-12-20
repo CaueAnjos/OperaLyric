@@ -8,22 +8,13 @@ final class PlaylistView extends StatelessWidget {
 
   Widget _itemBuilder(BuildContext context, int i, List<Deck> playlist) {
     final deck = playlist[i];
-
-    return PlaylistTile(
-      index: i,
+    return BlocBuilder<EditorBloc, EditorSession?>(
       key: ValueKey(deck.id),
-      title: deck.name,
-      subtitle: deck.filePath!,
-      present: false,
-      edit: false,
-      onPresent: () {
-        context.read<PlaylistBloc>().add(PlaylistPresent());
-      },
-      onEdit: () {
-        context.read<PlaylistBloc>().add(PlaylistEdit(toEdit: deck));
-      },
-      onRemove: () {
-        context.read<PlaylistBloc>().add(PlaylistRemove(toRemove: deck));
+      buildWhen: (previous, current) => previous?.editing != current?.editing,
+      builder: (context, session) {
+        final isEditingThis = session?.editing.filePath == deck.filePath;
+        final tileDeck = isEditingThis ? session!.editing : deck;
+        return PlaylistTile(index: i, deck: tileDeck, isEditing: isEditingThis);
       },
     );
   }
