@@ -11,7 +11,7 @@ final class SlideEditor extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<EditorBloc, EditorSession?>(
       buildWhen: (previous, current) =>
-          previous?.selected?.id != current?.selected?.id,
+          previous?.selected.id != current?.selected.id,
       builder: (context, session) => session?.selected != null
           ? SizedBox(
               height: 600,
@@ -47,6 +47,4 @@ final class SlideEditor extends StatelessWidget {
             ),
     );
   }
-
-  void _showEditOptions(BuildContext context, EditorSession session) {}
 }

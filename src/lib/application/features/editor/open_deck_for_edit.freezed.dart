@@ -27,20 +27,20 @@ $OpenDeckForEditRequestCopyWith<OpenDeckForEditRequest> get copyWith => _$OpenDe
 @override
 bool operator ==(Object other) {
   final _this = this as OpenDeckForEditRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditRequest&&(identical(other.deck, _this.deck) || other.deck == _this.deck));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditRequest&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.deck, _this.deck) || other.deck == _this.deck));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OpenDeckForEditRequest;
-  return Object.hash(runtimeType,_this.deck);
+  return Object.hash(runtimeType,_this.session,_this.deck);
 }
 
 @override
 String toString() {
   final _this = this as OpenDeckForEditRequest;
-  return 'OpenDeckForEditRequest(deck: ${_this.deck})';
+  return 'OpenDeckForEditRequest(session: ${_this.session}, deck: ${_this.deck})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $OpenDeckForEditRequestCopyWith<$Res>  {
   factory $OpenDeckForEditRequestCopyWith(OpenDeckForEditRequest value, $Res Function(OpenDeckForEditRequest) _then) = _$OpenDeckForEditRequestCopyWithImpl;
 @useResult
 $Res call({
- Deck? deck
+ EditorSession? session, Deck? deck
 });
 
 
-$DeckCopyWith<$Res>? get deck;
+$EditorSessionCopyWith<$Res>? get session;$DeckCopyWith<$Res>? get deck;
 
 }
 /// @nodoc
@@ -68,13 +68,26 @@ class _$OpenDeckForEditRequestCopyWithImpl<$Res>
 
 /// Create a copy of OpenDeckForEditRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? deck = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = freezed,Object? deck = freezed,}) {
   return _then(OpenDeckForEditRequest(
-deck: freezed == deck ? _self.deck : deck // ignore: cast_nullable_to_non_nullable
+freezed == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession?,freezed == deck ? _self.deck : deck // ignore: cast_nullable_to_non_nullable
 as Deck?,
   ));
 }
 /// Create a copy of OpenDeckForEditRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res>? get session {
+    if (_self.session == null) {
+    return null;
+  }
+
+  return $EditorSessionCopyWith<$Res>(_self.session!, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}/// Create a copy of OpenDeckForEditRequest
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -202,11 +215,11 @@ return cancelled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Deck editing)?  unsavedChanges,TResult Function()?  success,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unsavedChanges,TResult Function( EditorSession session)?  success,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case OpenDeckForEditUnsavedChanges() when unsavedChanges != null:
-return unsavedChanges(_that.editing);case OpenDeckForEditSuccess() when success != null:
-return success();case OpenDeckForEditCancelled() when cancelled != null:
+return unsavedChanges();case OpenDeckForEditSuccess() when success != null:
+return success(_that.session);case OpenDeckForEditCancelled() when cancelled != null:
 return cancelled();case _:
   return orElse();
 
@@ -225,11 +238,11 @@ return cancelled();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Deck editing)  unsavedChanges,required TResult Function()  success,required TResult Function()  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unsavedChanges,required TResult Function( EditorSession session)  success,required TResult Function()  cancelled,}) {final _that = this;
 switch (_that) {
 case OpenDeckForEditUnsavedChanges():
-return unsavedChanges(_that.editing);case OpenDeckForEditSuccess():
-return success();case OpenDeckForEditCancelled():
+return unsavedChanges();case OpenDeckForEditSuccess():
+return success(_that.session);case OpenDeckForEditCancelled():
 return cancelled();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -244,11 +257,11 @@ return cancelled();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Deck editing)?  unsavedChanges,TResult? Function()?  success,TResult? Function()?  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unsavedChanges,TResult? Function( EditorSession session)?  success,TResult? Function()?  cancelled,}) {final _that = this;
 switch (_that) {
 case OpenDeckForEditUnsavedChanges() when unsavedChanges != null:
-return unsavedChanges(_that.editing);case OpenDeckForEditSuccess() when success != null:
-return success();case OpenDeckForEditCancelled() when cancelled != null:
+return unsavedChanges();case OpenDeckForEditSuccess() when success != null:
+return success(_that.session);case OpenDeckForEditCancelled() when cancelled != null:
 return cancelled();case _:
   return null;
 
@@ -261,84 +274,7 @@ return cancelled();case _:
 
 
 class OpenDeckForEditUnsavedChanges implements OpenDeckForEditResult {
-  const OpenDeckForEditUnsavedChanges({required this.editing});
-  
-
- final  Deck editing;
-
-/// Create a copy of OpenDeckForEditResult
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$OpenDeckForEditUnsavedChangesCopyWith<OpenDeckForEditUnsavedChanges> get copyWith => _$OpenDeckForEditUnsavedChangesCopyWithImpl<OpenDeckForEditUnsavedChanges>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditUnsavedChanges&&(identical(other.editing, editing) || other.editing == editing));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,editing);
-}
-
-@override
-String toString() {
-    return 'OpenDeckForEditResult.unsavedChanges(editing: $editing)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $OpenDeckForEditUnsavedChangesCopyWith<$Res> implements $OpenDeckForEditResultCopyWith<$Res> {
-  factory $OpenDeckForEditUnsavedChangesCopyWith(OpenDeckForEditUnsavedChanges value, $Res Function(OpenDeckForEditUnsavedChanges) _then) = _$OpenDeckForEditUnsavedChangesCopyWithImpl;
-@useResult
-$Res call({
- Deck editing
-});
-
-
-$DeckCopyWith<$Res> get editing;
-
-}
-/// @nodoc
-class _$OpenDeckForEditUnsavedChangesCopyWithImpl<$Res>
-    implements $OpenDeckForEditUnsavedChangesCopyWith<$Res> {
-  _$OpenDeckForEditUnsavedChangesCopyWithImpl(this._self, this._then);
-
-  final OpenDeckForEditUnsavedChanges _self;
-  final $Res Function(OpenDeckForEditUnsavedChanges) _then;
-
-/// Create a copy of OpenDeckForEditResult
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? editing = null,}) {
-  return _then(OpenDeckForEditUnsavedChanges(
-editing: null == editing ? _self.editing : editing // ignore: cast_nullable_to_non_nullable
-as Deck,
-  ));
-}
-
-/// Create a copy of OpenDeckForEditResult
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DeckCopyWith<$Res> get editing {
-  
-  return $DeckCopyWith<$Res>(_self.editing, (value) {
-    return _then(_self.copyWith(editing: value));
-  });
-}
-}
-
-/// @nodoc
-
-
-class OpenDeckForEditSuccess implements OpenDeckForEditResult {
-  const OpenDeckForEditSuccess();
+  const OpenDeckForEditUnsavedChanges();
   
 
 
@@ -348,7 +284,7 @@ class OpenDeckForEditSuccess implements OpenDeckForEditResult {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditUnsavedChanges);
 }
 
 
@@ -357,7 +293,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'OpenDeckForEditResult.success()';
+    return 'OpenDeckForEditResult.unsavedChanges()';
 }
 
 
@@ -365,6 +301,83 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class OpenDeckForEditSuccess implements OpenDeckForEditResult {
+  const OpenDeckForEditSuccess(this.session);
+  
+
+ final  EditorSession session;
+
+/// Create a copy of OpenDeckForEditResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OpenDeckForEditSuccessCopyWith<OpenDeckForEditSuccess> get copyWith => _$OpenDeckForEditSuccessCopyWithImpl<OpenDeckForEditSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenDeckForEditSuccess&&(identical(other.session, session) || other.session == session));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,session);
+}
+
+@override
+String toString() {
+    return 'OpenDeckForEditResult.success(session: $session)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OpenDeckForEditSuccessCopyWith<$Res> implements $OpenDeckForEditResultCopyWith<$Res> {
+  factory $OpenDeckForEditSuccessCopyWith(OpenDeckForEditSuccess value, $Res Function(OpenDeckForEditSuccess) _then) = _$OpenDeckForEditSuccessCopyWithImpl;
+@useResult
+$Res call({
+ EditorSession session
+});
+
+
+$EditorSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$OpenDeckForEditSuccessCopyWithImpl<$Res>
+    implements $OpenDeckForEditSuccessCopyWith<$Res> {
+  _$OpenDeckForEditSuccessCopyWithImpl(this._self, this._then);
+
+  final OpenDeckForEditSuccess _self;
+  final $Res Function(OpenDeckForEditSuccess) _then;
+
+/// Create a copy of OpenDeckForEditResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
+  return _then(OpenDeckForEditSuccess(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,
+  ));
+}
+
+/// Create a copy of OpenDeckForEditResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
+}
 
 /// @nodoc
 

@@ -1,22 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:logger/logger.dart';
 import 'package:mediatr/mediatr.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 import 'package:uuid/v4.dart';
 
-part 'editor_bloc.freezed.dart';
-
-@freezed
-final class EditorSession({
-  required final Deck editing,
-  required final Slide? selected,
-  required final bool isDirty,
-}) with _$EditorSession;
-
 sealed class EditorEvent;
-
-final class _EditorSubscribe extends EditorEvent;
 
 final class EditorSelectSlide({required final Slide selected})
     extends EditorEvent;
@@ -47,25 +36,13 @@ final class EditorCreateNewDeck() extends EditorEvent;
 final class EditorMoveSlide({required final int from, required final int to})
     extends EditorEvent;
 
-final class EditorBloc({
-  required final IEditorController editorController,
-  required final Mediator mediator,
-}) extends Bloc<EditorEvent, EditorSession?> {
+final class EditorBloc({required final Mediator mediator, final Logger? logger})
+    extends Bloc<EditorEvent, EditorSession?> {
   this : super(null) {
-    on<_EditorSubscribe>(
-      (event, emit) => emit.forEach(
-        editorController.watch(),
-        onData: (deck) => deck == null
-            ? null
-            : EditorSession(
-                editing: deck,
-                selected: editorController.selected,
-                isDirty: editorController.isDirty,
-              ),
-      ),
-    );
-
     on<EditorAddSlide>((event, emit) {
+      final session = state;
+      if (session == null) return;
+
       final toAdd =
           event.toAdd ??
           Slide(
@@ -76,47 +53,108 @@ final class EditorBloc({
             theme: event.reference?.theme ?? SlideTheme.midnight,
           );
 
-      editorController.addSlide(toAdd, at: event.at);
+      emit(
+        session.copyWith.editing(
+          slides: [...session.editing.slides]..insert(event.at, toAdd),
+        ),
+      );
     });
 
-    on<EditorRemoveSlide>(
-      (event, emit) async => await mediator.send(
-        RemoveSlideFromEditRequest(toRemove: event.toRemove),
-      ),
-    );
+    on<EditorUpdateSlide>((event, emit) {
+      final session = state;
+      if (session == null) return;
 
-    on<EditorUpdateSlide>(
-      (event, emit) => editorController.updateSlide(event.toUpdate),
-    );
+      emit(
+        session.copyWith.editing(
+          slides: [
+            ...session.editing.slides.map(
+              (s) => s.id == event.toUpdate.id ? event.toUpdate : s,
+            ),
+          ],
+        ),
+      );
+    });
 
-    on<EditorMoveSlide>(
-      (event, emit) =>
-          editorController.moveSlide(from: event.from, to: event.to),
-    );
+    on<EditorMoveSlide>((event, emit) {
+      final session = state;
+      if (session == null) return;
 
-    on<EditorSelectSlide>(
-      (event, emit) => editorController.selected = event.selected,
-    );
+      final newSlides = [...session.editing.slides];
+      final moved = newSlides.removeAt(event.from);
+      newSlides.insert(event.to, moved);
 
-    on<EditorOpenDeck>(
-      (event, emit) async => await mediator.send(OpenDeckForEditRequest()),
-    );
+      emit(session.copyWith.editing(slides: newSlides));
+    });
 
-    on<EditorCreateNewDeck>(
-      (event, emit) async => await mediator.send(CreateNewDeckRequest()),
-    );
+    on<EditorSelectSlide>((event, emit) {
+      final newSelectedIndex =
+          state?.editing.slides.indexOf(event.selected) ?? -1;
 
-    on<EditorSaveChanges>(
-      (event, emit) async => await mediator.send(
-        SaveDeckRequest(toSave: event.toSave, shouldSelect: event.shouldSelect),
-      ),
-    );
+      if (newSelectedIndex < 0) {
+        logger?.w(
+          '[EditorBloc:EditorSelectSlide]: An attempt was made to select a slide that is not part of the session.',
+        );
+      }
 
-    on<EditorCloseSession>(
-      (event, emit) async =>
-          await mediator.send(CloseEditorSessionRequest(force: event.force)),
-    );
+      emit(
+        state?.copyWith(
+          selectedIndex: newSelectedIndex < 0 ? 0 : newSelectedIndex,
+        ),
+      );
+    });
 
-    add(_EditorSubscribe());
+    on<EditorRemoveSlide>((event, emit) async {
+      final session = state;
+      if (session == null) return;
+
+      final response = await mediator.send(
+        RemoveSlideFromEditRequest(session, toRemove: event.toRemove),
+      );
+
+      if (response case RemoveSlideFromEditSuccess success) {
+        emit(success.session);
+      }
+    });
+
+    on<EditorOpenDeck>((event, emit) async {
+      final response = await mediator.send(OpenDeckForEditRequest(null));
+
+      if (response case OpenDeckForEditSuccess success) {
+        emit(success.session);
+      }
+    });
+
+    on<EditorCreateNewDeck>((event, emit) async {
+      final session = state;
+      if (session == null) return;
+
+      final response = await mediator.send(CreateNewDeckRequest(session));
+
+      if (response case CreateNewDeckSuccess success) {
+        emit(success.session);
+      }
+    });
+
+    on<EditorSaveChanges>((event, emit) async {
+      final session = state;
+      if (session == null) return;
+
+      final response = await mediator.send(SaveDeckRequest(session));
+
+      if (response case SaveDeckSuccess success) {
+        emit(success.session);
+      }
+    });
+
+    on<EditorCloseSession>((event, emit) async {
+      final session = state;
+      if (session == null) return;
+
+      final response = await mediator.send(CloseEditorSessionRequest(session));
+
+      if (response is CloseEditorSessionSuccess) {
+        emit(null);
+      }
+    });
   }
 }

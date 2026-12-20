@@ -6,47 +6,53 @@ import 'package:mediatr/mediatr.dart';
 part 'open_deck_for_edit.freezed.dart';
 
 @freezed
-final class OpenDeckForEditRequest({final Deck? deck})
-    with _$OpenDeckForEditRequest
-    implements IRequest<OpenDeckForEditResult>;
+final class OpenDeckForEditRequest(
+  final EditorSession? session, [
+  final Deck? deck,
+]) with _$OpenDeckForEditRequest implements IRequest<OpenDeckForEditResult>;
 
 @freezed
 sealed class OpenDeckForEditResult with _$OpenDeckForEditResult {
-  const factory OpenDeckForEditResult.unsavedChanges({required Deck editing}) =
+  const factory OpenDeckForEditResult.unsavedChanges() =
       OpenDeckForEditUnsavedChanges;
 
-  const factory OpenDeckForEditResult.success() = OpenDeckForEditSuccess;
+  const factory OpenDeckForEditResult.success(EditorSession session) =
+      OpenDeckForEditSuccess;
 
   const factory OpenDeckForEditResult.cancelled() = OpenDeckForEditCancelled;
 }
 
 final class OpenDeckForEditHandler({
-  required final IEditorController editorController,
   required final IDeckPicker deckPicker,
-  required final INotifier notifier,
+  final INotifier? notifier,
 }) extends IRequestHandler<OpenDeckForEditRequest, OpenDeckForEditResult> {
   Future<Deck?> _pickOrUseDeck(OpenDeckForEditRequest request) async {
-    return request.deck ?? await deckPicker.pickOne();
+    final deck = request.deck ?? await deckPicker.pickOne();
+
+    if (deck == null) {
+      notifier?.snack('no deck was picked or parsed', NotificationLevel.error);
+    }
+
+    return deck;
   }
 
   @override
   Future<OpenDeckForEditResult> call(OpenDeckForEditRequest request) async {
-    if (editorController.haveUnsavedChanges) {
-      notifier.snack('editor have unsaved changes', NotificationLevel.error);
+    final session = request.session;
+    if (session == null) {
+      final deck = await _pickOrUseDeck(request);
+      if (deck == null) return OpenDeckForEditResult.cancelled();
+      return OpenDeckForEditResult.success(EditorSession(editing: deck));
+    }
 
-      return OpenDeckForEditResult.unsavedChanges(
-        editing: editorController.currentlyEditing!,
-      );
+    if (session.isDirty) {
+      notifier?.snack('editor have unsaved changes', NotificationLevel.error);
+      return OpenDeckForEditResult.unsavedChanges();
     }
 
     final deck = await _pickOrUseDeck(request);
-    if (deck == null) {
-      notifier.snack('no deck was picked or parsed', NotificationLevel.error);
+    if (deck == null) return OpenDeckForEditResult.cancelled();
 
-      return OpenDeckForEditResult.cancelled();
-    }
-
-    editorController.currentlyEditing = deck;
-    return OpenDeckForEditResult.success();
+    return OpenDeckForEditResult.success(session.copyWith(editing: deck));
   }
 }

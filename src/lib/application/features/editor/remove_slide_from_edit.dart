@@ -6,33 +6,36 @@ import 'package:mediatr/mediatr.dart';
 part 'remove_slide_from_edit.freezed.dart';
 
 @freezed
-final class RemoveSlideFromEditRequest({required final Slide toRemove})
-    with _$RemoveSlideFromEditRequest
+final class RemoveSlideFromEditRequest(
+  final EditorSession session, {
+  final PresentationSession? presentationSession,
+  required final Slide toRemove,
+}) with _$RemoveSlideFromEditRequest
     implements IRequest<RemoveSlideFromEditResult>;
 
 @freezed
 sealed class RemoveSlideFromEditResult with _$RemoveSlideFromEditResult {
-  const factory RemoveSlideFromEditResult.success() =
+  const factory RemoveSlideFromEditResult.success(EditorSession session) =
       RemoveSlideFromEditSuccess;
+
+  const factory RemoveSlideFromEditResult.cancelled() =
+      RemoveSlideFromEditCancelled;
 
   const factory RemoveSlideFromEditResult.beingPresented() =
       RemoveSlideFromEditBeingPresented;
 }
 
-final class RemoveSlideFromEditHandler({
-  required final IEditorController editorController,
-  required final IPresentationController presentationController,
-}) implements
-    IRequestHandler<RemoveSlideFromEditRequest, RemoveSlideFromEditResult> {
-  Slide? _newSelection(Slide toRemove) {
-    final index = editorController.currentlyEditing?.slides.indexOf(toRemove);
-    final slides = editorController.currentlyEditing?.slides;
-    if (slides == null || index == null) return null;
+final class RemoveSlideFromEditHandler({final INotifier? notifier})
+    implements
+        IRequestHandler<RemoveSlideFromEditRequest, RemoveSlideFromEditResult> {
+  int? _newSelection(EditorSession session, Slide toRemove) {
+    final slides = session.editing.slides;
+    final index = slides.indexOf(toRemove);
 
     return switch (index) {
-      > 0 => slides[index - 1],
-      0 => slides.length > 1 ? slides[1] : null,
-      _ => null,
+      > 0 => index - 1,
+      0 => slides.length > 1 ? 0 : null,
+      _ => 0,
     };
   }
 
@@ -40,16 +43,27 @@ final class RemoveSlideFromEditHandler({
   Future<RemoveSlideFromEditResult> call(
     RemoveSlideFromEditRequest request,
   ) async {
-    if (presentationController.currentSlide?.id == request.toRemove.id) {
+    if (request.presentationSession?.current == request.toRemove) {
+      notifier?.snack('This slide is currently being presented');
       return RemoveSlideFromEditResult.beingPresented();
     }
 
-    if (request.toRemove.id == editorController.selected?.id) {
-      editorController.selected = _newSelection(request.toRemove);
+    if (request.toRemove == request.session.selected) {
+      final newSelectedIndex = _newSelection(request.session, request.toRemove);
+      if (newSelectedIndex == null) {
+        notifier?.snack("Deck can't be empty. Try force closing.");
+        return RemoveSlideFromEditResult.cancelled();
+      }
+
+      request = request.copyWith.session(selectedIndex: newSelectedIndex);
     }
 
-    editorController.removeSlide(request.toRemove);
-
-    return RemoveSlideFromEditResult.success();
+    return RemoveSlideFromEditResult.success(
+      request.session.copyWith.editing(
+        slides: [
+          ...request.session.editing.slides.where((s) => s != request.toRemove),
+        ],
+      ),
+    );
   }
 }

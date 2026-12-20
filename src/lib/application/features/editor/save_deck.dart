@@ -7,35 +7,38 @@ import 'package:mediatr/mediatr.dart';
 part 'save_deck.freezed.dart';
 
 @freezed
-final class SaveDeckRequest({
-  required final Deck toSave,
+final class SaveDeckRequest(
+  final EditorSession session, {
   final String? path,
   final bool shouldSelect = false,
 }) with _$SaveDeckRequest implements IRequest<SaveDeckResult>;
 
 @freezed
 sealed class SaveDeckResult with _$SaveDeckResult {
-  const factory SaveDeckResult.success() = SaveDeckSuccess;
+  const factory SaveDeckResult.success(EditorSession session) = SaveDeckSuccess;
 
   const factory SaveDeckResult.wrongPathFormat(String actualFormat) =
       SaveDeckWrongPathFormat;
 
   const factory SaveDeckResult.cancelled() = SaveDeckCancelled;
+
+  const factory SaveDeckResult.couldNotSave() = SaveDeckCouldNotSave;
 }
 
 final class SaveDeckHandler({
-  required final IEditorController editorController,
   required final IDeckPicker deckPicker,
   required final IDeckRepository deckRepository,
-  required final INotifier notifier,
-  required final Logger logger,
+  final Logger? logger,
+  final INotifier? notifier,
 }) implements IRequestHandler<SaveDeckRequest, SaveDeckResult> {
   @override
   Future<SaveDeckResult> call(SaveDeckRequest request) async {
-    Uri? toSaveUri = Uri.file(request.toSave.filePath ?? request.path ?? '');
+    final toSave = request.session.editing;
+
+    Uri? toSaveUri = Uri.file(toSave.filePath ?? request.path ?? '');
 
     if (request.shouldSelect || toSaveUri.toFilePath().isEmpty) {
-      toSaveUri = await deckPicker.pickSaveLocation(request.toSave);
+      toSaveUri = await deckPicker.pickSaveLocation(toSave);
     }
 
     if (toSaveUri == null) {
@@ -48,15 +51,21 @@ final class SaveDeckHandler({
 
     try {
       final path = toSaveUri.toFilePath();
-      deckRepository.save(request.toSave.copyWith(filePath: path));
+      deckRepository.save(toSave.copyWith(filePath: path));
 
-      // WARNING: should use `EditorSession` instead
-      editorController.notifySaved(path);
-
-      notifier.snack('saved at $path', NotificationLevel.success);
-      return SaveDeckResult.success();
+      notifier?.snack('saved at $path', NotificationLevel.success);
+      return SaveDeckResult.success(request.session.copyWith(isDirty: false));
     } catch (e) {
-      return SaveDeckResult.cancelled();
+      notifier?.snack(
+        'Sorry, but I could not save. Try changing save path.',
+        NotificationLevel.error,
+      );
+
+      logger?.e(
+        '[SaveDeckHandler]: could not save file with this exception:'
+        '$e',
+      );
+      return SaveDeckResult.couldNotSave();
     }
   }
 }

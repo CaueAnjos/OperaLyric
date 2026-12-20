@@ -27,20 +27,20 @@ $CloseEditorSessionRequestCopyWith<CloseEditorSessionRequest> get copyWith => _$
 @override
 bool operator ==(Object other) {
   final _this = this as CloseEditorSessionRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CloseEditorSessionRequest&&(identical(other.force, _this.force) || other.force == _this.force));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CloseEditorSessionRequest&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.force, _this.force) || other.force == _this.force));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CloseEditorSessionRequest;
-  return Object.hash(runtimeType,_this.force);
+  return Object.hash(runtimeType,_this.session,_this.force);
 }
 
 @override
 String toString() {
   final _this = this as CloseEditorSessionRequest;
-  return 'CloseEditorSessionRequest(force: ${_this.force})';
+  return 'CloseEditorSessionRequest(session: ${_this.session}, force: ${_this.force})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $CloseEditorSessionRequestCopyWith<$Res>  {
   factory $CloseEditorSessionRequestCopyWith(CloseEditorSessionRequest value, $Res Function(CloseEditorSessionRequest) _then) = _$CloseEditorSessionRequestCopyWithImpl;
 @useResult
 $Res call({
- bool force
+ EditorSession session, bool force
 });
 
 
-
+$EditorSessionCopyWith<$Res> get session;
 
 }
 /// @nodoc
@@ -68,13 +68,23 @@ class _$CloseEditorSessionRequestCopyWithImpl<$Res>
 
 /// Create a copy of CloseEditorSessionRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? force = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = null,Object? force = null,}) {
   return _then(CloseEditorSessionRequest(
-force: null == force ? _self.force : force // ignore: cast_nullable_to_non_nullable
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,force: null == force ? _self.force : force // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
-
+/// Create a copy of CloseEditorSessionRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
 }
 
 
@@ -187,11 +197,11 @@ return unsavedChanges(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function( Deck editing)?  unsavedChanges,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function()?  unsavedChanges,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CloseEditorSessionSuccess() when success != null:
 return success();case CloseEditorSessionUnsavedChanges() when unsavedChanges != null:
-return unsavedChanges(_that.editing);case _:
+return unsavedChanges();case _:
   return orElse();
 
 }
@@ -209,11 +219,11 @@ return unsavedChanges(_that.editing);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function( Deck editing)  unsavedChanges,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function()  unsavedChanges,}) {final _that = this;
 switch (_that) {
 case CloseEditorSessionSuccess():
 return success();case CloseEditorSessionUnsavedChanges():
-return unsavedChanges(_that.editing);}
+return unsavedChanges();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -227,11 +237,11 @@ return unsavedChanges(_that.editing);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function( Deck editing)?  unsavedChanges,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function()?  unsavedChanges,}) {final _that = this;
 switch (_that) {
 case CloseEditorSessionSuccess() when success != null:
 return success();case CloseEditorSessionUnsavedChanges() when unsavedChanges != null:
-return unsavedChanges(_that.editing);case _:
+return unsavedChanges();case _:
   return null;
 
 }
@@ -275,77 +285,32 @@ String toString() {
 
 
 class CloseEditorSessionUnsavedChanges implements CloseEditorSessionResult {
-  const CloseEditorSessionUnsavedChanges({required this.editing});
+  const CloseEditorSessionUnsavedChanges();
   
 
- final  Deck editing;
 
-/// Create a copy of CloseEditorSessionResult
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$CloseEditorSessionUnsavedChangesCopyWith<CloseEditorSessionUnsavedChanges> get copyWith => _$CloseEditorSessionUnsavedChangesCopyWithImpl<CloseEditorSessionUnsavedChanges>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CloseEditorSessionUnsavedChanges&&(identical(other.editing, editing) || other.editing == editing));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CloseEditorSessionUnsavedChanges);
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,editing);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'CloseEditorSessionResult.unsavedChanges(editing: $editing)';
+    return 'CloseEditorSessionResult.unsavedChanges()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $CloseEditorSessionUnsavedChangesCopyWith<$Res> implements $CloseEditorSessionResultCopyWith<$Res> {
-  factory $CloseEditorSessionUnsavedChangesCopyWith(CloseEditorSessionUnsavedChanges value, $Res Function(CloseEditorSessionUnsavedChanges) _then) = _$CloseEditorSessionUnsavedChangesCopyWithImpl;
-@useResult
-$Res call({
- Deck editing
-});
 
 
-$DeckCopyWith<$Res> get editing;
-
-}
-/// @nodoc
-class _$CloseEditorSessionUnsavedChangesCopyWithImpl<$Res>
-    implements $CloseEditorSessionUnsavedChangesCopyWith<$Res> {
-  _$CloseEditorSessionUnsavedChangesCopyWithImpl(this._self, this._then);
-
-  final CloseEditorSessionUnsavedChanges _self;
-  final $Res Function(CloseEditorSessionUnsavedChanges) _then;
-
-/// Create a copy of CloseEditorSessionResult
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? editing = null,}) {
-  return _then(CloseEditorSessionUnsavedChanges(
-editing: null == editing ? _self.editing : editing // ignore: cast_nullable_to_non_nullable
-as Deck,
-  ));
-}
-
-/// Create a copy of CloseEditorSessionResult
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DeckCopyWith<$Res> get editing {
-  
-  return $DeckCopyWith<$Res>(_self.editing, (value) {
-    return _then(_self.copyWith(editing: value));
-  });
-}
-}
 
 // dart format on

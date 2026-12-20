@@ -16,29 +16,74 @@ T _$identity<T>(T value) => value;
 mixin _$CreateNewDeckRequest {
 
 
+/// Create a copy of CreateNewDeckRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CreateNewDeckRequestCopyWith<CreateNewDeckRequest> get copyWith => _$CreateNewDeckRequestCopyWithImpl<CreateNewDeckRequest>(this as CreateNewDeckRequest, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewDeckRequest);
+  final _this = this as CreateNewDeckRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewDeckRequest&&(identical(other.session, _this.session) || other.session == _this.session));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+  final _this = this as CreateNewDeckRequest;
+  return Object.hash(runtimeType,_this.session);
+}
 
 @override
 String toString() {
-    return 'CreateNewDeckRequest()';
+  final _this = this as CreateNewDeckRequest;
+  return 'CreateNewDeckRequest(session: ${_this.session})';
 }
 
 
 }
 
 /// @nodoc
-class $CreateNewDeckRequestCopyWith<$Res>  {
-$CreateNewDeckRequestCopyWith(CreateNewDeckRequest _, $Res Function(CreateNewDeckRequest) __);
+abstract mixin class $CreateNewDeckRequestCopyWith<$Res>  {
+  factory $CreateNewDeckRequestCopyWith(CreateNewDeckRequest value, $Res Function(CreateNewDeckRequest) _then) = _$CreateNewDeckRequestCopyWithImpl;
+@useResult
+$Res call({
+ EditorSession session
+});
+
+
+$EditorSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$CreateNewDeckRequestCopyWithImpl<$Res>
+    implements $CreateNewDeckRequestCopyWith<$Res> {
+  _$CreateNewDeckRequestCopyWithImpl(this._self, this._then);
+
+  final CreateNewDeckRequest _self;
+  final $Res Function(CreateNewDeckRequest) _then;
+
+/// Create a copy of CreateNewDeckRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? session = null,}) {
+  return _then(CreateNewDeckRequest(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,
+  ));
+}
+/// Create a copy of CreateNewDeckRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
 }
 
 
@@ -151,11 +196,11 @@ return unsavedChanges(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function( Deck editing)?  unsavedChanges,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( EditorSession session)?  success,TResult Function()?  unsavedChanges,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CreateNewDeckSuccess() when success != null:
-return success();case CreateNewDeckUnsavedChanges() when unsavedChanges != null:
-return unsavedChanges(_that.editing);case _:
+return success(_that.session);case CreateNewDeckUnsavedChanges() when unsavedChanges != null:
+return unsavedChanges();case _:
   return orElse();
 
 }
@@ -173,11 +218,11 @@ return unsavedChanges(_that.editing);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function( Deck editing)  unsavedChanges,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( EditorSession session)  success,required TResult Function()  unsavedChanges,}) {final _that = this;
 switch (_that) {
 case CreateNewDeckSuccess():
-return success();case CreateNewDeckUnsavedChanges():
-return unsavedChanges(_that.editing);}
+return success(_that.session);case CreateNewDeckUnsavedChanges():
+return unsavedChanges();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -191,11 +236,11 @@ return unsavedChanges(_that.editing);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function( Deck editing)?  unsavedChanges,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( EditorSession session)?  success,TResult? Function()?  unsavedChanges,}) {final _that = this;
 switch (_that) {
 case CreateNewDeckSuccess() when success != null:
-return success();case CreateNewDeckUnsavedChanges() when unsavedChanges != null:
-return unsavedChanges(_that.editing);case _:
+return success(_that.session);case CreateNewDeckUnsavedChanges() when unsavedChanges != null:
+return unsavedChanges();case _:
   return null;
 
 }
@@ -207,7 +252,84 @@ return unsavedChanges(_that.editing);case _:
 
 
 class CreateNewDeckSuccess implements CreateNewDeckResult {
-  const CreateNewDeckSuccess();
+  const CreateNewDeckSuccess(this.session);
+  
+
+ final  EditorSession session;
+
+/// Create a copy of CreateNewDeckResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CreateNewDeckSuccessCopyWith<CreateNewDeckSuccess> get copyWith => _$CreateNewDeckSuccessCopyWithImpl<CreateNewDeckSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewDeckSuccess&&(identical(other.session, session) || other.session == session));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,session);
+}
+
+@override
+String toString() {
+    return 'CreateNewDeckResult.success(session: $session)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CreateNewDeckSuccessCopyWith<$Res> implements $CreateNewDeckResultCopyWith<$Res> {
+  factory $CreateNewDeckSuccessCopyWith(CreateNewDeckSuccess value, $Res Function(CreateNewDeckSuccess) _then) = _$CreateNewDeckSuccessCopyWithImpl;
+@useResult
+$Res call({
+ EditorSession session
+});
+
+
+$EditorSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$CreateNewDeckSuccessCopyWithImpl<$Res>
+    implements $CreateNewDeckSuccessCopyWith<$Res> {
+  _$CreateNewDeckSuccessCopyWithImpl(this._self, this._then);
+
+  final CreateNewDeckSuccess _self;
+  final $Res Function(CreateNewDeckSuccess) _then;
+
+/// Create a copy of CreateNewDeckResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
+  return _then(CreateNewDeckSuccess(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,
+  ));
+}
+
+/// Create a copy of CreateNewDeckResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class CreateNewDeckUnsavedChanges implements CreateNewDeckResult {
+  const CreateNewDeckUnsavedChanges();
   
 
 
@@ -217,7 +339,7 @@ class CreateNewDeckSuccess implements CreateNewDeckResult {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewDeckSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewDeckUnsavedChanges);
 }
 
 
@@ -226,7 +348,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'CreateNewDeckResult.success()';
+    return 'CreateNewDeckResult.unsavedChanges()';
 }
 
 
@@ -234,82 +356,5 @@ String toString() {
 
 
 
-
-/// @nodoc
-
-
-class CreateNewDeckUnsavedChanges implements CreateNewDeckResult {
-  const CreateNewDeckUnsavedChanges({required this.editing});
-  
-
- final  Deck editing;
-
-/// Create a copy of CreateNewDeckResult
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$CreateNewDeckUnsavedChangesCopyWith<CreateNewDeckUnsavedChanges> get copyWith => _$CreateNewDeckUnsavedChangesCopyWithImpl<CreateNewDeckUnsavedChanges>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewDeckUnsavedChanges&&(identical(other.editing, editing) || other.editing == editing));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,editing);
-}
-
-@override
-String toString() {
-    return 'CreateNewDeckResult.unsavedChanges(editing: $editing)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $CreateNewDeckUnsavedChangesCopyWith<$Res> implements $CreateNewDeckResultCopyWith<$Res> {
-  factory $CreateNewDeckUnsavedChangesCopyWith(CreateNewDeckUnsavedChanges value, $Res Function(CreateNewDeckUnsavedChanges) _then) = _$CreateNewDeckUnsavedChangesCopyWithImpl;
-@useResult
-$Res call({
- Deck editing
-});
-
-
-$DeckCopyWith<$Res> get editing;
-
-}
-/// @nodoc
-class _$CreateNewDeckUnsavedChangesCopyWithImpl<$Res>
-    implements $CreateNewDeckUnsavedChangesCopyWith<$Res> {
-  _$CreateNewDeckUnsavedChangesCopyWithImpl(this._self, this._then);
-
-  final CreateNewDeckUnsavedChanges _self;
-  final $Res Function(CreateNewDeckUnsavedChanges) _then;
-
-/// Create a copy of CreateNewDeckResult
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? editing = null,}) {
-  return _then(CreateNewDeckUnsavedChanges(
-editing: null == editing ? _self.editing : editing // ignore: cast_nullable_to_non_nullable
-as Deck,
-  ));
-}
-
-/// Create a copy of CreateNewDeckResult
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DeckCopyWith<$Res> get editing {
-  
-  return $DeckCopyWith<$Res>(_self.editing, (value) {
-    return _then(_self.copyWith(editing: value));
-  });
-}
-}
 
 // dart format on

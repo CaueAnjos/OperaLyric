@@ -27,20 +27,20 @@ $SaveDeckRequestCopyWith<SaveDeckRequest> get copyWith => _$SaveDeckRequestCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as SaveDeckRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckRequest&&(identical(other.toSave, _this.toSave) || other.toSave == _this.toSave)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.shouldSelect, _this.shouldSelect) || other.shouldSelect == _this.shouldSelect));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckRequest&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.shouldSelect, _this.shouldSelect) || other.shouldSelect == _this.shouldSelect));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SaveDeckRequest;
-  return Object.hash(runtimeType,_this.toSave,_this.path,_this.shouldSelect);
+  return Object.hash(runtimeType,_this.session,_this.path,_this.shouldSelect);
 }
 
 @override
 String toString() {
   final _this = this as SaveDeckRequest;
-  return 'SaveDeckRequest(toSave: ${_this.toSave}, path: ${_this.path}, shouldSelect: ${_this.shouldSelect})';
+  return 'SaveDeckRequest(session: ${_this.session}, path: ${_this.path}, shouldSelect: ${_this.shouldSelect})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $SaveDeckRequestCopyWith<$Res>  {
   factory $SaveDeckRequestCopyWith(SaveDeckRequest value, $Res Function(SaveDeckRequest) _then) = _$SaveDeckRequestCopyWithImpl;
 @useResult
 $Res call({
- Deck toSave, String? path, bool shouldSelect
+ EditorSession session, String? path, bool shouldSelect
 });
 
 
-$DeckCopyWith<$Res> get toSave;
+$EditorSessionCopyWith<$Res> get session;
 
 }
 /// @nodoc
@@ -68,10 +68,10 @@ class _$SaveDeckRequestCopyWithImpl<$Res>
 
 /// Create a copy of SaveDeckRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? toSave = null,Object? path = freezed,Object? shouldSelect = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = null,Object? path = freezed,Object? shouldSelect = null,}) {
   return _then(SaveDeckRequest(
-toSave: null == toSave ? _self.toSave : toSave // ignore: cast_nullable_to_non_nullable
-as Deck,path: freezed == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,path: freezed == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String?,shouldSelect: null == shouldSelect ? _self.shouldSelect : shouldSelect // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -80,10 +80,10 @@ as bool,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$DeckCopyWith<$Res> get toSave {
+$EditorSessionCopyWith<$Res> get session {
   
-  return $DeckCopyWith<$Res>(_self.toSave, (value) {
-    return _then(_self.copyWith(toSave: value));
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
   });
 }
 }
@@ -134,13 +134,14 @@ extension SaveDeckResultPatterns on SaveDeckResult {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SaveDeckSuccess value)?  success,TResult Function( SaveDeckWrongPathFormat value)?  wrongPathFormat,TResult Function( SaveDeckCancelled value)?  cancelled,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SaveDeckSuccess value)?  success,TResult Function( SaveDeckWrongPathFormat value)?  wrongPathFormat,TResult Function( SaveDeckCancelled value)?  cancelled,TResult Function( SaveDeckCouldNotSave value)?  couldNotSave,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case SaveDeckSuccess() when success != null:
 return success(_that);case SaveDeckWrongPathFormat() when wrongPathFormat != null:
 return wrongPathFormat(_that);case SaveDeckCancelled() when cancelled != null:
-return cancelled(_that);case _:
+return cancelled(_that);case SaveDeckCouldNotSave() when couldNotSave != null:
+return couldNotSave(_that);case _:
   return orElse();
 
 }
@@ -158,13 +159,14 @@ return cancelled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SaveDeckSuccess value)  success,required TResult Function( SaveDeckWrongPathFormat value)  wrongPathFormat,required TResult Function( SaveDeckCancelled value)  cancelled,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SaveDeckSuccess value)  success,required TResult Function( SaveDeckWrongPathFormat value)  wrongPathFormat,required TResult Function( SaveDeckCancelled value)  cancelled,required TResult Function( SaveDeckCouldNotSave value)  couldNotSave,}){
 final _that = this;
 switch (_that) {
 case SaveDeckSuccess():
 return success(_that);case SaveDeckWrongPathFormat():
 return wrongPathFormat(_that);case SaveDeckCancelled():
-return cancelled(_that);}
+return cancelled(_that);case SaveDeckCouldNotSave():
+return couldNotSave(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -178,13 +180,14 @@ return cancelled(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SaveDeckSuccess value)?  success,TResult? Function( SaveDeckWrongPathFormat value)?  wrongPathFormat,TResult? Function( SaveDeckCancelled value)?  cancelled,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SaveDeckSuccess value)?  success,TResult? Function( SaveDeckWrongPathFormat value)?  wrongPathFormat,TResult? Function( SaveDeckCancelled value)?  cancelled,TResult? Function( SaveDeckCouldNotSave value)?  couldNotSave,}){
 final _that = this;
 switch (_that) {
 case SaveDeckSuccess() when success != null:
 return success(_that);case SaveDeckWrongPathFormat() when wrongPathFormat != null:
 return wrongPathFormat(_that);case SaveDeckCancelled() when cancelled != null:
-return cancelled(_that);case _:
+return cancelled(_that);case SaveDeckCouldNotSave() when couldNotSave != null:
+return couldNotSave(_that);case _:
   return null;
 
 }
@@ -201,12 +204,13 @@ return cancelled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function( String actualFormat)?  wrongPathFormat,TResult Function()?  cancelled,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( EditorSession session)?  success,TResult Function( String actualFormat)?  wrongPathFormat,TResult Function()?  cancelled,TResult Function()?  couldNotSave,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SaveDeckSuccess() when success != null:
-return success();case SaveDeckWrongPathFormat() when wrongPathFormat != null:
+return success(_that.session);case SaveDeckWrongPathFormat() when wrongPathFormat != null:
 return wrongPathFormat(_that.actualFormat);case SaveDeckCancelled() when cancelled != null:
-return cancelled();case _:
+return cancelled();case SaveDeckCouldNotSave() when couldNotSave != null:
+return couldNotSave();case _:
   return orElse();
 
 }
@@ -224,12 +228,13 @@ return cancelled();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function( String actualFormat)  wrongPathFormat,required TResult Function()  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( EditorSession session)  success,required TResult Function( String actualFormat)  wrongPathFormat,required TResult Function()  cancelled,required TResult Function()  couldNotSave,}) {final _that = this;
 switch (_that) {
 case SaveDeckSuccess():
-return success();case SaveDeckWrongPathFormat():
+return success(_that.session);case SaveDeckWrongPathFormat():
 return wrongPathFormat(_that.actualFormat);case SaveDeckCancelled():
-return cancelled();}
+return cancelled();case SaveDeckCouldNotSave():
+return couldNotSave();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -243,12 +248,13 @@ return cancelled();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function( String actualFormat)?  wrongPathFormat,TResult? Function()?  cancelled,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( EditorSession session)?  success,TResult? Function( String actualFormat)?  wrongPathFormat,TResult? Function()?  cancelled,TResult? Function()?  couldNotSave,}) {final _that = this;
 switch (_that) {
 case SaveDeckSuccess() when success != null:
-return success();case SaveDeckWrongPathFormat() when wrongPathFormat != null:
+return success(_that.session);case SaveDeckWrongPathFormat() when wrongPathFormat != null:
 return wrongPathFormat(_that.actualFormat);case SaveDeckCancelled() when cancelled != null:
-return cancelled();case _:
+return cancelled();case SaveDeckCouldNotSave() when couldNotSave != null:
+return couldNotSave();case _:
   return null;
 
 }
@@ -260,33 +266,78 @@ return cancelled();case _:
 
 
 class SaveDeckSuccess implements SaveDeckResult {
-  const SaveDeckSuccess();
+  const SaveDeckSuccess(this.session);
   
 
+ final  EditorSession session;
 
-
+/// Create a copy of SaveDeckResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SaveDeckSuccessCopyWith<SaveDeckSuccess> get copyWith => _$SaveDeckSuccessCopyWithImpl<SaveDeckSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckSuccess&&(identical(other.session, session) || other.session == session));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,session);
+}
 
 @override
 String toString() {
-    return 'SaveDeckResult.success()';
+    return 'SaveDeckResult.success(session: $session)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $SaveDeckSuccessCopyWith<$Res> implements $SaveDeckResultCopyWith<$Res> {
+  factory $SaveDeckSuccessCopyWith(SaveDeckSuccess value, $Res Function(SaveDeckSuccess) _then) = _$SaveDeckSuccessCopyWithImpl;
+@useResult
+$Res call({
+ EditorSession session
+});
 
 
+$EditorSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$SaveDeckSuccessCopyWithImpl<$Res>
+    implements $SaveDeckSuccessCopyWith<$Res> {
+  _$SaveDeckSuccessCopyWithImpl(this._self, this._then);
+
+  final SaveDeckSuccess _self;
+  final $Res Function(SaveDeckSuccess) _then;
+
+/// Create a copy of SaveDeckResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
+  return _then(SaveDeckSuccess(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,
+  ));
+}
+
+/// Create a copy of SaveDeckResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
+}
 
 /// @nodoc
 
@@ -380,6 +431,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'SaveDeckResult.cancelled()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SaveDeckCouldNotSave implements SaveDeckResult {
+  const SaveDeckCouldNotSave();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckCouldNotSave);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SaveDeckResult.couldNotSave()';
 }
 
 

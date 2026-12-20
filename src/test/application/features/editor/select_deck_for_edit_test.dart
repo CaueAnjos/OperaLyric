@@ -3,65 +3,47 @@ import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-final class MockEditorController extends Mock implements IEditorController;
-
 void main() {
   group('SelectDeckForEditHandler', () {
-    late MockEditorController mockEditorController;
     late SelectDeckForEditHandler handler;
     late SelectDeckForEditRequest request;
 
-    setUp(() {
-      mockEditorController = MockEditorController();
+    const toEdit = Deck(
+      id: '8502e403-5fbe-4b5d-8fa6-ca4e69e907c0',
+      slides: [],
+      filePath: null,
+    );
 
-      handler = SelectDeckForEditHandler(
-        editorController: mockEditorController,
-      );
-      request = SelectDeckForEditRequest(
-        toEdit: const Deck(
-          id: '8502e403-5fbe-4b5d-8fa6-ca4e69e907c0',
-          slides: [],
-          filePath: null,
+    setUp(() {
+      handler = SelectDeckForEditHandler();
+      request = SelectDeckForEditRequest(null, toEdit: toEdit);
+    });
+
+    test('should select for edit', () async {
+      await expectLater(
+        handler.call(request),
+        completion(
+          isA<SelectDeckForEditSuccess>().having(
+            (r) => r.session.editing,
+            'editing',
+            equals(toEdit),
+          ),
         ),
       );
     });
 
-    test('should set the current editing if not editing', () async {
-      when(() => mockEditorController.haveUnsavedChanges).thenReturn(false);
+    test('should not select for edit if session has unsaved changes', () async {
+      request = request.copyWith(
+        session: EditorSession(
+          editing: const Deck(id: 'f43f5cac-26e2-48f1-943d-d71548bb4284'),
+          isDirty: true,
+        ),
+      );
 
       await expectLater(
         handler.call(request),
-        completion(isA<SelectDeckForEditSuccess>()),
+        completion(isA<SelectDeckForEditUnsavedChanges>()),
       );
-
-      verify(() => mockEditorController.currentlyEditing = any());
     });
-
-    test(
-      'should not set the current editing if editing and have unsaved changes',
-      () async {
-        final editing = const Deck(
-          id: 'f6ea5803-5e93-45b2-b700-8665ffde736d',
-          slides: [],
-          filePath: null,
-        );
-
-        when(() => mockEditorController.currentlyEditing).thenReturn(editing);
-        when(() => mockEditorController.haveUnsavedChanges).thenReturn(true);
-
-        await expectLater(
-          handler.call(request),
-          completion(
-            isA<SelectDeckForEditUnsavedChanges>().having(
-              (r) => r.editing,
-              'editing Deck',
-              same(editing),
-            ),
-          ),
-        );
-
-        verifyNever(() => mockEditorController.currentlyEditing = any());
-      },
-    );
   });
 }

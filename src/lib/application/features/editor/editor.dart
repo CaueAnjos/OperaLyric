@@ -16,7 +16,7 @@ extension EditorHandlers on Mediator {
       CreateNewDeckRequest,
       CreateNewDeckResult,
       CreateNewDeckHandler
-    >(() => CreateNewDeckHandler(editorController: getIt<IEditorController>()));
+    >(() => CreateNewDeckHandler(notifier: getIt<INotifier>()));
 
     registerHandler<
       OpenDeckForEditRequest,
@@ -25,7 +25,6 @@ extension EditorHandlers on Mediator {
     >(
       () => OpenDeckForEditHandler(
         deckPicker: getIt<IDeckPicker>(),
-        editorController: getIt<IEditorController>(),
         notifier: getIt<INotifier>(),
       ),
     );
@@ -34,39 +33,24 @@ extension EditorHandlers on Mediator {
       SelectDeckForEditRequest,
       SelectDeckForEditResult,
       SelectDeckForEditHandler
-    >(
-      () => SelectDeckForEditHandler(
-        editorController: getIt<IEditorController>(),
-      ),
-    );
+    >(() => SelectDeckForEditHandler());
 
     registerHandler<
       CloseEditorSessionRequest,
       CloseEditorSessionResult,
       CloseEditorSessionHandler
-    >(
-      () => CloseEditorSessionHandler(
-        editorController: getIt<IEditorController>(),
-        notifier: getIt<INotifier>(),
-      ),
-    );
+    >(() => CloseEditorSessionHandler(notifier: getIt<INotifier>()));
 
     registerHandler<
       RemoveSlideFromEditRequest,
       RemoveSlideFromEditResult,
       RemoveSlideFromEditHandler
-    >(
-      () => RemoveSlideFromEditHandler(
-        editorController: getIt<IEditorController>(),
-        presentationController: getIt<IPresentationController>(),
-      ),
-    );
+    >(() => RemoveSlideFromEditHandler(notifier: getIt<INotifier>()));
 
     registerHandler<SaveDeckRequest, SaveDeckResult, SaveDeckHandler>(
       () => SaveDeckHandler(
         deckPicker: getIt<IDeckPicker>(),
         deckRepository: getIt<IDeckRepository>(),
-        editorController: getIt<IEditorController>(),
         logger: getIt<Logger>(),
         notifier: getIt<INotifier>(),
       ),

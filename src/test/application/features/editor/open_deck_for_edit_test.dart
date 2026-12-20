@@ -3,17 +3,11 @@ import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-final class MockEditorController extends Mock implements IEditorController;
-
 final class MockDeckPicker extends Mock implements IDeckPicker;
-
-final class MockNotifier extends Mock implements INotifier;
 
 void main() {
   group('OpenDeckForEditHandler', () {
-    late MockEditorController mockEditorController;
     late MockDeckPicker mockDeckPicker;
-    late MockNotifier mockNotifier;
 
     late OpenDeckForEditHandler handler;
     late OpenDeckForEditRequest request;
@@ -27,49 +21,51 @@ void main() {
         ),
       );
 
-      registerFallbackValue(NotificationLevel.info);
-
-      mockNotifier = MockNotifier();
-      when(() => mockNotifier.snack(any(), any()))
-          .thenAnswer((_) => Future.value());
-
-      mockEditorController = MockEditorController();
-      when(() => mockEditorController.haveUnsavedChanges).thenReturn(false);
-
       mockDeckPicker = MockDeckPicker();
 
-      handler = OpenDeckForEditHandler(
-        editorController: mockEditorController,
-        deckPicker: mockDeckPicker,
-        notifier: mockNotifier,
-      );
+      handler = OpenDeckForEditHandler(deckPicker: mockDeckPicker);
 
-      request = OpenDeckForEditRequest();
+      request = OpenDeckForEditRequest(
+        EditorSession(
+          editing: const Deck(id: '0e1db163-ae67-4627-bcfa-eab60d011929'),
+        ),
+      );
     });
 
     test(
-      'should not set the current editing if editing and have unsaved changes',
+      'should not open deck for edit if session have unsaved changes',
       () async {
-        final editing = const Deck(
-          id: 'ca2d129f-d615-4390-bed9-822bcf90f1e2',
-          filePath: null,
-          slides: [],
-        );
-        when(() => mockEditorController.currentlyEditing).thenReturn(editing);
-        when(() => mockEditorController.haveUnsavedChanges).thenReturn(true);
+        request = request.copyWith.session!(isDirty: true);
 
         await expectLater(
           handler.call(request),
-          completion(
-            isA<OpenDeckForEditUnsavedChanges>().having(
-              (r) => r.editing,
-              'editing Deck',
-              equals(editing),
-            ),
-          ),
+          completion(isA<OpenDeckForEditUnsavedChanges>()),
         );
       },
     );
+
+    test('should use deck if provided', () async {
+      final deck = Deck(
+        id: '458009fe-b247-40f0-82ec-bce3318b05bf',
+        filePath: null,
+        slides: [],
+      );
+
+      request = request.copyWith(deck: deck);
+
+      await expectLater(
+        handler.call(request),
+        completion(
+          isA<OpenDeckForEditSuccess>().having(
+            (r) => r.session.editing,
+            'editing',
+            equals(deck),
+          ),
+        ),
+      );
+
+      verifyNever(() => mockDeckPicker.pickOne());
+    });
 
     test('should pick if no deck is provided', () async {
       final deck = Deck(
@@ -82,7 +78,38 @@ void main() {
 
       await expectLater(
         handler.call(request),
-        completion(isA<OpenDeckForEditSuccess>()),
+        completion(
+          isA<OpenDeckForEditSuccess>().having(
+            (r) => r.session.editing,
+            'editing',
+            equals(deck),
+          ),
+        ),
+      );
+
+      verify(() => mockDeckPicker.pickOne());
+    });
+
+    test('should create new session if no session is provided', () async {
+      request = request.copyWith(session: null);
+
+      final deck = Deck(
+        id: '458009fe-b247-40f0-82ec-bce3318b05bf',
+        filePath: null,
+        slides: [],
+      );
+      when(() => mockDeckPicker.pickOne())
+          .thenAnswer((_) => Future.value(deck));
+
+      await expectLater(
+        handler.call(request),
+        completion(
+          isA<OpenDeckForEditSuccess>().having(
+            (r) => r.session.editing,
+            'editing',
+            equals(deck),
+          ),
+        ),
       );
 
       verify(() => mockDeckPicker.pickOne());

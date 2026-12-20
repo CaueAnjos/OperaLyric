@@ -13,5 +13,6 @@ export 'slide/slide.dart';
 extension FeaturesBlocs on GetIt {
   void registerFeaturesBlocs() {
     registerPlaylistBlocs();
+    registerEditorBlocs();
   }
 }

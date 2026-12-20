@@ -71,7 +71,12 @@ final class PlaylistBloc extends Bloc<PlaylistEvent, Playlist> {
     });
 
     on<PlaylistEdit>((event, emit) async {
-      await mediator.send(SelectDeckForEditRequest(toEdit: event.toEdit));
+      final response = await mediator.send(
+        SelectDeckForEditRequest(null, toEdit: event.toEdit),
+      );
+      if (response case ClearPlaylistSuccess success) {
+        emit(success.playlist);
+      }
     });
   }
 }

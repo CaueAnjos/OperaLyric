@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/presentation/presentation.dart';
 
 final class DeckView extends StatelessWidget {
@@ -16,7 +17,7 @@ final class DeckView extends StatelessWidget {
       child: SlideTile(
         slide: slide,
         index: i,
-        edit: slide.id == session.selected?.id,
+        edit: slide.id == session.selected.id,
         onEdit: () =>
             context.read<EditorBloc>().add(EditorSelectSlide(selected: slide)),
         onRemove: () =>

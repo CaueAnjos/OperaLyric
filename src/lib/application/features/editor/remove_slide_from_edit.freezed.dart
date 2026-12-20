@@ -27,20 +27,20 @@ $RemoveSlideFromEditRequestCopyWith<RemoveSlideFromEditRequest> get copyWith => 
 @override
 bool operator ==(Object other) {
   final _this = this as RemoveSlideFromEditRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveSlideFromEditRequest&&(identical(other.toRemove, _this.toRemove) || other.toRemove == _this.toRemove));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveSlideFromEditRequest&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.presentationSession, _this.presentationSession) || other.presentationSession == _this.presentationSession)&&(identical(other.toRemove, _this.toRemove) || other.toRemove == _this.toRemove));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RemoveSlideFromEditRequest;
-  return Object.hash(runtimeType,_this.toRemove);
+  return Object.hash(runtimeType,_this.session,_this.presentationSession,_this.toRemove);
 }
 
 @override
 String toString() {
   final _this = this as RemoveSlideFromEditRequest;
-  return 'RemoveSlideFromEditRequest(toRemove: ${_this.toRemove})';
+  return 'RemoveSlideFromEditRequest(session: ${_this.session}, presentationSession: ${_this.presentationSession}, toRemove: ${_this.toRemove})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $RemoveSlideFromEditRequestCopyWith<$Res>  {
   factory $RemoveSlideFromEditRequestCopyWith(RemoveSlideFromEditRequest value, $Res Function(RemoveSlideFromEditRequest) _then) = _$RemoveSlideFromEditRequestCopyWithImpl;
 @useResult
 $Res call({
- Slide toRemove
+ EditorSession session, PresentationSession? presentationSession, Slide toRemove
 });
 
 
-$SlideCopyWith<$Res> get toRemove;
+$EditorSessionCopyWith<$Res> get session;$PresentationSessionCopyWith<$Res>? get presentationSession;$SlideCopyWith<$Res> get toRemove;
 
 }
 /// @nodoc
@@ -68,13 +68,36 @@ class _$RemoveSlideFromEditRequestCopyWithImpl<$Res>
 
 /// Create a copy of RemoveSlideFromEditRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? toRemove = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = null,Object? presentationSession = freezed,Object? toRemove = null,}) {
   return _then(RemoveSlideFromEditRequest(
-toRemove: null == toRemove ? _self.toRemove : toRemove // ignore: cast_nullable_to_non_nullable
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,presentationSession: freezed == presentationSession ? _self.presentationSession : presentationSession // ignore: cast_nullable_to_non_nullable
+as PresentationSession?,toRemove: null == toRemove ? _self.toRemove : toRemove // ignore: cast_nullable_to_non_nullable
 as Slide,
   ));
 }
 /// Create a copy of RemoveSlideFromEditRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}/// Create a copy of RemoveSlideFromEditRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PresentationSessionCopyWith<$Res>? get presentationSession {
+    if (_self.presentationSession == null) {
+    return null;
+  }
+
+  return $PresentationSessionCopyWith<$Res>(_self.presentationSession!, (value) {
+    return _then(_self.copyWith(presentationSession: value));
+  });
+}/// Create a copy of RemoveSlideFromEditRequest
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -132,11 +155,12 @@ extension RemoveSlideFromEditResultPatterns on RemoveSlideFromEditResult {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RemoveSlideFromEditSuccess value)?  success,TResult Function( RemoveSlideFromEditBeingPresented value)?  beingPresented,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RemoveSlideFromEditSuccess value)?  success,TResult Function( RemoveSlideFromEditCancelled value)?  cancelled,TResult Function( RemoveSlideFromEditBeingPresented value)?  beingPresented,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case RemoveSlideFromEditSuccess() when success != null:
-return success(_that);case RemoveSlideFromEditBeingPresented() when beingPresented != null:
+return success(_that);case RemoveSlideFromEditCancelled() when cancelled != null:
+return cancelled(_that);case RemoveSlideFromEditBeingPresented() when beingPresented != null:
 return beingPresented(_that);case _:
   return orElse();
 
@@ -155,11 +179,12 @@ return beingPresented(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RemoveSlideFromEditSuccess value)  success,required TResult Function( RemoveSlideFromEditBeingPresented value)  beingPresented,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RemoveSlideFromEditSuccess value)  success,required TResult Function( RemoveSlideFromEditCancelled value)  cancelled,required TResult Function( RemoveSlideFromEditBeingPresented value)  beingPresented,}){
 final _that = this;
 switch (_that) {
 case RemoveSlideFromEditSuccess():
-return success(_that);case RemoveSlideFromEditBeingPresented():
+return success(_that);case RemoveSlideFromEditCancelled():
+return cancelled(_that);case RemoveSlideFromEditBeingPresented():
 return beingPresented(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -174,11 +199,12 @@ return beingPresented(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RemoveSlideFromEditSuccess value)?  success,TResult? Function( RemoveSlideFromEditBeingPresented value)?  beingPresented,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RemoveSlideFromEditSuccess value)?  success,TResult? Function( RemoveSlideFromEditCancelled value)?  cancelled,TResult? Function( RemoveSlideFromEditBeingPresented value)?  beingPresented,}){
 final _that = this;
 switch (_that) {
 case RemoveSlideFromEditSuccess() when success != null:
-return success(_that);case RemoveSlideFromEditBeingPresented() when beingPresented != null:
+return success(_that);case RemoveSlideFromEditCancelled() when cancelled != null:
+return cancelled(_that);case RemoveSlideFromEditBeingPresented() when beingPresented != null:
 return beingPresented(_that);case _:
   return null;
 
@@ -196,10 +222,11 @@ return beingPresented(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  success,TResult Function()?  beingPresented,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( EditorSession session)?  success,TResult Function()?  cancelled,TResult Function()?  beingPresented,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case RemoveSlideFromEditSuccess() when success != null:
-return success();case RemoveSlideFromEditBeingPresented() when beingPresented != null:
+return success(_that.session);case RemoveSlideFromEditCancelled() when cancelled != null:
+return cancelled();case RemoveSlideFromEditBeingPresented() when beingPresented != null:
 return beingPresented();case _:
   return orElse();
 
@@ -218,10 +245,11 @@ return beingPresented();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  success,required TResult Function()  beingPresented,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( EditorSession session)  success,required TResult Function()  cancelled,required TResult Function()  beingPresented,}) {final _that = this;
 switch (_that) {
 case RemoveSlideFromEditSuccess():
-return success();case RemoveSlideFromEditBeingPresented():
+return success(_that.session);case RemoveSlideFromEditCancelled():
+return cancelled();case RemoveSlideFromEditBeingPresented():
 return beingPresented();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -236,10 +264,11 @@ return beingPresented();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  success,TResult? Function()?  beingPresented,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( EditorSession session)?  success,TResult? Function()?  cancelled,TResult? Function()?  beingPresented,}) {final _that = this;
 switch (_that) {
 case RemoveSlideFromEditSuccess() when success != null:
-return success();case RemoveSlideFromEditBeingPresented() when beingPresented != null:
+return success(_that.session);case RemoveSlideFromEditCancelled() when cancelled != null:
+return cancelled();case RemoveSlideFromEditBeingPresented() when beingPresented != null:
 return beingPresented();case _:
   return null;
 
@@ -252,7 +281,84 @@ return beingPresented();case _:
 
 
 class RemoveSlideFromEditSuccess implements RemoveSlideFromEditResult {
-  const RemoveSlideFromEditSuccess();
+  const RemoveSlideFromEditSuccess(this.session);
+  
+
+ final  EditorSession session;
+
+/// Create a copy of RemoveSlideFromEditResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RemoveSlideFromEditSuccessCopyWith<RemoveSlideFromEditSuccess> get copyWith => _$RemoveSlideFromEditSuccessCopyWithImpl<RemoveSlideFromEditSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveSlideFromEditSuccess&&(identical(other.session, session) || other.session == session));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,session);
+}
+
+@override
+String toString() {
+    return 'RemoveSlideFromEditResult.success(session: $session)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $RemoveSlideFromEditSuccessCopyWith<$Res> implements $RemoveSlideFromEditResultCopyWith<$Res> {
+  factory $RemoveSlideFromEditSuccessCopyWith(RemoveSlideFromEditSuccess value, $Res Function(RemoveSlideFromEditSuccess) _then) = _$RemoveSlideFromEditSuccessCopyWithImpl;
+@useResult
+$Res call({
+ EditorSession session
+});
+
+
+$EditorSessionCopyWith<$Res> get session;
+
+}
+/// @nodoc
+class _$RemoveSlideFromEditSuccessCopyWithImpl<$Res>
+    implements $RemoveSlideFromEditSuccessCopyWith<$Res> {
+  _$RemoveSlideFromEditSuccessCopyWithImpl(this._self, this._then);
+
+  final RemoveSlideFromEditSuccess _self;
+  final $Res Function(RemoveSlideFromEditSuccess) _then;
+
+/// Create a copy of RemoveSlideFromEditResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
+  return _then(RemoveSlideFromEditSuccess(
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession,
+  ));
+}
+
+/// Create a copy of RemoveSlideFromEditResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EditorSessionCopyWith<$Res> get session {
+  
+  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class RemoveSlideFromEditCancelled implements RemoveSlideFromEditResult {
+  const RemoveSlideFromEditCancelled();
   
 
 
@@ -262,7 +368,7 @@ class RemoveSlideFromEditSuccess implements RemoveSlideFromEditResult {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveSlideFromEditSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveSlideFromEditCancelled);
 }
 
 
@@ -271,7 +377,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'RemoveSlideFromEditResult.success()';
+    return 'RemoveSlideFromEditResult.cancelled()';
 }
 
 

@@ -1,58 +1,37 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:operalyric/application/application.dart';
 import 'package:operalyric/domain/domain.dart';
 
-final class MockEditorController extends Mock implements IEditorController;
-
 void main() {
   group('CreateNewDeckHandler', () {
-    late MockEditorController mockEditorController;
     late CreateNewDeckHandler handler;
     late CreateNewDeckRequest request;
 
     setUp(() {
-      mockEditorController = MockEditorController();
-
-      handler = CreateNewDeckHandler(editorController: mockEditorController);
-      request = CreateNewDeckRequest();
+      handler = CreateNewDeckHandler();
+      request = CreateNewDeckRequest(
+        EditorSession(
+          editing: const Deck(id: '50e93300-fefd-4881-ad3a-e53d7a24fdfa'),
+        ),
+      );
     });
 
-    test('should set the current editing', () async {
-      when(() => mockEditorController.isEditing).thenReturn(false);
-      when(() => mockEditorController.haveUnsavedChanges).thenReturn(false);
-
+    test('should create new deck', () async {
       await expectLater(
         handler.call(request),
         completion(isA<CreateNewDeckSuccess>()),
       );
-
-      verify(() => mockEditorController.currentlyEditing = any());
     });
 
     test(
-      'should not set the current editing if editing and have unsaved change',
+      'should not create new deck if session have unsaved changes',
       () async {
-        const editing = Deck(
-          id: '1819b6cc-d7a3-4912-b039-c7410cbe60af',
-          filePath: null,
-          slides: [],
-        );
-        when(() => mockEditorController.currentlyEditing).thenReturn(editing);
-        when(() => mockEditorController.haveUnsavedChanges).thenReturn(true);
+        request = request.copyWith.session(isDirty: true);
 
         await expectLater(
           handler.call(request),
-          completion(
-            isA<CreateNewDeckUnsavedChanges>().having(
-              (r) => r.editing,
-              "editing Deck",
-              equals(editing),
-            ),
-          ),
+          completion(isA<CreateNewDeckUnsavedChanges>()),
         );
-
-        verifyNever(() => mockEditorController.currentlyEditing = any());
       },
     );
   });
