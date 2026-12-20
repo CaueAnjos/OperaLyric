@@ -39,9 +39,12 @@ final class EditorMoveSlide({required final int from, required final int to})
 final class EditorBloc({required final Mediator mediator, final Logger? logger})
     extends Bloc<EditorEvent, EditorSession?> {
   this : super(null) {
+    // WARNING: These events should have your own use cases
     on<EditorAddSlide>((event, emit) {
-      final session = state;
+      EditorSession? session = state;
       if (session == null) return;
+
+      session = session.copyWith(isDirty: true);
 
       final toAdd =
           event.toAdd ??
@@ -61,9 +64,10 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
     });
 
     on<EditorUpdateSlide>((event, emit) {
-      final session = state;
+      EditorSession? session = state;
       if (session == null) return;
 
+      session = session.copyWith(isDirty: true);
       emit(
         session.copyWith.editing(
           slides: [
@@ -76,9 +80,10 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
     });
 
     on<EditorMoveSlide>((event, emit) {
-      final session = state;
+      EditorSession? session = state;
       if (session == null) return;
 
+      session = session.copyWith(isDirty: true);
       final newSlides = [...session.editing.slides];
       final moved = newSlides.removeAt(event.from);
       newSlides.insert(event.to, moved);
@@ -87,8 +92,12 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
     });
 
     on<EditorSelectSlide>((event, emit) {
-      final newSelectedIndex =
-          state?.editing.slides.indexOf(event.selected) ?? -1;
+      EditorSession? session = state;
+      if (session == null) return;
+
+      session = session.copyWith(isDirty: true);
+
+      final newSelectedIndex = session.editing.slides.indexOf(event.selected);
 
       if (newSelectedIndex < 0) {
         logger?.w(
@@ -125,7 +134,7 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
     });
 
     on<EditorCreateNewDeck>((event, emit) async {
-      final session = state;
+      EditorSession? session = state;
       if (session == null) return;
 
       final response = await mediator.send(CreateNewDeckRequest(session));

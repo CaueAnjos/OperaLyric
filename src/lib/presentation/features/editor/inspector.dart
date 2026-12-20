@@ -261,6 +261,8 @@ final class EditorInspector extends StatelessWidget {
             const VerticalDivider(),
 
             const Spacer(),
+
+            const VerticalDivider(),
             BlocBuilder<EditorBloc, EditorSession?>(
               buildWhen: (previous, current) =>
                   previous?.editing.name != current?.editing.name ||
