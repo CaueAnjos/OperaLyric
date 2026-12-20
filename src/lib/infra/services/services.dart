@@ -9,7 +9,6 @@ export 'markdown_deck_parser.dart';
 export 'notifications.dart';
 export 'system_deck_picker.dart';
 export 'system_presentation_controller.dart';
-export 'theme_controller.dart';
 
 extension Services on GetIt {
   void registerServices() {
@@ -21,8 +20,6 @@ extension Services on GetIt {
     registerLazySingleton<IPresentationController>(
       () => SystemPresentationController(),
     );
-
-    registerLazySingleton<IThemeController>(() => ThemeController());
 
     registerLazySingleton<IEditorController>(() => EditorController());
 

@@ -11,19 +11,23 @@ final class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: OperaAppBarView(
         onToggleTheme: () {
-          context.read<ThemeBloc>().add(ThemeToggle());
+          context.read<ThemeCubit>().toggle();
         },
       ),
       body: MultiSplitViewTheme(
         data: MultiSplitViewThemeData(
-            dividerPainter: DividerPainters.grooved1(
-                color: ColorScheme.of(context).secondary,
-                highlightedColor: ColorScheme.of(context).secondaryContainer)),
-        child: MultiSplitView(initialAreas: [
-          Area(flex: 1, max: 1, builder: (context, area) => LeftDrawer()),
-          Area(flex: 3, builder: (context, area) => Main()),
-          Area(flex: 0, max: 1, builder: (context, area) => Draft.green())
-        ]),
+          dividerPainter: DividerPainters.grooved1(
+            color: ColorScheme.of(context).secondary,
+            highlightedColor: ColorScheme.of(context).secondaryContainer,
+          ),
+        ),
+        child: MultiSplitView(
+          initialAreas: [
+            Area(flex: 1, max: 1, builder: (context, area) => LeftDrawer()),
+            Area(flex: 3, builder: (context, area) => Main()),
+            Area(flex: 0, max: 1, builder: (context, area) => Draft.green()),
+          ],
+        ),
       ),
     );
   }

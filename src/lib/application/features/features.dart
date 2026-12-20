@@ -4,12 +4,10 @@ import 'package:mediatr/mediatr.dart';
 
 export 'editor/editor.dart';
 export 'playlist/playlist.dart';
-export 'theme/theme.dart';
 
 extension FeaturesHandlers on Mediator {
   void registerFeaturesHandlers(GetIt getIt) {
     registerEditorHandlers(getIt);
     registerPlaylistHandlers(getIt);
-    registerThemeHandlers(getIt);
   }
 }
