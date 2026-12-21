@@ -38,13 +38,30 @@ final class EditorMoveSlide({required final int from, required final int to})
 
 final class EditorBloc({required final Mediator mediator, final Logger? logger})
     extends Bloc<EditorEvent, EditorSession?> {
+  Deck? reference;
+
+  bool _checkDirty(EditorSession session) {
+    if (reference == null) {
+      logger?.e(
+        '[EditorBloc]: reference deck was null while checking for dirty',
+      );
+    }
+
+    final isDirty = session.editing != reference;
+    return isDirty;
+  }
+
+  void _initializeReference(EditorSession? session) {
+    // Use the current as the new reference or watch file to
+    final current = session?.editing;
+    reference = current;
+  }
+
   this : super(null) {
     // WARNING: These events should have your own use cases
     on<EditorAddSlide>((event, emit) {
       EditorSession? session = state;
       if (session == null) return;
-
-      session = session.copyWith(isDirty: true);
 
       final toAdd =
           event.toAdd ??
@@ -56,39 +73,37 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
             theme: event.reference?.theme ?? SlideTheme.midnight,
           );
 
-      emit(
-        session.copyWith.editing(
-          slides: [...session.editing.slides]..insert(event.at, toAdd),
-        ),
+      session = session.copyWith.editing(
+        slides: [...session.editing.slides]..insert(event.at, toAdd),
       );
+
+      emit(session.copyWith(isDirty: _checkDirty(session)));
     });
 
     on<EditorUpdateSlide>((event, emit) {
       EditorSession? session = state;
       if (session == null) return;
 
-      session = session.copyWith(isDirty: true);
-      emit(
-        session.copyWith.editing(
-          slides: [
-            ...session.editing.slides.map(
-              (s) => s.id == event.toUpdate.id ? event.toUpdate : s,
-            ),
-          ],
-        ),
+      session = session.copyWith.editing(
+        slides: [
+          ...session.editing.slides.map(
+            (s) => s.id == event.toUpdate.id ? event.toUpdate : s,
+          ),
+        ],
       );
+      emit(session.copyWith(isDirty: _checkDirty(session)));
     });
 
     on<EditorMoveSlide>((event, emit) {
       EditorSession? session = state;
       if (session == null) return;
 
-      session = session.copyWith(isDirty: true);
       final newSlides = [...session.editing.slides];
       final moved = newSlides.removeAt(event.from);
       newSlides.insert(event.to, moved);
+      session = session.copyWith.editing(slides: newSlides);
 
-      emit(session.copyWith.editing(slides: newSlides));
+      emit(session.copyWith(isDirty: _checkDirty(session)));
     });
 
     on<EditorSelectSlide>((event, emit) {
@@ -117,7 +132,11 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
       if (session == null) return;
 
       final response = await mediator.send(
-        RemoveSlideFromEditRequest(session, toRemove: event.toRemove),
+        RemoveSlideFromEditRequest(
+          session,
+          toRemove: event.toRemove,
+          reference: reference,
+        ),
       );
 
       if (response case RemoveSlideFromEditSuccess success) {
@@ -132,6 +151,7 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
 
       if (response case OpenDeckForEditSuccess success) {
         emit(success.session);
+        _initializeReference(success.session);
       }
     });
 
@@ -143,6 +163,7 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
 
       if (response case CreateNewDeckSuccess success) {
         emit(success.session);
+        _initializeReference(success.session);
       }
     });
 
@@ -150,10 +171,13 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
       final session = state;
       if (session == null) return;
 
-      final response = await mediator.send(SaveDeckRequest(session));
+      final response = await mediator.send(
+        SaveDeckRequest(session, shouldSelect: event.shouldSelect),
+      );
 
       if (response case SaveDeckSuccess success) {
         emit(success.session);
+        _initializeReference(success.session);
       }
     });
 
@@ -161,10 +185,13 @@ final class EditorBloc({required final Mediator mediator, final Logger? logger})
       final session = state;
       if (session == null) return;
 
-      final response = await mediator.send(CloseEditorSessionRequest(session));
+      final response = await mediator.send(
+        CloseEditorSessionRequest(session, force: event.force),
+      );
 
       if (response is CloseEditorSessionSuccess) {
         emit(null);
+        _initializeReference(null);
       }
     });
   }

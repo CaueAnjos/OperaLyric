@@ -8,7 +8,7 @@ void main() {
     late RemoveSlideFromEditRequest request;
 
     const toRemove = Slide(id: '91c1a6fc-894a-4f9c-b785-379979c52d83');
-    const presentingDeck = Deck(
+    const deck = Deck(
       id: 'dc5cfa11-ea7b-45a4-b6fe-5499d8086280',
       slides: [toRemove],
     );
@@ -17,14 +17,15 @@ void main() {
       handler = RemoveSlideFromEditHandler();
 
       request = RemoveSlideFromEditRequest(
-        EditorSession(editing: presentingDeck),
+        EditorSession(editing: deck),
         toRemove: toRemove,
+        reference: deck,
       );
     });
 
     test('should not remove if being presented', () async {
       request = request.copyWith(
-        presentationSession: PresentationSession(presenting: presentingDeck),
+        presentationSession: PresentationSession(presenting: deck),
       );
 
       await expectLater(
@@ -46,11 +47,13 @@ void main() {
       await expectLater(
         handler.call(request),
         completion(
-          isA<RemoveSlideFromEditSuccess>().having(
-            (r) => r.session.selectedIndex,
-            'selectedIndex',
-            equals(4),
-          ),
+          isA<RemoveSlideFromEditSuccess>()
+              .having(
+                (r) => r.session.selectedIndex,
+                'selectedIndex',
+                equals(4),
+              )
+              .having((r) => r.session.isDirty, 'isDirty', isTrue),
         ),
       );
     });
@@ -68,11 +71,13 @@ void main() {
       await expectLater(
         handler.call(request),
         completion(
-          isA<RemoveSlideFromEditSuccess>().having(
-            (r) => r.session.selectedIndex,
-            'selectedIndex',
-            equals(8),
-          ),
+          isA<RemoveSlideFromEditSuccess>()
+              .having(
+                (r) => r.session.selectedIndex,
+                'selectedIndex',
+                equals(8),
+              )
+              .having((r) => r.session.isDirty, 'isDirty', isTrue),
         ),
       );
     });
@@ -90,11 +95,13 @@ void main() {
       await expectLater(
         handler.call(request),
         completion(
-          isA<RemoveSlideFromEditSuccess>().having(
-            (r) => r.session.selectedIndex,
-            'selectedIndex',
-            equals(0),
-          ),
+          isA<RemoveSlideFromEditSuccess>()
+              .having(
+                (r) => r.session.selectedIndex,
+                'selectedIndex',
+                equals(0),
+              )
+              .having((r) => r.session.isDirty, 'isDirty', isTrue),
         ),
       );
     });
