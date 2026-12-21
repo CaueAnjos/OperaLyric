@@ -7,11 +7,12 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:operalyric/services/encoders/deck_to_markdown.dart';
 import 'package:operalyric/services/parsers/markdown_parser.dart';
 import 'package:path/path.dart';
+import 'package:uuid/v4.dart';
 
 final class InMemoryDeckRepository({required final Logger logger})
     implements IDeckRepository {
   @override
-  Future<Deck?> loadFromPath(Uri path) async {
+  Future<Deck?> loadFromPath(Uri path, {String? useThisId}) async {
     final text = File(path.toFilePath()).openRead().transform(utf8.decoder);
 
     // WARNING: parsing lib is no secure
@@ -25,7 +26,10 @@ final class InMemoryDeckRepository({required final Logger logger})
       return null;
     }
 
-    return eval.result!;
+    return eval.result!.copyWith(
+      id: useThisId ?? UuidV4().generate(),
+      filePath: path.toFilePath(),
+    );
   }
 
   @override

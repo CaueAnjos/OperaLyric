@@ -19,7 +19,6 @@ void main() {
       request = RemoveSlideFromEditRequest(
         EditorSession(editing: deck),
         toRemove: toRemove,
-        reference: deck,
       );
     });
 

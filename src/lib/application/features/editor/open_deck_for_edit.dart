@@ -42,7 +42,9 @@ final class OpenDeckForEditHandler({
     if (session == null) {
       final deck = await _pickOrUseDeck(request);
       if (deck == null) return OpenDeckForEditResult.cancelled();
-      return OpenDeckForEditResult.success(EditorSession(editing: deck));
+      return OpenDeckForEditResult.success(
+        EditorSession(editing: deck, reference: deck),
+      );
     }
 
     if (session.isDirty) {
@@ -53,6 +55,8 @@ final class OpenDeckForEditHandler({
     final deck = await _pickOrUseDeck(request);
     if (deck == null) return OpenDeckForEditResult.cancelled();
 
-    return OpenDeckForEditResult.success(session.copyWith(editing: deck));
+    return OpenDeckForEditResult.success(
+      session.copyWith(editing: deck, reference: deck),
+    );
   }
 }

@@ -6,12 +6,15 @@ part 'editor_session.g.dart';
 
 @freezed
 @JsonSerializable()
-final class EditorSession({
+final class const EditorSession({
   required final Deck editing,
+  final Deck? reference,
   final int selectedIndex = 0,
-  final bool isDirty = false,
+  final bool autoSave = true,
 }) with _$EditorSession {
   this : assert(selectedIndex >= 0);
+
+  bool get isDirty => editing != reference;
 
   Slide get selected => selectedIndex < editing.slides.length
       ? editing.slides[selectedIndex]

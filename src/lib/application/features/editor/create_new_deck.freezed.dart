@@ -51,11 +51,11 @@ abstract mixin class $CreateNewDeckRequestCopyWith<$Res>  {
   factory $CreateNewDeckRequestCopyWith(CreateNewDeckRequest value, $Res Function(CreateNewDeckRequest) _then) = _$CreateNewDeckRequestCopyWithImpl;
 @useResult
 $Res call({
- EditorSession session
+ EditorSession? session
 });
 
 
-$EditorSessionCopyWith<$Res> get session;
+$EditorSessionCopyWith<$Res>? get session;
 
 }
 /// @nodoc
@@ -68,19 +68,22 @@ class _$CreateNewDeckRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateNewDeckRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? session = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = freezed,}) {
   return _then(CreateNewDeckRequest(
-null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
-as EditorSession,
+freezed == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as EditorSession?,
   ));
 }
 /// Create a copy of CreateNewDeckRequest
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$EditorSessionCopyWith<$Res> get session {
-  
-  return $EditorSessionCopyWith<$Res>(_self.session, (value) {
+$EditorSessionCopyWith<$Res>? get session {
+    if (_self.session == null) {
+    return null;
+  }
+
+  return $EditorSessionCopyWith<$Res>(_self.session!, (value) {
     return _then(_self.copyWith(session: value));
   });
 }

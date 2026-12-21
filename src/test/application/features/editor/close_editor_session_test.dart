@@ -12,6 +12,7 @@ void main() {
       request = CloseEditorSessionRequest(
         EditorSession(
           editing: const Deck(id: '1eae3348-c37b-42f5-ab61-8afab9318ad0'),
+          reference: const Deck(id: '1eae3348-c37b-42f5-ab61-8afab9318ad0'),
         ),
       );
     });
@@ -25,7 +26,7 @@ void main() {
 
     test('should close if force', () async {
       request = request.copyWith(force: true);
-      request = request.copyWith.session(isDirty: true);
+      request = request.copyWith.session(reference: null);
 
       await expectLater(
         handler.call(request),
@@ -34,7 +35,7 @@ void main() {
     });
 
     test('should not close session if have unsaved changes', () async {
-      request = request.copyWith.session(isDirty: true);
+      request = request.copyWith.session(reference: null);
 
       await expectLater(
         handler.call(request),

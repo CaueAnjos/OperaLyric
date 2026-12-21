@@ -28,6 +28,7 @@ void main() {
       request = OpenDeckForEditRequest(
         EditorSession(
           editing: const Deck(id: '0e1db163-ae67-4627-bcfa-eab60d011929'),
+          reference: const Deck(id: '0e1db163-ae67-4627-bcfa-eab60d011929'),
         ),
       );
     });
@@ -35,7 +36,7 @@ void main() {
     test(
       'should not open deck for edit if session have unsaved changes',
       () async {
-        request = request.copyWith.session!(isDirty: true);
+        request = request.copyWith.session!(reference: null);
 
         await expectLater(
           handler.call(request),

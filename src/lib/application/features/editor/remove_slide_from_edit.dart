@@ -10,7 +10,6 @@ final class RemoveSlideFromEditRequest(
   final EditorSession session, {
   final PresentationSession? presentationSession,
   required final Slide toRemove,
-  final Deck? reference,
 }) with _$RemoveSlideFromEditRequest
     implements IRequest<RemoveSlideFromEditResult>;
 
@@ -64,8 +63,6 @@ final class RemoveSlideFromEditHandler({final INotifier? notifier})
         ...request.session.editing.slides.where((s) => s != request.toRemove),
       ],
     );
-    return RemoveSlideFromEditResult.success(
-      newSession.copyWith(isDirty: newSession.editing != request.reference),
-    );
+    return RemoveSlideFromEditResult.success(newSession);
   }
 }

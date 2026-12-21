@@ -9,24 +9,30 @@ void main() {
 
     setUp(() {
       handler = CreateNewDeckHandler();
-      request = CreateNewDeckRequest(
-        EditorSession(
-          editing: const Deck(id: '50e93300-fefd-4881-ad3a-e53d7a24fdfa'),
-        ),
-      );
+      request = CreateNewDeckRequest();
     });
 
     test('should create new deck', () async {
       await expectLater(
         handler.call(request),
-        completion(isA<CreateNewDeckSuccess>()),
+        completion(
+          isA<CreateNewDeckSuccess>()
+              .having((r) => r.session.isDirty, 'isDirty', isTrue)
+              .having((r) => r.session.editing.filePath, 'filePath', isNull)
+              .having((r) => r.session.reference, 'reference', isNull),
+        ),
       );
     });
 
     test(
       'should not create new deck if session have unsaved changes',
       () async {
-        request = request.copyWith.session(isDirty: true);
+        request = request.copyWith(
+          session: EditorSession(
+            editing: const Deck(id: '50e93300-fefd-4881-ad3a-e53d7a24fdfa'),
+            reference: null,
+          ),
+        );
 
         await expectLater(
           handler.call(request),

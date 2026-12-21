@@ -11,6 +11,7 @@ final class SaveDeckRequest(
   final EditorSession session, {
   final String? path,
   final bool shouldSelect = false,
+  final bool quiet = false,
 }) with _$SaveDeckRequest implements IRequest<SaveDeckResult>;
 
 @freezed
@@ -33,8 +34,9 @@ final class SaveDeckHandler({
 }) implements IRequestHandler<SaveDeckRequest, SaveDeckResult> {
   @override
   Future<SaveDeckResult> call(SaveDeckRequest request) async {
-    final toSave = request.session.editing;
+    final notify = request.quiet ? null : notifier;
 
+    final toSave = request.session.editing;
     Uri? toSaveUri = Uri.file(toSave.filePath ?? request.path ?? '');
 
     if (request.shouldSelect || toSaveUri.toFilePath().isEmpty) {
@@ -57,12 +59,12 @@ final class SaveDeckHandler({
 
       final saved = toSave.copyWith(filePath: savedOnPathUri!.toFilePath());
 
-      notifier?.snack('saved at $path', NotificationLevel.success);
+      notify?.snack('saved at $path', NotificationLevel.success);
       return SaveDeckResult.success(
-        request.session.copyWith(editing: saved, isDirty: false),
+        request.session.copyWith(editing: saved, reference: saved),
       );
     } catch (e) {
-      notifier?.snack(
+      notify?.snack(
         'Sorry, but I could not save. Try changing save path.',
         NotificationLevel.error,
       );

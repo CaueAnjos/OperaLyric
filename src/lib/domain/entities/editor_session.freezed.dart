@@ -28,20 +28,20 @@ $EditorSessionCopyWith<EditorSession> get copyWith => _$EditorSessionCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as EditorSession;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EditorSession&&(identical(other.editing, _this.editing) || other.editing == _this.editing)&&(identical(other.selectedIndex, _this.selectedIndex) || other.selectedIndex == _this.selectedIndex)&&(identical(other.isDirty, _this.isDirty) || other.isDirty == _this.isDirty));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EditorSession&&(identical(other.editing, _this.editing) || other.editing == _this.editing)&&(identical(other.reference, _this.reference) || other.reference == _this.reference)&&(identical(other.selectedIndex, _this.selectedIndex) || other.selectedIndex == _this.selectedIndex)&&(identical(other.autoSave, _this.autoSave) || other.autoSave == _this.autoSave));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EditorSession;
-  return Object.hash(runtimeType,_this.editing,_this.selectedIndex,_this.isDirty);
+  return Object.hash(runtimeType,_this.editing,_this.reference,_this.selectedIndex,_this.autoSave);
 }
 
 @override
 String toString() {
   final _this = this as EditorSession;
-  return 'EditorSession(editing: ${_this.editing}, selectedIndex: ${_this.selectedIndex}, isDirty: ${_this.isDirty})';
+  return 'EditorSession(editing: ${_this.editing}, reference: ${_this.reference}, selectedIndex: ${_this.selectedIndex}, autoSave: ${_this.autoSave})';
 }
 
 
@@ -52,11 +52,11 @@ abstract mixin class $EditorSessionCopyWith<$Res>  {
   factory $EditorSessionCopyWith(EditorSession value, $Res Function(EditorSession) _then) = _$EditorSessionCopyWithImpl;
 @useResult
 $Res call({
- Deck editing, int selectedIndex, bool isDirty
+ Deck editing, Deck? reference, int selectedIndex, bool autoSave
 });
 
 
-$DeckCopyWith<$Res> get editing;
+$DeckCopyWith<$Res> get editing;$DeckCopyWith<$Res>? get reference;
 
 }
 /// @nodoc
@@ -69,11 +69,12 @@ class _$EditorSessionCopyWithImpl<$Res>
 
 /// Create a copy of EditorSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? editing = null,Object? selectedIndex = null,Object? isDirty = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? editing = null,Object? reference = freezed,Object? selectedIndex = null,Object? autoSave = null,}) {
   return _then(EditorSession(
 editing: null == editing ? _self.editing : editing // ignore: cast_nullable_to_non_nullable
-as Deck,selectedIndex: null == selectedIndex ? _self.selectedIndex : selectedIndex // ignore: cast_nullable_to_non_nullable
-as int,isDirty: null == isDirty ? _self.isDirty : isDirty // ignore: cast_nullable_to_non_nullable
+as Deck,reference: freezed == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
+as Deck?,selectedIndex: null == selectedIndex ? _self.selectedIndex : selectedIndex // ignore: cast_nullable_to_non_nullable
+as int,autoSave: null == autoSave ? _self.autoSave : autoSave // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -85,6 +86,18 @@ $DeckCopyWith<$Res> get editing {
   
   return $DeckCopyWith<$Res>(_self.editing, (value) {
     return _then(_self.copyWith(editing: value));
+  });
+}/// Create a copy of EditorSession
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DeckCopyWith<$Res>? get reference {
+    if (_self.reference == null) {
+    return null;
+  }
+
+  return $DeckCopyWith<$Res>(_self.reference!, (value) {
+    return _then(_self.copyWith(reference: value));
   });
 }
 }

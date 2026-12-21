@@ -36,7 +36,7 @@ void main() {
       request = request.copyWith(
         session: EditorSession(
           editing: const Deck(id: 'f43f5cac-26e2-48f1-943d-d71548bb4284'),
-          isDirty: true,
+          reference: null,
         ),
       );
 

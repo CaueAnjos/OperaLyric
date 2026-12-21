@@ -27,20 +27,20 @@ $SaveDeckRequestCopyWith<SaveDeckRequest> get copyWith => _$SaveDeckRequestCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as SaveDeckRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckRequest&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.shouldSelect, _this.shouldSelect) || other.shouldSelect == _this.shouldSelect));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDeckRequest&&(identical(other.session, _this.session) || other.session == _this.session)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.shouldSelect, _this.shouldSelect) || other.shouldSelect == _this.shouldSelect)&&(identical(other.quiet, _this.quiet) || other.quiet == _this.quiet));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SaveDeckRequest;
-  return Object.hash(runtimeType,_this.session,_this.path,_this.shouldSelect);
+  return Object.hash(runtimeType,_this.session,_this.path,_this.shouldSelect,_this.quiet);
 }
 
 @override
 String toString() {
   final _this = this as SaveDeckRequest;
-  return 'SaveDeckRequest(session: ${_this.session}, path: ${_this.path}, shouldSelect: ${_this.shouldSelect})';
+  return 'SaveDeckRequest(session: ${_this.session}, path: ${_this.path}, shouldSelect: ${_this.shouldSelect}, quiet: ${_this.quiet})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $SaveDeckRequestCopyWith<$Res>  {
   factory $SaveDeckRequestCopyWith(SaveDeckRequest value, $Res Function(SaveDeckRequest) _then) = _$SaveDeckRequestCopyWithImpl;
 @useResult
 $Res call({
- EditorSession session, String? path, bool shouldSelect
+ EditorSession session, String? path, bool shouldSelect, bool quiet
 });
 
 
@@ -68,11 +68,12 @@ class _$SaveDeckRequestCopyWithImpl<$Res>
 
 /// Create a copy of SaveDeckRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? session = null,Object? path = freezed,Object? shouldSelect = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = null,Object? path = freezed,Object? shouldSelect = null,Object? quiet = null,}) {
   return _then(SaveDeckRequest(
 null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
 as EditorSession,path: freezed == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String?,shouldSelect: null == shouldSelect ? _self.shouldSelect : shouldSelect // ignore: cast_nullable_to_non_nullable
+as bool,quiet: null == quiet ? _self.quiet : quiet // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

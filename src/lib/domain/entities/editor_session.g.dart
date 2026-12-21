@@ -9,13 +9,17 @@ part of 'editor_session.dart';
 EditorSession _$EditorSessionFromJson(Map<String, dynamic> json) =>
     EditorSession(
       editing: Deck.fromJson(json['editing'] as Map<String, dynamic>),
+      reference: json['reference'] == null
+          ? null
+          : Deck.fromJson(json['reference'] as Map<String, dynamic>),
       selectedIndex: (json['selectedIndex'] as num?)?.toInt() ?? 0,
-      isDirty: json['isDirty'] as bool? ?? false,
+      autoSave: json['autoSave'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$EditorSessionToJson(EditorSession instance) =>
     <String, dynamic>{
       'editing': instance.editing,
+      'reference': instance.reference,
       'selectedIndex': instance.selectedIndex,
-      'isDirty': instance.isDirty,
+      'autoSave': instance.autoSave,
     };

@@ -24,16 +24,14 @@ final class EditorInspector extends StatelessWidget {
             ListTile(
               title: Text('Save'),
               onTap: () {
-                bloc.add(EditorSaveChanges(toSave: editing));
+                bloc.add(EditorSaveChanges());
                 Navigator.pop(context);
               },
             ),
             ListTile(
               title: Text('Save As'),
               onTap: () {
-                bloc.add(
-                  EditorSaveChanges(toSave: editing, shouldSelect: true),
-                );
+                bloc.add(EditorSaveChanges(shouldSelect: true));
                 Navigator.pop(context);
               },
             ),
@@ -68,7 +66,7 @@ final class EditorInspector extends StatelessWidget {
                         ),
                         FilledButton(
                           onPressed: () {
-                            bloc.add(EditorSaveChanges(toSave: editing));
+                            bloc.add(EditorSaveChanges());
                             bloc.add(EditorCloseSession());
                             Navigator.pop(context);
                           },
@@ -101,7 +99,7 @@ final class EditorInspector extends StatelessWidget {
     final editing = bloc.state?.editing;
     if (editing == null) return;
 
-    bloc.add(EditorSaveChanges(toSave: editing));
+    bloc.add(EditorSaveChanges());
   }
 
   Future<void> _titlePressed(BuildContext context) async {
@@ -263,6 +261,14 @@ final class EditorInspector extends StatelessWidget {
             const Spacer(),
 
             const VerticalDivider(),
+            BlocSelector<EditorBloc, EditorSession?, bool>(
+              selector: (session) => session?.autoSave == true,
+              builder: (context, autoSave) => Switch(
+                value: autoSave,
+                onChanged: (active) =>
+                    context.read<EditorBloc>().add(EditorSetAutoSave(active)),
+              ),
+            ),
             BlocBuilder<EditorBloc, EditorSession?>(
               buildWhen: (previous, current) =>
                   previous?.editing.name != current?.editing.name ||
