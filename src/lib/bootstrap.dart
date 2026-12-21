@@ -53,5 +53,5 @@ Future<void> bootstrap() async {
     ..registerServices()
     ..registerFeaturesBlocs();
 
-  Bloc.observer = Observer(logger: getIt<Logger>());
+  // Bloc.observer = Observer(logger: getIt<Logger>());
 }

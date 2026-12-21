@@ -51,10 +51,16 @@ final class SaveDeckHandler({
 
     try {
       final path = toSaveUri.toFilePath();
-      deckRepository.save(toSave.copyWith(filePath: path));
+      final savedOnPathUri = await deckRepository.save(
+        toSave.copyWith(filePath: path),
+      );
+
+      final saved = toSave.copyWith(filePath: savedOnPathUri!.toFilePath());
 
       notifier?.snack('saved at $path', NotificationLevel.success);
-      return SaveDeckResult.success(request.session.copyWith(isDirty: false));
+      return SaveDeckResult.success(
+        request.session.copyWith(editing: saved, isDirty: false),
+      );
     } catch (e) {
       notifier?.snack(
         'Sorry, but I could not save. Try changing save path.',
