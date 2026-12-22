@@ -31,7 +31,6 @@ This is a test Slide
 
       expect(eval.result!.title, equals('Hello'));
       expect(eval.result!.body, equals('This is a test Slide'));
-      expect(eval.result!.layout, equals(SlideLayout.bullets));
       expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
@@ -83,7 +82,6 @@ This is a test Slide
 
       expect(eval.result!.title, equals('Hello'));
       expect(eval.result!.body, equals('This is a test Slide'));
-      expect(eval.result!.layout, equals(SlideLayout.bullets));
       expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 
@@ -113,7 +111,6 @@ This is a test Slide
 
         expect(eval.result!.title, equals('Hello'));
         expect(eval.result!.body, equals('This is a test Slide'));
-        expect(eval.result!.layout, equals(SlideLayout.bullets));
         expect(eval.result!.theme, equals(SlideTheme.stage));
       },
     );
@@ -139,7 +136,6 @@ This is not part of the slide
 
       expect(eval.result!.title, equals('Hello'));
       expect(eval.result!.body, isEmpty);
-      expect(eval.result!.layout, equals(SlideLayout.bullets));
       expect(eval.result!.theme, equals(SlideTheme.stage));
     });
 

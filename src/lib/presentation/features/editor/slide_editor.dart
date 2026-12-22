@@ -26,7 +26,7 @@ final class SlideEditor extends StatelessWidget {
                     child: BlocSelector<EditorBloc, EditorSession?, Slide?>(
                       selector: (session) => session?.selected,
                       builder: (context, slide) => slide != null
-                          ? GestureDetector(child: SlideView(slide: slide))
+                          ? SlideView.fromSlide(slide, canEdit: true)
                           : const SizedBox(),
                     ),
                   ),

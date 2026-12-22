@@ -43,7 +43,7 @@ final class _SlideTileState extends State<SlideTile> {
       leading: widget.present
           ? Icon(Icons.monitor, color: ColorScheme.of(context).primary)
           : Icon(Icons.drag_indicator),
-      title: SlideView(slide: widget.slide),
+      title: SlideView.fromSlide(widget.slide),
     );
 
     return GestureDetector(
