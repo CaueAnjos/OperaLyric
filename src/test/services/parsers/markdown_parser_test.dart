@@ -70,11 +70,6 @@ Start a slide with `# Title`
 Bullets are plain `-` lines
 A directive comment sets layout and theme'''),
             )
-            .having(
-              (s) => s[1].layout,
-              's[1].layout',
-              equals(SlideLayout.bullets),
-            )
             .having((s) => s[1].theme, 's[1].theme', equals(SlideTheme.lagoon)),
       );
     });

@@ -15,7 +15,6 @@ final class const SlideLayout({required final String name}) with _$SlideLayout {
 
   static const title = SlideLayout(name: 'title');
   static const lyrics = SlideLayout(name: 'lyrics');
-  static const normal = SlideLayout(name: 'normal');
 
-  static const layouts = {'title': title, 'lyrics': lyrics, 'normal': normal};
+  static const layouts = {'title': title, 'lyrics': lyrics};
 }

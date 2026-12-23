@@ -18,7 +18,6 @@ abstract class SlideView extends StatelessWidget {
   factory SlideView.fromSlide(Slide slide, {bool canEdit = false}) {
     return switch (slide.layout.name) {
       'lyrics' => LyricsLayout(slide: slide, canEdit: canEdit),
-      'normal' => NormalLayout(slide: slide, canEdit: canEdit),
       _ => TitleLayout(slide: slide, canEdit: canEdit),
     };
   }
