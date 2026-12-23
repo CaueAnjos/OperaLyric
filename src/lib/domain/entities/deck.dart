@@ -5,6 +5,7 @@ import 'package:path/path.dart';
 part 'deck.freezed.dart';
 part 'deck.g.dart';
 
+// TODO: Use URI instead of string for filePath
 @freezed
 @JsonSerializable()
 final class const Deck({
@@ -21,7 +22,7 @@ final class const Deck({
   String get name => nameFromPath(filePath);
 
   static String nameFromPath(String? path) =>
-      basename(withoutExtension(path ?? 'Utitled'));
+      basename(path?.split('.').firstOrNull ?? 'Utitled');
 
   factory Deck.fromJson(Map<String, dynamic> json) => _$DeckFromJson(json);
 

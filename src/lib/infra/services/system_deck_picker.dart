@@ -7,26 +7,25 @@ import 'package:operalyric/domain/domain.dart';
 import 'package:path/path.dart';
 
 final class SystemDeckPicker({
-  required final IDeckParser parser,
+  required final IDeckRepository deckRepository,
   required final Logger logger,
 }) implements IDeckPicker {
+  final _allowedExtensions = [deckRepository.extension.substring(1)];
+
   Future<List<Deck>> _decksFromPicked(List<PlatformFile> files) async {
-    final futures = <Future<DeckParserResult>>[];
+    final decks = <Deck>[];
 
     for (final file in files) {
       final path = file.path;
       if (path == null) continue;
 
-      final future = parser.parse(path);
-      futures.add(future);
+      final toAdd = await deckRepository.loadFromPath(Uri.file(path));
+      if (toAdd != null) {
+        decks.add(toAdd);
+      }
     }
 
-    final results = await Future.wait(futures);
-
-    return results
-        .whereType<DeckParserSuccess>()
-        .map((r) => r.parsedDeck)
-        .toList();
+    return decks;
   }
 
   @override
@@ -34,7 +33,7 @@ final class SystemDeckPicker({
     final files = await FilePicker.pickFiles(
       dialogTitle: 'Select decks',
       type: FileType.custom,
-      allowedExtensions: const ['md'],
+      allowedExtensions: _allowedExtensions,
     );
 
     return _decksFromPicked(files);
@@ -45,7 +44,7 @@ final class SystemDeckPicker({
     final file = await FilePicker.pickFile(
       dialogTitle: 'Select deck',
       type: FileType.custom,
-      allowedExtensions: const ['md'],
+      allowedExtensions: _allowedExtensions,
     );
 
     if (file == null || file.path == null) return null;
@@ -59,10 +58,10 @@ final class SystemDeckPicker({
 
     return await FilePicker.saveFile(
       dialogTitle: 'Select a place to save $fileName',
-      fileName: '$fileName.md',
-      windowsOptions: WindowsOptions(saveExtensions: ['md']),
-      linuxOptions: LinuxOptions(saveExtensions: ['md']),
-      darwinOptions: DarwinOptions(saveExtensions: ['md']),
+      fileName: '$fileName${deckRepository.extension}',
+      windowsOptions: WindowsOptions(saveExtensions: _allowedExtensions),
+      linuxOptions: LinuxOptions(saveExtensions: _allowedExtensions),
+      darwinOptions: DarwinOptions(saveExtensions: _allowedExtensions),
 
       // create a dummy file, to be filled after
       bytes: utf8.encode(''),

@@ -51,29 +51,27 @@ final class SaveDeckHandler({
       return SaveDeckResult.wrongPathFormat(toSaveUri.scheme);
     }
 
-    try {
-      final path = toSaveUri.toFilePath();
-      final savedOnPathUri = await deckRepository.save(
-        toSave.copyWith(filePath: path),
+    final path = toSaveUri.toFilePath();
+    final savedOnPathUri = await deckRepository.save(
+      toSave.copyWith(filePath: path),
+    );
+    if (savedOnPathUri == null) {
+      logger?.w(
+        '[SaveDeckHandler]: could not save file. savedOnPathUri == null',
       );
 
-      final saved = toSave.copyWith(filePath: savedOnPathUri!.toFilePath());
-
-      notify?.snack('saved at $path', NotificationLevel.success);
-      return SaveDeckResult.success(
-        request.session.copyWith(editing: saved, reference: saved),
-      );
-    } catch (e) {
       notify?.snack(
         'Sorry, but I could not save. Try changing save path.',
         NotificationLevel.error,
       );
-
-      logger?.e(
-        '[SaveDeckHandler]: could not save file with this exception:'
-        '$e',
-      );
       return SaveDeckResult.couldNotSave();
     }
+
+    final saved = toSave.copyWith(filePath: savedOnPathUri.toFilePath());
+
+    notify?.snack('saved at $path', NotificationLevel.success);
+    return SaveDeckResult.success(
+      request.session.copyWith(editing: saved, reference: saved),
+    );
   }
 }
